@@ -23,6 +23,7 @@
 
 #include "edgetx.h"
 #include "hal/abnormal_reboot.h"
+#include "hal/usb_driver.h"
 #include "inactivity_timer.h"
 #include "mainwindow.h"
 #include "os/sleep.h"
@@ -215,6 +216,10 @@ void drawSleepBitmap()
 
 void cancelShutdownAnimation()
 {
+#if defined(STM32F429xx) && !defined(SIMU)
+  // Unplug can be detected before usbStop() releases the bank 2 fence.
+  if (usbStarted()) return;
+#endif
   if (shutdownWindow)
     shutdownWindow->closeWindow();
 }

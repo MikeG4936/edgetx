@@ -20,6 +20,9 @@
   . = ALIGN(4);
   /* tick LVGL incremente par le hook SysTick (ISR, meme pendant l'USB) */
   *(.text.lv_tick_inc)
+  /* The final USB status screen's flush can finish in the LCD interrupt
+     after usbStart(). Both callbacks must remain callable then. */
+  *(.text.lcdFlushed .text.lv_disp_flush_ready)
   /* helpers R9M inline (pulses, chaque cycle mixer) */
   *(.text._Z17isModuleR9MAccessh .text._Z20isModuleR9MNonAccessh)
   /* mailbox popup differee (timers telemetrie/logs) */

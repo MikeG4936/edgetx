@@ -27,7 +27,7 @@ echo "== 1. sections executables =="
 BAD_SECTIONS=$(arm-none-eabi-objdump -h "$ELF" | awk '
   /CODE/ { print prev }
   { if ($2 ~ /^\./) prev = $2" "$4 }' | while read name vma; do
-    case "$name" in .uicode) continue ;; esac
+    if [ "$name" = .uicode ]; then continue; fi
     v=$((16#$vma))
     if [ $v -ge $((0x08100000)) ] && [ $v -lt $((0x08200000)) ]; then
       echo "$name@0x$vma"
@@ -102,6 +102,8 @@ PRUNED = {
 # Aretes tolerees individuellement : gardees a l'execution, mais dont
 # l'appelant doit rester audite pour le reste de son sous-arbre
 WHITELIST_EDGES = {
+    # The F429 bank 1 wrapper checks usbStarted() before closing the window.
+    ('_Z23cancelShutdownAnimationv', '_ZN6Window11closeWindowEv'),
     # pwrCheck coupe la session USB (usbSessionForceStop) avant tout
     # flux d'extinction, et saute l'animation pendant le gel
     ('pwrCheck', '_Z21drawShutdownAnimationmmPKc'),
