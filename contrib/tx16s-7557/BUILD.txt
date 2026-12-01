@@ -1,0 +1,34 @@
+EdgeTX build verification · December 1, 2026
+
+Source commit       e8820985b7f636a94e47205a309e469f3472ff01
+Upstream main       36f9f25797667c168f6f295d8678945528499791
+PR #7557 head       30361bf7876e3c88846307738cff446fb19420b0
+Hardware preset     tx16s (RadioMaster TX16S / TX16S Mark II)
+CMake cache         PCB=X10, PCBREV=TX16S, Release, TRANSLATIONS=EN, DIAG_BANK2_FENCE=ON
+Compiler            Arm GNU Toolchain 14.2.Rel1 (GCC 14.2.1)
+Compiler defines    RADIO_TX16S, STM32F429xx, CPU_TYPE_FULL=STM32F429xI, DIAG_BANK2_FENCE
+Firmware string     edgetx-tx16s-pre-3.1.0-selfbuild (e8820985)
+Complete image      tx16s-e8820985.bin, 1787136 bytes
+Complete SHA-256    d30b99a3c364acd8792e9530f8edf02f2070819dcb615d2eabb75b441111dd3e
+Application offset  0x20000 relative to the file
+Application address 0x08020000 absolute on the TX16S
+Application length  1656064 bytes
+Application SHA-256 5a993eb624d6f8d4d692acf19e597a97174e21eaf883443fa80343ae4b469873
+Model tag location  0x26500 relative to the application, verified against the ELF symbol
+Bootloader stamp    e8820985 in the bundled bootloader region; the helper preserves the installed bootloader
+
+Reproduce with the packaged source on the original upstream and PR parents:
+  git fetch https://github.com/EdgeTX/edgetx.git refs/heads/main refs/pull/7557/head
+  git fetch /path/to/source.bundle refs/heads/tx16s-usb-7557-merge
+  git switch --detach FETCH_HEAD
+  git submodule update --init --recursive
+  cmake --preset tx16s -B build/tx16s-diag -G Ninja -DCMAKE_BUILD_TYPE=Release -DDIAG_BANK2_FENCE=ON
+  cmake --build build/tx16s-diag --target firmware
+  bash tools/check_bank1.sh build/tx16s-diag/firmware.elf
+
+The shipping image came from a clean build directory. It matched an independent
+binary extraction from the linked ELF byte for byte. Rebuilds made at different
+times can contain different build timestamps. bank-check.txt records the static
+checks. firmware-symbols.txt is the address map for this specific binary.
+The installer and rollback were exercised against simulated DFU transfers using
+official TX16S 2.12.6 firmware as the starting image. Physical MKI testing is pending.

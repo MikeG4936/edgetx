@@ -1,0 +1,7 @@
+== 1. sections executables ==
+OK (seule .uicode est en bank 2)
+== 2. code USB en RAM ==
+OK: OTG_FS_IRQHandler @ 0x200014e4
+== 3. joignabilite bank 2 depuis les contextes actifs pendant l'USB ==
+OK (56 racines, 940 fonctions parcourues, aucun chemin direct vers la bank 2)
+== verification bank 1 : OK ==
