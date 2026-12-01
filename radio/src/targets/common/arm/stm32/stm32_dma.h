@@ -24,13 +24,20 @@
 #include <stdint.h>
 #include "stm32_hal_ll.h"
 
-#define __STM32_DMA_IS_STREAM_SUPPORTED(stream)                  \
-  ((stream) == LL_DMA_STREAM_0 || (stream) == LL_DMA_STREAM_1 || \
-   (stream) == LL_DMA_STREAM_2 || (stream) == LL_DMA_STREAM_3 || \
-   (stream) == LL_DMA_STREAM_4 || (stream) == LL_DMA_STREAM_5 || \
-   (stream) == LL_DMA_STREAM_6 || (stream) == LL_DMA_STREAM_7)
+#if defined(STM32H7RS) || defined(STM32H5)
 
-#if defined(STM32H7RS)
+// On GPDMA (H5/H7RS) the "stream" is a linear DMA channel (LL_DMA_CHANNEL_x).
+// H5 has channels 0-7, H7RS has 0-15.
+#if defined(STM32H5)
+#define __STM32_DMA_IS_STREAM_SUPPORTED(stream)                      \
+  ((stream) == LL_DMA_CHANNEL_0 || (stream) == LL_DMA_CHANNEL_1 ||   \
+   (stream) == LL_DMA_CHANNEL_2 || (stream) == LL_DMA_CHANNEL_3 ||   \
+   (stream) == LL_DMA_CHANNEL_4 || (stream) == LL_DMA_CHANNEL_5 ||   \
+   (stream) == LL_DMA_CHANNEL_6 || (stream) == LL_DMA_CHANNEL_7)
+#else // STM32H7RS
+#define __STM32_DMA_IS_STREAM_SUPPORTED(stream)                      \
+  ((stream) >= LL_DMA_CHANNEL_0 && (stream) <= LL_DMA_CHANNEL_15)
+#endif
 
 inline static bool stm32_dma_check_tc_flag(DMA_TypeDef* DMAx, uint32_t DMA_Stream)
 {
@@ -46,7 +53,25 @@ inline static bool stm32_dma_check_ht_flag(DMA_TypeDef* DMAx, uint32_t DMA_Strea
   return true;
 }
 
+// A stream cannot be re-enabled while any of its event flags is still set
+inline static void stm32_dma_clear_flags(DMA_TypeDef* DMAx, uint32_t DMA_Stream)
+{
+  LL_DMA_ClearFlag_TC(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_HT(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_DTE(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_ULE(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_USE(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_SUSP(DMAx, DMA_Stream);
+  LL_DMA_ClearFlag_TO(DMAx, DMA_Stream);
+}
+
 #else // STM32H7RS
+
+#define __STM32_DMA_IS_STREAM_SUPPORTED(stream)                  \
+  ((stream) == LL_DMA_STREAM_0 || (stream) == LL_DMA_STREAM_1 || \
+   (stream) == LL_DMA_STREAM_2 || (stream) == LL_DMA_STREAM_3 || \
+   (stream) == LL_DMA_STREAM_4 || (stream) == LL_DMA_STREAM_5 || \
+   (stream) == LL_DMA_STREAM_6 || (stream) == LL_DMA_STREAM_7)
 
 inline static bool stm32_dma_check_tc_flag(DMA_TypeDef* DMAx, uint32_t DMA_Stream)
 {
@@ -126,6 +151,20 @@ inline static bool stm32_dma_check_ht_flag(DMA_TypeDef* DMAx, uint32_t DMA_Strea
   }
 
   return true;
+}
+
+// FEIF | DMEIF | TEIF | HTIF | TCIF of one stream, in LIFCR (0-3) / HIFCR (4-7).
+// A stream cannot be re-enabled while any of its event flags is still set.
+inline static void stm32_dma_clear_flags(DMA_TypeDef* DMAx, uint32_t DMA_Stream)
+{
+  static const uint8_t _flag_pos[] = {0, 6, 16, 22};
+  uint32_t mask = 0x3DUL << _flag_pos[DMA_Stream & 0x3];
+
+  if (DMA_Stream <= LL_DMA_STREAM_3) {
+    DMAx->LIFCR = mask;
+  } else {
+    DMAx->HIFCR = mask;
+  }
 }
 
 #endif // !STM32H7RS

@@ -144,6 +144,7 @@
 #define TR_AUX_SERIAL_MODES_9           "Debug"
 #define TR_AUX_SERIAL_MODES_10          "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11          "Modulo esterno"
+#define TR_GLOBAL                       "Globale"
 #define TR_SWTYPES_1                    "Disab."
 #define TR_SWTYPES_2                    "Toggle"
 #define TR_SWTYPES_3                    "2POS"
@@ -167,6 +168,11 @@
 #define TR_USBMODES_2                   TR("Joyst","Joystick")
 #define TR_USBMODES_3                   TR("SDCard","Storage")
 #define TR_USBMODES_4                   TR("Serial","Seriale")
+#define TR_MODEL_USBMODES_1             TR_GLOBAL
+#define TR_MODEL_USBMODES_2             TR_USBMODES_1
+#define TR_MODEL_USBMODES_3             TR_USBMODES_2
+#define TR_MODEL_USBMODES_4             TR_USBMODES_3
+#define TR_MODEL_USBMODES_5             TR_USBMODES_4
 #define TR_JACK_MODES_1                 "Chiedi"
 #define TR_JACK_MODES_2                 "Audio"
 #define TR_JACK_MODES_3                 "Trainer"
@@ -214,12 +220,12 @@
 #define TR_CSWSTAY                      "Edge"
 
 #define TR_SF_TRAINER                  "Maestro"
-#define TR_SF_INST_TRIM                "Inst. Trim"
+#define TR_SF_INST_TRIM                "Instant Trim"
 #define TR_SF_RESET                    "Azzera"
 #define TR_SF_SET_TIMER                "Set"
 #define TR_SF_VOLUME                   "Volume"
-#define TR_SF_FAILSAFE                 "SetFailsafe"
-#define TR_SF_RANGE_CHECK              "RangeCheck"
+#define TR_SF_FAILSAFE                 "Set Failsafe"
+#define TR_SF_RANGE_CHECK              "Range Check"
 #define TR_SF_MOD_BIND                 "BindModulo"
 #define TR_SF_RGBLEDS                  "Leds RGB"
 
@@ -241,6 +247,7 @@
 #define TR_SF_SCREENSHOT               "Screenshot"
 #define TR_SF_RACING_MODE              "Modo Racing"
 #define TR_SF_DISABLE_TOUCH            "Disab. touch"
+#define TR_SF_DISABLE_KEYS             "No Keys"
 #define TR_SF_DISABLE_AUDIO_AMP        "Amp Audio Off"
 #define TR_SF_SET_SCREEN               TR_BW_COL("Setta Schermo", "Setta Schermo Princ.")
 #define TR_SF_PUSH_CUST_SWITCH         "Premi CS"
@@ -276,11 +283,6 @@
 #define TR_FUNCSOUNDS_15               TR("Crck","Crickt")
 #define TR_FUNCSOUNDS_16               TR("Alrm","AlmClk")
 
-#define LENGTH_UNIT_IMP                "ft"
-#define SPEED_UNIT_IMP                 "mph"
-#define LENGTH_UNIT_METR               "m"
-#define SPEED_UNIT_METR                "kmh"
-
 #define TR_VUNITSSYSTEM_1              TR("Metric","Metriche")
 #define TR_VUNITSSYSTEM_2              TR("Imper.","Imperiali")
 #define TR_VTELEMUNIT_1                "-"
@@ -313,6 +315,14 @@
 #define TR_VTELEMUNIT_28               "us"
 #define TR_VTELEMUNIT_29               "km"
 #define TR_VTELEMUNIT_30               "dBm"
+#define TR_VTELEMUNIT_31               ""
+#define TR_VTELEMUNIT_32               ""
+#define TR_VTELEMUNIT_33               ""
+#define TR_VTELEMUNIT_34               ""
+#define TR_VTELEMUNIT_35               ""
+#define TR_VTELEMUNIT_36               "h"
+#define TR_VTELEMUNIT_37               "min"
+#define TR_VTELEMUNIT_38               "s"
 
 #define TR_VTELEMSCREENTYPE_1          "Niente"
 #define TR_VTELEMSCREENTYPE_2          "Valori"
@@ -342,7 +352,7 @@
 #define TR_HATSOPT_1                    "Solo trims"
 #define TR_HATSOPT_2                    "Solo keys"
 #define TR_HATSOPT_3                    "Commutabile"
-#define TR_HATSOPT_4                    "Globale"
+#define TR_HATSOPT_4                    TR_GLOBAL
 #define TR_HATSMODE_TRIMS               "Modo joystick: trims"
 #define TR_HATSMODE_KEYS                "Modo joystick: keys"
 #define TR_HATSMODE_KEYS_HELP           "Lato sinistro:\n"\
@@ -364,12 +374,15 @@
 
 #define TR_IMU_VSRCRAW_1             "TltX"
 #define TR_IMU_VSRCRAW_2             "TltY"
+#define TR_IMU_VSRCRAW_3             "Accl"
 
 #define TR_CYC_VSRCRAW_1              "CYC1"
 #define TR_CYC_VSRCRAW_2              "CYC2"
 #define TR_CYC_VSRCRAW_3              "CYC3"
 
 #define TR_SRC_BATT                     "Batt"
+#define TR_SRC_BAT_CURRENT              "BatI"
+#define TR_SRC_BAT_POWER                "BatP"
 #define TR_SRC_TIME                     "Time"
 #define TR_SRC_GPS                      "GPS"
 #define	TR_SRC_LIGHT                    "Luce ambiente"
@@ -466,7 +479,6 @@
 #define TR_TTRIM                        TR("Trim Mot.", "Trim Motore")
 #define TR_TTRIM_SW                     TR("T-Trim-Sw", "Switch trim")
 #define TR_BEEPCTR                      TR("Beep Ctr", "Beep quando centrato")
-#define TR_USE_GLOBAL_FUNCS             TR("Funz. Glob.", "Usa Funz. Globali")
 #define TR_PROTOCOL                     TR("Protoc.", "Protocollo")
 #define TR_PPMFRAME                     "Frame PPM"
 #define TR_REFRESHRATE                  TR("Aggiorna", "Frequenza agg.")
@@ -486,7 +498,6 @@
 #define TR_GROUP                       "Gruppo"
 #define TR_GROUP_ALWAYS_ON             "Sempre on"
 #define TR_LUA_OVERRIDE                "Consenti sovrascrittura Lua"
-#define TR_GROUPS                      "Sempre in gruppi"
 #define TR_LAST                        "Ultimo"
 #define TR_MORE_INFO                   "Più info"
 #define TR_SWITCH_TYPE                 "Tipo"
@@ -496,7 +507,6 @@
 #define TR_TRIMS                        "Trims"
 #define TR_FADEIN                       "Diss.In"
 #define TR_FADEOUT                      "Diss.Out"
-#define TR_DEFAULT                      "(Predefinita)"
 #define   TR_CHECKTRIMS                  TR_BW_COL("\006Contr.\012Trims", "Contr. Trims")
 #define TR_SWASHTYPE                    "Tipo Ciclico"
 #define TR_COLLECTIVE                   TR("Collettivo", "Origine Collettivo")
@@ -545,6 +555,11 @@
 #define TR_BATTERY_RANGE                TR("Int. Batt.", "Intervallo batteria")
 #define TR_BATTERYCHARGING              "Ricarica..."
 #define TR_BATTERYFULL                  "Bat. carica"
+#define TR_CHARGE_DETECTING             "Rilevamento..."
+#define TR_CHARGE_TOPPING_OFF           "Completamento..."
+#define TR_CHARGE_NOT_CHARGING          "Non in carica"
+#define TR_PRESS_RTN_TO_CLOSE           "Premi RTN per chiudere"
+#define TR_PRESS_RTN_TO_POWER_OFF       "Premi RTN per spegnere"
 #define TR_BATTERYNONE                  "Assente!"
 #define TR_BATTERYWARNING               TR("Batt. Bassa", "Batteria Scarica")
 #define TR_INACTIVITYALARM              "Inattività"
@@ -554,6 +569,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM       TR("Spegnimento Trainer", "Controlla trainer spegnendo")
 #define TR_MODEL_STILL_POWERED          "Radio ancora\nconnessa"
 #define TR_TRAINER_STILL_CONNECTED      "Trainer ancora\nconnesso"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED          "USB ancora\nconnesso"
 #define TR_MODEL_SHUTDOWN               "Spegnimento?"
 #define TR_PRESS_ENTER_TO_CONFIRM       "Premi [ENT] per confermare"
@@ -564,13 +582,25 @@
 #define TR_BEEPCOUNTDOWN                TR("Conto rov", "Conto rovescia")
 #define TR_PERSISTENT                   TR("Persist.", "Persistente")
 #define TR_BACKLIGHT_LABEL              TR("Retroillu.", "Retroilluminazione")
-#define TR_GHOST_MENU_LABEL             "GHOST MENU"
+#define TR_STATUS_LED                   "LED di stato"
+#define TR_STATUS_LED_ERROR             "Errore"
+#define TR_STATUS_LED_READY             "Pronto"
+#define TR_STATUS_LED_EMIT              "Trasmissione"
+#define TR_STATUS_LED_COLORS_1          "Rosso"
+#define TR_STATUS_LED_COLORS_2          "Verde"
+#define TR_STATUS_LED_COLORS_3          "Blu"
 #define TR_STATUS                       "Stato"
 #define TR_BLONBRIGHTNESS               "Luminosità ON"
 #define TR_BLOFFBRIGHTNESS              "Luminosità OFF"
 #define TR_KEYS_BACKLIGHT               "Luce tasti"
 #define TR_BLCOLOR                      "Colore"
 #define TR_ONE_LOG_PER_DAY              "Un log al giorno"
+#define TR_KEY_LOCK_FMT                 "Key lock (%s+%s hold)"
+#define TR_KEYS_LOCKED                  "Keys locked"
+#define TR_KEYS_LOCKED_FMT              TR_BW_COL("%s+%s to unlock", "Keys locked (%s+%s to unlock)")
+#define TR_KEYS_UNLOCKED                "Keys unlocked"
+#define TR_TOUCH_ENABLED               "Touch screen enabled"
+#define TR_TOUCH_DISABLED              "Touch screen disabled"
 #define TR_SPLASHSCREEN                 TR("Sch. avvio", "Schermata d'avvio")
 #define TR_PLAY_HELLO                   "Suono all'accensione"
 #define TR_PWR_ON_DELAY                 "Rit. accens."
@@ -592,7 +622,6 @@
 #define TR_SWITCHES                     "Switch"
 #define TR_SWITCHES_DELAY               TR("Rit. V. FV", "Ritardo Voce FV")
 #define TR_SLAVE                        "Allievo"
-#define TR_MODESRC                      "Modo\006% Origine"
 #define TR_MULTIPLIER                   "Moltiplica"
 #define TR_CAL                          "Cal"
 #define TR_CALIBRATION                  BUTTON("Calibrazione")
@@ -634,21 +663,16 @@
 #define TR_CH                           "CH"
 #define TR_MODEL                        "MODELLO"
 #define TR_FM                          TR_SFC_AIR("DM", "FV")
-#define TR_EEPROMLOWMEM                 "EEPROM quasi piena!"
 #define TR_PRESS_ANY_KEY_TO_SKIP        "\010Premi un tasto"
 #define TR_THROTTLE_NOT_IDLE            "Gas non a minimo"
 #define TR_ALARMSDISABLED               "Allarmi Disattivati!"
 #define TR_PRESSANYKEY                  TR("\010Premi un tasto", "Premi un tasto")
-#define TR_BADEEPROMDATA                "Dati corrotti!"
 #define TR_BAD_RADIO_DATA               "Dati nella cartella RADIO/\nerrati o assenti"
 #define TR_RADIO_DATA_RECOVERED         TR3("Uso i dati radio di backup","Uso i settaggi radio di backup","Settaggi Radio ripresi da un backup")
 #define TR_RADIO_DATA_UNRECOVERABLE     TR3("Dati radio invalidi","Settaggi radio non validi", "Impossibile leggere settaggi radio validi")
-#define TR_EEPROMFORMATTING             "Formatto EEPROM..."
 #define TR_STORAGE_FORMAT               "Preparazione storage"
-#define TR_EEPROMOVERFLOW               "EEPROM Piena"
 #define TR_RADIO_SETUP                  "CONFIGURA TX"
 #define TR_MENUVERSION                  "VERSIONE"
-#define TR_MENU_RADIO_ANALOGS           "ANAS"
 #define TR_MENU_RADIO_ANALOGS_CALIB     "ANALOGICI CALIBRATI"
 #define TR_MENU_RADIO_ANALOGS_RAWLOWFPS "ANALOGICI RAW (5 Hz)"
 #define TR_MENU_FSWITCH                 "SWITCH PERSONALIZZABILI"
@@ -657,7 +681,6 @@
 #define TR_CHANNEL2FAILSAFE             "Canale => Failsafe"
 #define TR_MENUMODELSEL                 TR("MODELSEL", "SELEZIONE MODELLO")
 #define TR_MENU_MODEL_SETUP             TR("SETTA", "SETTA MODELLO")
-#define TR_MENUCURVE                    "CURVA"
 #define TR_MENULOGICALSWITCH            "SWITCH LOGICO"
 #define TR_MENUSTAT                     "STATO"
 #define TR_MENUDEBUG                    "DEBUG"
@@ -703,36 +726,30 @@
 #define TR_MULTI_SERVOFREQ              TR("Servo rate", "Aggiorna servo rate")
 #define TR_MULTI_MAX_THROW              TR("Escurs. mass.", "Abilita escurs. mass.")
 #define TR_MULTI_RFCHAN                 TR("Canale RF", "Selez. canale RF")
-#define TR_AFHDS3_RX_FREQ               TR("RX freq.", "RX frequenza")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY  TR("Unicast/Tel.", "Unicast/Telemetria")
 #define TR_AFHDS3_ONE_TO_MANY           "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER          TR("Pot. att.", "Potenza Attuale")
-#define TR_AFHDS3_POWER_SOURCE          TR("Fonte pot.", "Fonte Potenza")
-#define TR_FLYSKY_TELEMETRY             TR("FlySky RSSI #", "Usa valore RSSI FlySky senza scalare")
+#define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
 #define TR_GPS_COORDS_FORMAT            TR("GPS Coords", "Formato Coordinate")
 #define TR_VARIO                        TR("Vario", "Variometro")
 #define TR_PITCH_AT_ZERO                "Pitch a Zero"
 #define TR_PITCH_AT_MAX                 "Pitch al Max"
 #define TR_REPEAT_AT_ZERO               "Ripeti a Zero"
 #define TR_BATT_CALIB                   TR("Calibra batt.", "Calibra batteria")
-#define TR_CURRENT_CALIB                "Calibrazione"
 #define TR_VOLTAGE                      TR("Voltagg.","Voltaggio")
+#define TR_MODULE_SENSOR_VOLTAGE       "Tensione"
+#define TR_MODULE_SENSOR_CURRENT       "Corrente"
 #define TR_SELECT_MODEL                 "Scegli Modello"
-#define TR_MODELS                       "Modelli"
 #define TR_SELECT_MODE                  "Seleziona modo"
 #define TR_CREATE_MODEL                 "Crea Modello"
 #define TR_FAVORITE_LABEL               "Favoriti"
 #define TR_MODELS_MOVED                 "Modelli non in uso spostati in"
 #define TR_NEW_MODEL                    "Nuovo Modello"
-#define TR_INVALID_MODEL                "Modello non valido"
-#define TR_EDIT_LABELS                  "Edita Etichette"
 #define TR_LABEL_MODEL                  "Etichetta modello"
 #define TR_MOVE_UP                      "Muovi Su"
 #define TR_MOVE_DOWN                    "Muovi Giù"
 #define TR_ENTER_LABEL                  "Edita Etichetta"
-#define TR_LABEL                        "Etichetta"
 #define TR_LABELS                       "Etichette"
-#define TR_CURRENT_MODEL                "Corrente"
 #define TR_ACTIVE                       "Attivo"
 #define TR_NEW                          "Nuovo"
 #define TR_NEW_LABEL                    "Nuova Etichetta"
@@ -744,7 +761,6 @@
 #define TR_BACKUP_MODEL                 "Salva Modello"
 #define TR_DELETE_MODEL                 TR("Elim. Modello", "Elimina Modello")
 #define TR_RESTORE_MODEL                TR("Ripr. Modello", "Ripristina Modello")
-#define TR_DELETE_ERROR                 "Errore cancell."
 #define TR_DELETE_INPUT_LINE           "Elimina riga ingresso"
 #define TR_DELETE_MIX_LINE             "Elimina riga mix"
 #define TR_SDCARD_ERROR                 TR("Errore SD", "Errore scheda SD")
@@ -752,7 +768,6 @@
 #define TR_NO_FILES_ON_SD               "SD senza file!"
 #define TR_NO_SDCARD                    "Scheda SD assente"
 #define TR_WAITING_FOR_RX               "Attendo la RX..."
-#define TR_WAITING_FOR_TX               "Attendo la TX..."
 #define TR_WAITING_FOR_MODULE           TR("Attendo modulo", "Attendo il modulo...")
 #define TR_NO_TOOLS                     "Strumenti non disp."
 #define TR_NORMAL                       "Normale"
@@ -763,29 +778,21 @@
 #define TR_FLEX_868                     "Flex 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY       TR("16CH senza telem.", "16CH senza telemetria")
 #define TR_16CH_WITH_TELEMETRY          TR("16CH con telem.", "16CH con telemetria")
-#define TR_8CH_WITH_TELEMETRY           TR("8CH con telem.", "8CH con telemetria")
-#define TR_EXT_ANTENNA                  "Antenna Ext."
-#define TR_PIN                          "Pin"
-#define TR_UPDATE_RX_OPTIONS            "Agg. opzioni RX?"
-#define TR_UPDATE_TX_OPTIONS            "Agg. opzioni TX?"
 #define TR_MODULES_RX_VERSION           BUTTON("Versioni Moduli / RX")
 #define TR_SHOW_MIXER_MONITORS          "Mostra monitors mixer"
 #define TR_MENU_MODULES_RX_VERSION      "VERSIONI MODULI / RX"
 #define TR_MENU_FIRM_OPTIONS            "OPZIONI FIRMWARE"
 #define TR_IMU                          "IMU"
 #define TR_STICKS_POTS_SLIDERS          "Assi/Pot/Slider"
-#define TR_PWM_STICKS_POTS_SLIDERS      "PWM Assi/Pot/Slider"
 #define TR_RF_PROTOCOL                  "Protocollo RF"
 #define TR_MODULE_OPTIONS               "Opzioni modulo"
-#define TR_POWER                        "Potenza"
-#define TR_NO_TX_OPTIONS                "Nessuna opzione TX"
 #define TR_RTC_BATT                     "RTC Batt"
-#define TR_POWER_METER_EXT              "Meter Potenza (EST)"
-#define TR_POWER_METER_INT              "Meter Potenza (INT)"
 #define TR_SPECTRUM_ANALYSER_EXT        "Spettro (EST)"
 #define TR_SPECTRUM_ANALYSER_INT        "Spettro (INT)"
 #define TR_GHOST_MODULE_CONFIG         "Config. modulo Ghost"
 #define TR_GPS_MODEL_LOCATOR           "Trova modello con GPS"
+#define TR_GPS_URI_STANDARD            "Standard"
+#define TR_GPS_URI_APPLE_MAPS          "Apple Maps"
 #define TR_REFRESH                     "Ricarica"
 #define TR_SDCARD_FULL                  "Scheda SD piena"
 #define TR_SDCARD_FULL_EXT  TR_BW_COL(TR_SDCARD_FULL "\036Log e screenshot" LCDW_128_LINEBREAK "disattivati", TR_SDCARD_FULL "\nLog e screenshot disattivati")
@@ -801,7 +808,6 @@
 #define TR_FAILSAFEWARN                 "FAILSAFE"
 #define TR_TEST_WARNING                 TR("PER TEST", "BUILD PER TEST")
 #define TR_TEST_NOTSAFE                 "Usare solo per test"
-#define TR_WRONG_SDCARDVERSION          TR("Richiede ver: ", "Richiede versione: ")
 #define TR_WARN_RTC_BATTERY_LOW         "Batteria RTC scarica"
 #define TR_WARN_MULTI_LOWPOWER          "Modalità bassa pot."
 #define TR_BATTERY                      "BATTERIA"
@@ -810,13 +816,9 @@
 #define TR_NO_FAILSAFE                  "Failsafe non settato"
 #define TR_KEYSTUCK                     "Tasto bloccato"
 #define TR_VOLUME                       "Volume Audio"
-#define TR_LCD                          "LCD"
 #define TR_BRIGHTNESS                   "Luminosità"
 #define TR_CONTROL                     "Controllo"
 #define TR_SF_OVERRIDDEN               "Sovrascritto da FS/FG"
-#define TR_CPU_TEMP                     "Temp CPU \016>"
-#define TR_COPROC                       "CoProc."
-#define TR_COPROC_TEMP                  "Temp. MB \016>"
 #define TR_TTL_WARNING                  "Attenzione: non superare 3.3V sui TX/RX pins!"
 #define TR_FUNC                         "Funzione"
 #define TR_V1                           "V1"
@@ -829,22 +831,17 @@
 #define TR_NO_SCRIPTS_ON_SD             "Nessuno script su SD"
 #define TR_SCRIPT_SYNTAX_ERROR          TR("Errore sintassi", "Errore sintassi script")
 #define TR_SCRIPT_PANIC                 "Script panico"
-#define TR_SCRIPT_KILLED                "Script fermato"
 #define TR_SCRIPT_ERROR                 "Errore sconosciuto"
 #define TR_PLAY_FILE                    "Suona"
 #define TR_DELETE_FILE                  "Elimina"
 #define TR_COPY_FILE                    "Copia"
 #define TR_RENAME_FILE                  "Rinomina"
 #define TR_ASSIGN_BITMAP                "Assegna immagine"
-#define TR_ASSIGN_SPLASH                "Schermata d'avvio"
 #define TR_EXECUTE_FILE                 "Esegui"
 #define TR_REMOVED                      " rimosso"
 #define TR_SD_INFO                      "Informazioni"
 #define TR_NA                           "N/A"
-#define TR_FORMATTING                   "Formattazione"
-#define TR_TEMP_CALIB                   "Temp. Calib."
 #define TR_TIME                         "Ora"
-#define TR_MAXBAUDRATE                  "Max Bauds"
 #define TR_BAUDRATE                     "Baudrate"
 #define TR_CRSF_ARMING_MODE             TR("Modo arm", "Modo d'armamento")
 #define TR_CRSF_ARMING_MODES            TR_CH"5", TR_SWITCH
@@ -869,8 +866,6 @@
 #define TR_FAV_MATCH_MODE_1         "Deve coincidere"
 #define TR_FAV_MATCH_MODE_2         "Abbinamento facoltativo"
 
-#define TR_SELECT_TEMPLATE_FOLDER     "Seleziona Cartella Template:"
-#define TR_SELECT_TEMPLATE            "SELEZIONA TEMPLATE MODELLO:"
 #define TR_NO_TEMPLATES               "Nessun template di modello in questa cartella"
 #define TR_SAVE_TEMPLATE              "Salva come template"
 #define TR_BLANK_MODEL                "Modello vuoto"
@@ -879,21 +874,18 @@
 #define TR_ASK_OVERWRITE              "Vuoi sovrascrivere?"
 
 #define TR_BLUETOOTH                  "Bluetooth"
-#define TR_BLUETOOTH_DISC             "Cerca"
 #define TR_BLUETOOTH_INIT             "Iniz."
 #define TR_BLUETOOTH_DIST_ADDR        "Ind. Dist."
 #define TR_BLUETOOTH_LOCAL_ADDR       "Ind. Loc."
 #define TR_BLUETOOTH_PIN_CODE         "Codice PIN"
 #define TR_BLUETOOTH_NODEVICES        "Nessun Dispositivo Trovato"
 #define TR_BLUETOOTH_SCANNING         "Scansione..."
-#define TR_BLUETOOTH_BAUDRATE         "Baudrate BT"
 #define TR_BLUETOOTH_MODES_1          "---"
 #define TR_BLUETOOTH_MODES_2          "Telemetr."
 #define TR_BLUETOOTH_MODES_3          "Trainer"
 #define TR_BLUETOOTH_MODES_4          "Attivo"
 
 #define TR_SD_INFO_TITLE                "INFO SD"
-#define TR_SD_SPEED                     "Veloc.:"
 #define TR_SD_SECTORS                   "Settori:"
 #define TR_SD_SIZE                      "Dimens:"
 #define TR_TYPE                         "Tipo"
@@ -922,13 +914,11 @@
 #define TR_FLASH_BOOTLOADER             TR("Prog. bootloader", "Programma bootloader")
 #define TR_FLASH_DEVICE                 TR("Prog. disp.","Programma dispositivo")
 #define TR_FLASH_EXTERNAL_DEVICE        TR("Prog. disp. est.", "Programma dispositivo esterno")
-#define TR_FLASH_RECEIVER_OTA           TR("Prog. RX OTA", "Programma RX OTA")
 #define TR_FLASH_RECEIVER_BY_EXTERNAL_MODULE_OTA          TR("Flash RX da OTA est.", "Flash RX da OTA esterno")
 #define TR_FLASH_RECEIVER_BY_INTERNAL_MODULE_OTA          TR("Flash RX da OTA int.", "Flash RX da OTA interno")
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_EXTERNAL_MODULE_OTA TR("Flash FC da OTA est.", "Flash FC da OTA esterno")
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_INTERNAL_MODULE_OTA TR("Flash FC da OTA int.", "Flash FC da OTA interno")
 #define TR_FLASH_BLUETOOTH_MODULE       TR("Flash mod. BT", "Flash modulo Bluetooth")
-#define TR_FLASH_POWER_MANAGEMENT_UNIT  TR("Flash PMU", "Programma PMU")
 #define TR_DEVICE_NO_RESPONSE           TR("Disp. non risponde", "Dispositivo non risponde")
 #define TR_DEVICE_FILE_ERROR            TR("Prob. file disp.", "Problema file dispositivo")
 #define TR_DEVICE_DATA_REFUSED          TR("Dati disp. rifiutati", "Dati dispositivo rifiutati")
@@ -944,14 +934,9 @@
 #define TR_FIRMWARE_UPDATE_ERROR        TR( "Errore agg. FW","Errore aggiornamento firmware")
 #define TR_FIRMWARE_UPDATE_SUCCESS      "Flash riuscito"
 #define TR_WRITING                      "Scrittura..."
-#define TR_CONFIRM_FORMAT               "Confermi formattazione?"
 #define TR_INTERNALRF                   "Modulo interno"
 #define TR_INTERNAL_MODULE              TR("Modulo int.", "Modulo interno")
 #define TR_EXTERNAL_MODULE              TR("Modulo est.", "Modulo esterno")
-#define TR_EDGETX_UPGRADE_REQUIRED      "EdgeTX richiede aggiornamento"
-#define TR_TELEMETRY_DISABLED           TR("Telem. off", "Telem. disabilitata")
-#define TR_MORE_OPTIONS_AVAILABLE       "Altre opzioni assenti"
-#define TR_NO_MODULE_INFORMATION        "Nessuna info del modulo"
 #define TR_EXTERNALRF                   "Modulo esterno"
 #define TR_FAILSAFE                     TR("Failsafe", "Modo failsafe")
 #define TR_FAILSAFESET                  TR("FAILSAFE", "IMPOSTAZIONI FAILSAFE")
@@ -962,9 +947,6 @@
 #define TR_NONE                         "Nessuno"
 #define TR_NONE_UPPERCASE               "NESSUNO"
 #define TR_MENUSENSOR                   "SENSORE"
-#define TR_POWERMETER_PEAK              "Picco"
-#define TR_POWERMETER_POWER             "Potenza"
-#define TR_POWERMETER_ATTN              "Att."
 #define TR_POWERMETER_FREQ              "Freq."
 #define TR_MENUTOOLS                    "TOOLS"
 #define TR_MIC_RECORDER                "Registr. microfono"
@@ -976,14 +958,17 @@
 #define TR_GET_READY                   "Preparati..."
 #define TR_SAVED                       "Salvato:"
 #define TR_SAVE_AS                     "Salva come"
+#define TR_AUTO_TRIM                   "Auto-taglio"
+#define TR_TRIM_START                  "Taglia inizio"
+#define TR_TRIM_END                    "Taglia fine"
 #define TR_OPEN_ERROR                  "Errore apertura"
 #define TR_TURN_OFF_RECEIVER            "Spegni la RX"
 #define TR_STOPPING                     "Fermando..."
 #define TR_MENU_SPECTRUM_ANALYSER       "ANALIZZATORE SPETTRO"
-#define TR_MENU_POWER_METER             "MISURATORE POTENZA"
 #define TR_SENSOR                       "SENSORE"
 #define TR_COUNTRY_CODE                 TR("Cod. Paese", "Codice del Paese")
 #define TR_USBMODE                      "Modo USB"
+#define TR_USB_CHARGE                   "Carica con radio accesa"
 #define TR_JACK_MODE                    "Modo JACK"
 #define TR_VOICE_LANGUAGE               "Lingua vocale"
 #define TR_TEXT_LANGUAGE               "Lingua testo"
@@ -1009,8 +994,6 @@
 #define TR_USB_JOYSTICK                 "Joystick USB (HID)"
 #define TR_USB_MASS_STORAGE             "Storage USB (SD)"
 #define TR_USB_SERIAL                   "Seriale USB (VCP)"
-#define TR_SETUP_SCREENS                "Schermate conf."
-#define TR_MONITOR_SCREENS              "Monitors"
 #define TR_AND_SWITCH                   "Switch AND"
 #define TR_SF                           "CF"
 #define TR_GF                           "GF"
@@ -1022,7 +1005,6 @@
 #define TR_BYTES                        "Bytes"
 #define TR_MODULE_BIND                  TR("[Bnd]","[Bind]")
 #define TR_MODULE_UNBIND                BUTTON("Unbind")
-#define TR_POWERMETER_ATTN_NEEDED       "Attenuatore necessario"
 #define TR_PXX2_SELECT_RX               "Seleziona RX..."
 #define TR_PXX2_DEFAULT                 "<default>"
 #define TR_BT_SELECT_DEVICE             "Seleziona dispositivo"
@@ -1038,13 +1020,10 @@
 #define TR_REGISTER                     BUTTON(TR("Reg", "Registra"))
 #define TR_MODULE_RANGE                 TR("[Rng]","[Range]")
 #define TR_RANGE_TEST                  "Test del link radio a bassa potenza"
-#define TR_RECEIVER_OPTIONS             TR("OPZIONI RX", "OPZIONI RICEVENTE")
 #define TR_RESET_BTN                    "[Reset]"
 #define TR_KEYS_BTN                     BUTTON(TR("SW", "Tasti"))
 #define TR_ANALOGS_BTN                  BUTTON("Analogici")
 #define TR_FS_BTN                       BUTTON(TR("Sw. pers.", TR_FUNCTION_SWITCHES))
-#define TR_TOUCH_NOTFOUND               "Schermo touch non trovato"
-#define TR_TOUCH_EXIT                   "Tocca lo schermo per uscire"
 #define TR_SET                          BUTTON("Set")
 #define TR_TRAINER                      TR("Trainer", "Maestro/Allievo")
 #define TR_CHANS                        "Canali"
@@ -1110,12 +1089,10 @@
 #define TR_CHECKLIST                       "Mostra Checklist"
 #define TR_CHECKLIST_INTERACTIVE           TR3("Interatt-C", "Checklist interatt.", "Checklist interattiva")
 #define TR_AUX_SERIAL_MODE                 "Porta Seriale"
-#define TR_AUX2_SERIAL_MODE                "Porta Seriale 2"
 #define TR_AUX_SERIAL_PORT_POWER           "Potenza porta AUX"
 #define TR_SCRIPT                          "Script"
 #define TR_INPUTS                          "Ingresso"
 #define TR_OUTPUTS                         "Uscita"
-#define TR_CONFIRMRESET                    "Resettare TUTTI i dati?"
 #define TR_TOO_MANY_LUA_SCRIPTS            "Troppi script Lua!"
 #define TR_SPORT_UPDATE_POWER_MODE         "SP Power"
 #define TR_SPORT_UPDATE_POWER_MODES_1      "AUTO"
@@ -1152,10 +1129,8 @@
 #define TR_LAST_CHANNEL              "Ultimo canale"
 #define TR_FILL_BACKGROUND           "Riempi lo sfondo?"
 #define TR_BG_COLOR                  "Colore sfondo"
-#define TR_SLIDERS_TRIMS             "Sliders+Trims"
 #define TR_SLIDERS                   "Sliders"
 #define TR_FLIGHT_MODE               "Modo di volo"
-#define TR_INVALID_FILE              "File non valido"
 #define TR_TIMER_SOURCE              "Sorgente timer"
 #define TR_SIZE                      "Dimensione"
 #define TR_SHADOW                    "Ombra"
@@ -1181,8 +1156,7 @@
 // About screen
 #define TR_ABOUTUS                      TR(" INFO ", "INFO SU")
 
-#define TR_CHR_HOUR   'h'
-#define TR_CHR_INPUT  'I'   // Values between A-I will work
+#define TR_CHR_INPUT  "I"   // Values between A-I will work
 
 #define TR_BEEP_VOLUME                  "Volume Beep"
 #define TR_WAV_VOLUME                   "Volume Wav"
@@ -1193,15 +1167,12 @@
 #define TR_FLASH_WRITE                  "Scrivo flash..."
 #define TR_OTA_UPDATE                   "Aggiorn. OTA..."
 #define TR_MODULE_RESET                 "Reset modulo..."
-#define TR_UNKNOWN_RX                   "RX sconociuta"
 #define TR_UNSUPPORTED_RX               "RX non compatibile"
-#define TR_OTA_UPDATE_ERROR             "Errore agg. OTA"
 #define TR_DEVICE_RESET                 "Resetto dispositivo..."
 #define TR_ALTITUDE                     "Altitudine"
 #define TR_SCALE                        "Scala"
 #define TR_VIEW_CHANNELS                "Vedi Canali"
 #define TR_VIEW_NOTES                   "Vedi Note"
-#define TR_MODEL_SELECT                 "Seleziona Modello"
 #define TR_ID                           "ID"
 #define TR_PRECISION                    "Precisione"
 #define TR_RATIO                        "Ratio"
@@ -1233,7 +1204,6 @@
 #define TR_REMOVE_SCREEN                "Rimuovi schermo"
 #define TR_SETUP_WIDGETS                "Configura widget"
 #define TR_THEME                        "Tema"
-#define TR_SETUP                        "Imposta"
 #define TR_LAYOUT                       "Layout"
 #define TR_TEXT_COLOR                   "Colore testo"
 #define TR_MENU_INPUTS                  CHAR_INPUT "Ingressi"
@@ -1254,6 +1224,7 @@
 #define TR_MENU_OTHER                   "Altro"
 #define TR_MENU_INVERT                  "Inverti"
 #define TR_AUDIO_MUTE                   TR("Audio muto","Muto senza suono")
+#define TR_PWM_OUTPUT                  "PWM output"
 #define TR_JITTER_FILTER                "Filtro ADC"
 #define TR_DEAD_ZONE                    "Zona morta"
 #define TR_RTC_CHECK                    TR("Controllo RTC", "Controllo volt. RTC")
@@ -1265,13 +1236,9 @@
 #define TR_ADD_ALL_TRIMS_TO_SUBTRIMS    "Agg. Trim a Subtrim"
 #define TR_DUPLICATE                    "Duplica"
 #define TR_ACTIVATE                     "Setta Attivo"
-#define TR_RED                          "Rosso"
-#define TR_BLUE                         "Blu"
-#define TR_GREEN                        "Verde"
 #define TR_COLOR_PICKER                 "Picker Colori"
 #define TR_FIXED                        "Fixed"
 #define TR_EDIT_THEME_DETAILS           "Edita dett. tema"
-#define TR_THEME_COLOR_DEFAULT          "PREDEFINITO"
 #define TR_THEME_COLOR_PRIMARY1         "PRIMARIO1"
 #define TR_THEME_COLOR_PRIMARY2         "PRIMARIO2"
 #define TR_THEME_COLOR_PRIMARY3         "PRIMARIO3"
@@ -1319,6 +1286,7 @@
 #define TR_VOICE_SWEDISH                "Svedese"
 #define TR_VOICE_TAIWANESE              "Taiwanese"
 #define TR_VOICE_JAPANESE               "Giapponese"
+#define TR_VOICE_ARABIC                 "Arabo"
 #define TR_VOICE_HEBREW                 "Ebraico"
 #define TR_VOICE_UKRAINIAN              "Ucraino"
 #define TR_VOICE_KOREAN                 "coreano"

@@ -55,8 +55,6 @@ class SetupWidgetsPage : public NavWindow
  protected:
   uint8_t customScreenIdx;
   unsigned savedView = 0;
-
-  void deleteLater() override;
 };
 
 class SetupWidgetsPageSlot : public ButtonBase
@@ -69,7 +67,6 @@ class SetupWidgetsPageSlot : public ButtonBase
   WidgetsContainer* container = nullptr;
   uint8_t slotIndex = 0;
   bool openSettings = false;
-  lv_style_t borderStyle;
   lv_point_t borderPts[5];
   lv_obj_t* border;
 

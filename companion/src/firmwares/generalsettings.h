@@ -318,6 +318,8 @@ class GeneralSettings {
     bool disableRssiPoweroffAlarm;
     bool disableTrainerPoweroffAlarm;
     unsigned int usbMode;
+    bool usbChargeDisabled;
+    unsigned int trainerTipOnly;
     unsigned int hatsMode;
     unsigned int stickDeadZone;
     unsigned int jackMode;
@@ -397,6 +399,19 @@ class GeneralSettings {
     RawSource backlightSrc;
     RawSource volumeSrc;
 
+    unsigned int statusLedDim;
+    RawSource statusLedSrc;
+    enum StatusLedColor {
+      STATUS_LED_COLOR_DEFAULT,
+      STATUS_LED_COLOR_RED,
+      STATUS_LED_COLOR_GREEN,
+      STATUS_LED_COLOR_BLUE,
+    };
+
+    unsigned int statusLedError;
+    unsigned int statusLedReady;
+    unsigned int statusLedEmit;
+
     // Radio level tabs control (global settings)
     bool radioThemesDisabled;
     bool radioGFDisabled;
@@ -459,6 +474,7 @@ class GeneralSettings {
     unsigned int qmFavorites[MAX_QMFAVOURITES];
     char* qmFavoritesTools[MAX_QMFAVOURITES];
     bool oneLogPerDay;
+    bool keyLockEnabled;
 
     void switchConfigClear();
 

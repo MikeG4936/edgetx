@@ -25,6 +25,13 @@ set(ROTARY_ENCODER YES)
 set(HARDWARE_EXTERNAL_MODULE YES)
 set(NANO OFF)
 
+# DFU mode in the bootloader (firmware area of the internal flash), entered
+# with the CLI command "reboot dfu"
+option(BOOTLOADER_DFU "DFU mode in the bootloader" OFF)
+if(BOOTLOADER_DFU)
+  add_definitions(-DBOOTLOADER_DFU)
+endif()
+
 # for size report script
 set(CPU_TYPE_FULL STM32F429xI)
 set(TARGET_LINKER_DIR stm32f429_sdram)
@@ -55,8 +62,8 @@ if (PCB STREQUAL X10)
     set(DEFAULT_INTERNAL_MODULE ISRM_PXX2 CACHE STRING "Default internal module")
     set(BLUETOOTH ON)
     set(AUX_SERIAL OFF)
+    set(EXTERNAL_ANTENNA ON)
     add_definitions(-DHARDWARE_POWER_MANAGEMENT_UNIT)
-    add_definitions(-DMANUFACTURER_FRSKY)
   elseif (PCBREV STREQUAL T15)
     set(FLAVOUR t15)
     add_definitions(-DRADIO_FAMILY_T16)
@@ -71,14 +78,12 @@ if (PCB STREQUAL X10)
     # Aux2 is reserved for serial gimbal on this radio
     set(AUX2_SERIAL OFF)
     set(USB_CHARGE_LED YES)
-    add_definitions(-DMANUFACTURER_JUMPER)
     set(LCD_DRIVER lcd_st7796s_driver.cpp)
   elseif (PCBREV STREQUAL T16)
     set(FLAVOUR t16)
     add_definitions(-DRADIO_FAMILY_T16)
     set(DEFAULT_INTERNAL_MODULE MULTIMODULE CACHE STRING "Default internal module")
     option(BLUETOOTH "Support for bluetooth module" OFF)
-    add_definitions(-DMANUFACTURER_JUMPER)
     if (NOT BLUETOOTH)
       set(AUX2_SERIAL ON)
     endif()
@@ -93,7 +98,6 @@ if (PCB STREQUAL X10)
     set(DEFAULT_INTERNAL_MODULE MULTIMODULE CACHE STRING "Default internal module")
     option(BLUETOOTH "Support for bluetooth module" OFF)
     set(USB_CHARGER YES)
-    add_definitions(-DMANUFACTURER_RADIOMASTER)
     if (NOT BLUETOOTH)
       set(AUX2_SERIAL ON)
     endif()
@@ -104,7 +108,6 @@ if (PCB STREQUAL X10)
     add_definitions(-DRADIO_FAMILY_T16)
     set(DEFAULT_INTERNAL_MODULE MULTIMODULE CACHE STRING "Default internal module")
     option(BLUETOOTH "Support for bluetooth module" OFF)
-    add_definitions(-DMANUFACTURER_FATFISH)
     set(FLEXSW "2" CACHE STRING "Max flex inputs usable as switches")
     set(VIDEO_SWITCH ON)
   elseif (PCBREV STREQUAL V16)
@@ -112,11 +115,15 @@ if (PCB STREQUAL X10)
     add_definitions(-DRADIO_FAMILY_T16)
     set(DEFAULT_INTERNAL_MODULE CROSSFIRE CACHE STRING "Default internal module")
     option(BLUETOOTH "Support for bluetooth module" OFF)
-    add_definitions(-DMANUFACTURER_HELLORADIOSKY)
     set(FLEXSW "2" CACHE STRING "Max flex inputs usable as switches")
     set(AUX2_SERIAL OFF)
     set(CSD203_SENSOR ON)
+    set(CI1302_SENSOR ON)
+    set(USB_CHARGER YES)
+    set(V16_CHARGE_UI ON)
     set(FLYSKY_GIMBAL ON)
+    add_definitions(-DIMU_ICM42627)
+    add_definitions(-DIMU_SC7U22)
     if (BLUETOOTH)
       set(AUX_SERIAL OFF)
     endif()
@@ -125,7 +132,6 @@ if (PCB STREQUAL X10)
     add_definitions(-DRADIO_FAMILY_T16)
     set(DEFAULT_INTERNAL_MODULE MULTIMODULE CACHE STRING "Default internal module")
     option(BLUETOOTH "Support for bluetooth module" OFF)
-    add_definitions(-DMANUFACTURER_JUMPER)
     if (NOT BLUETOOTH)
       set(AUX2_SERIAL ON)
     endif()
@@ -134,18 +140,23 @@ if (PCB STREQUAL X10)
     set(FLAVOUR x10)
     set(DEFAULT_INTERNAL_MODULE XJT_PXX1 CACHE STRING "Default internal module")
     set(BLUETOOTH ON)
-    add_definitions(-DMANUFACTURER_FRSKY)
+    set(EXTERNAL_ANTENNA ON)
   endif()
 elseif (PCB STREQUAL X12S)
   set(DEFAULT_INTERNAL_MODULE XJT_PXX1 CACHE STRING "Default internal module")
   set(FLAVOUR x12s)
   set(BLUETOOTH ON)
+  set(EXTERNAL_ANTENNA ON)
   set(PCBREV "13" CACHE STRING "PCB Revision")
   set(AUX2_SERIAL ON) # wire to GPS
   set(USE_VS1053B ON)
   set(USE_ADS79xx ON)
   set(FONTS_TARGET x12s_fonts)
-  add_definitions(-DMANUFACTURER_FRSKY)
+endif()
+
+# Handset supports external antenna
+if(EXTERNAL_ANTENNA)
+  add_definitions(-DEXTERNAL_ANTENNA)
 endif()
 
 # enable GPS support if there is AUX port available unless otherwise disabled
@@ -290,6 +301,7 @@ add_library(board OBJECT EXCLUDE_FROM_ALL
   targets/common/arm/stm32/heartbeat_driver.cpp
   drivers/lsm6ds.cpp
   drivers/icm42627.cpp
+  drivers/sc7u22.cpp
   targets/common/arm/stm32/mixer_scheduler_driver.cpp
   targets/common/arm/stm32/module_timer_driver.cpp
   targets/common/arm/stm32/sticks_pwm_driver.cpp
@@ -342,6 +354,19 @@ set(FIRMWARE_SRC
 
 if (MULTIMODULE)
   add_definitions(-DMULTI_PROTOLIST)
+endif()
+
+if(CI1302_SENSOR)
+  # Via SRC (not target_sources(board ...)), same as io/frsky_firmware_update.cpp
+  # below: made available to SIMU/WASM builds, not just firmware. Live-sensor
+  # call sites are SIMU-guarded individually.
+  set(SRC ${SRC} drivers/CI1302.cpp)
+  add_definitions(-DVOICE_CONTROL_SENSOR)
+endif()
+
+if(V16_CHARGE_UI)
+  add_definitions(-DV16_CHARGE_UI)
+  set(SRC ${SRC} ${TARGET_SRC_DIR}/charge_ui.cpp)
 endif()
 
 set(SRC ${SRC}

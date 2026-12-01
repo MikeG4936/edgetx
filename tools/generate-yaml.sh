@@ -11,13 +11,13 @@ if [[ -n ${GCC_ARM} ]] ; then
   export PATH=${GCC_ARM}:$PATH
 fi
 
-: ${FLAVOR:="x10;t15;tx16s;pl18;nv14;pl18u;nb4p;x9d;x9dp2019;x9e;xlite;xlites;x7;tpro;t20;f16;gx12;st16;pa01;tx15;t15pro;tx16smk3;t22"}
-: ${SRCDIR:=$(dirname "$(pwd)/$0")/..}
+: ${FLAVOR:="x10;t15;pl18;nv14;pl18u;nb4p;x9d;x9dp2019;x9e;xlite;xlites;x7;tpro;t20;f16;gx12;gx10;st16;c14;pa01;tx15;gx15;t15pro;t15h7;t18h7;tx16smk3;t22;v12;h17;v15;n14"}
+: ${SRCDIR:="$(dirname "$SCRIPT_DIR")"}
 
-: ${COMMON_OPTIONS:="-DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_RULE_MESSAGES=OFF -Wno-dev -DDISABLE_COMPANION=YES -DCMAKE_MESSAGE_LOG_LEVEL=WARNING"}
+: ${COMMON_OPTIONS:="-DCMAKE_BUILD_TYPE=$BUILD_TYPE -DCMAKE_RULE_MESSAGES=OFF ${CMAKE_NO_AUTHOR_WARNINGS} -DDISABLE_COMPANION=YES -DCMAKE_MESSAGE_LOG_LEVEL=WARNING"}
 
-# wipe build directory clean
-rm -rf build && mkdir -p build && cd build
+# Scratch space under build/ - other build trees there are left alone
+GEN_ROOT=$(reset_scratch_build_dir gen-yaml) || exit 1
 
 target_names=$(echo "$FLAVOR" | tr '[:upper:]' '[:lower:]' | tr ';' '\n')
 
@@ -33,9 +33,14 @@ do
         exit 1
     fi
 
-    cmake ${BUILD_OPTIONS} "${SRCDIR}"
-    make native-configure
-    make -C native yaml_data
+    # Own build tree per target - a shared one leaks cached options between them
+    BUILD_DIR="${GEN_ROOT}/${target_name}"
 
-    rm -f CMakeCache.txt arm-none-eabi/CMakeCache.txt
+    cmake ${BUILD_OPTIONS} -S "${SRCDIR}" -B "${BUILD_DIR}"
+    cmake --build "${BUILD_DIR}" --target native-configure
+    cmake --build "${BUILD_DIR}/native" --target yaml_data
+
+    cmake -E rm -rf "${BUILD_DIR}"
 done
+
+cmake -E rm -rf "${GEN_ROOT}"

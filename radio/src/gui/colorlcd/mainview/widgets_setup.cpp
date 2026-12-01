@@ -45,7 +45,10 @@ SetupWidgetsPageSlot::SetupWidgetsPageSlot(Window* parent, const rect_t& rect,
         menu->addLine(STR_WIDGET_SETTINGS,
                       [=]() { new WidgetSettings(widget); });
       menu->addLine(STR_REMOVE_WIDGET,
-                    [=]() { container->removeWidget(slotIndex); });
+                    [=]() {
+                      container->removeWidget(slotIndex);
+                      storageDirty(EE_MODEL);
+                    });
     } else {
       addNewWidget(container, slotIndex);
     }
@@ -56,13 +59,6 @@ SetupWidgetsPageSlot::SetupWidgetsPageSlot(Window* parent, const rect_t& rect,
   etx_obj_add_style(lvobj, styles->border, LV_STATE_FOCUSED);
   etx_obj_add_style(lvobj, styles->border_color[COLOR_THEME_FOCUS_INDEX], LV_STATE_FOCUSED);
 
-  lv_style_init(&borderStyle);
-  lv_style_set_line_width(&borderStyle, PAD_BORDER);
-  lv_style_set_line_opa(&borderStyle, LV_OPA_COVER);
-  lv_style_set_line_dash_width(&borderStyle, PAD_BORDER);
-  lv_style_set_line_dash_gap(&borderStyle, PAD_BORDER);
-  lv_style_set_line_color(&borderStyle, makeLvColor(COLOR_THEME_SECONDARY2));
-
   borderPts[0] = {1, 1};
   borderPts[1] = {(lv_coord_t)(width() - 1), 1};
   borderPts[2] = {(lv_coord_t)(width() - 1), (lv_coord_t)(height() - 1)};
@@ -70,7 +66,8 @@ SetupWidgetsPageSlot::SetupWidgetsPageSlot(Window* parent, const rect_t& rect,
   borderPts[4] = {1, 1};
 
   border = lv_line_create(lvobj);
-  lv_obj_add_style(border, &borderStyle, LV_PART_MAIN);
+  etx_obj_add_style(border, styles->border_dash_line, LV_PART_MAIN);
+  etx_obj_add_style(border, styles->line_color[COLOR_THEME_SECONDARY2_INDEX], LV_PART_MAIN);
   lv_line_set_points(border, borderPts, 5);
 
   setFocusState();
@@ -104,6 +101,7 @@ void SetupWidgetsPageSlot::addNewWidget(WidgetsContainer* container,
       auto widget = container->getWidget(slotIndex);
       if (widget->hasOptions())
         new WidgetSettings(widget);
+      storageDirty(EE_MODEL);
     });
     if (cur && strcmp(cur, factory->getDisplayName()) == 0)
       selected = index;
@@ -152,15 +150,9 @@ void SetupWidgetsPage::onClicked()
 
 void SetupWidgetsPage::onCancel()
 {
-  deleteLater();
+  closeWindow();
+
   QuickMenu::openPage((QMPage)(QM_UI_SCREEN1 + customScreenIdx));
-}
-
-void SetupWidgetsPage::deleteLater()
-{
-  if (_deleted) return;
-
-  Window::deleteLater();
 
   // and continue async deletion...
   auto screen = customScreens[customScreenIdx];
@@ -169,6 +161,4 @@ void SetupWidgetsPage::deleteLater()
     viewMain->setCurrentMainView(savedView);
     viewMain->showTopBarEdgeTxButton();
   }
-
-  storageDirty(EE_MODEL);
 }

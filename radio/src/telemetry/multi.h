@@ -22,9 +22,10 @@
 #pragma once
 
 #include "timers_driver.h"
+#include "multi_buffer.h"
 
-#define MULTI_BUFFER_SIZE 177
-extern uint8_t * Multi_Buffer;
+// Multi_Buffer holds the raw Lua pipe ("Pipe", or "RLnk" for RadioLink)
+bool isMultiLuaPipe();
 
 /*
   Multiprotocol telemetry definition
@@ -89,6 +90,10 @@ Type 0x0B Spectrum Scanner telemetry data
    length: 6
    data[0] = start channel (2400 + x*0.333 Mhz)
    data[1-5] power levels
+
+Type 0x12 RadioLink/DumboRC P raw command payload
+   length: variable
+   data[0..] = raw command payload, used to send failsafe and gyro settings
 
 */
 

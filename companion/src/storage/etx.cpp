@@ -45,7 +45,7 @@ bool EtxFormat::load(RadioData & radioData)
     return false;
   }
 
-  bool result = LabelsStorageFormat::load(radioData);
+  bool result = TreeStorageFormat::load(radioData);
   mz_zip_reader_end(&zip_archive);
   return result;
 }
@@ -60,7 +60,7 @@ bool EtxFormat::write(RadioData & radioData)
     return false;
   }
 
-  bool result = LabelsStorageFormat::write(radioData);
+  bool result = TreeStorageFormat::write(radioData);
 
   if (result) {
     // finalize archive and get contents
@@ -174,11 +174,13 @@ bool EtxFormat::writeImageFile(const QString & filename)
     }
 
     statusMsg(tr("File written: %1").arg(filename));
-    return true;
+  } else {
+    // the non-existence of a Companion accessible image file is not fatal
+    // it may exist on the radio - so continue
+    statusMsg(tr("Unable to find and write image file: %1").arg(filename), QtWarningMsg);
   }
 
-  fatalMsg(tr("No application image cache"));
-  return false;
+  return true;
 }
 
 bool EtxFormat::getFileList(std::list<std::string>& filelist)

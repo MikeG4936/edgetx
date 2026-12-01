@@ -27,9 +27,19 @@
 #include "quick_menu.h"
 #include "radio_tools.h"
 #include "screen_setup.h"
+#include "theme_manager.h"
 #include "topbar.h"
 #include "view_channels.h"
 #include "widget.h"
+
+static void saveViewId(unsigned view)
+{
+  if (view != g_model.view) {
+    TRACE("save view #%d", view);
+    g_model.view = view;
+    storageDirty(EE_MODEL);
+  }
+}
 
 static void tile_view_deleted_cb(lv_event_t* e)
 {
@@ -41,15 +51,6 @@ static void tile_view_deleted_cb(lv_event_t* e)
   if (obj == target) {
     TRACE("CHILD_DELETED tile[%d]", lv_event_get_user_data(e));
     lv_obj_del(obj);
-  }
-}
-
-static void saveViewId(unsigned view)
-{
-  if (view != g_model.view) {
-    TRACE("save view #%d", view);
-    g_model.view = view;
-    storageDirty(EE_MODEL);
   }
 }
 
@@ -100,14 +101,16 @@ ViewMain::ViewMain() :
   lv_obj_set_user_data(tile_view, this);
   lv_obj_add_event_cb(tile_view, tile_view_scroll_begin, LV_EVENT_SCROLL_BEGIN, NULL);
   lv_obj_add_event_cb(tile_view, tile_view_scroll, LV_EVENT_SCROLL, nullptr);
-  lv_obj_add_event_cb(tile_view, tile_view_scroll_end, LV_EVENT_SCROLL_END,
-                      nullptr);
+  lv_obj_add_event_cb(tile_view, tile_view_scroll_end, LV_EVENT_SCROLL_END, nullptr);
 
   // create last to be on top
   topbar = new TopBar(this);
-}
+  headerIcon = new HeaderIcon(this, ICON_EDGETX, [=]() { QuickMenu::openQuickMenu(); });
 
-ViewMain::~ViewMain() { _instance = nullptr; }
+  onClosing([=]() {
+    _instance = nullptr;
+  });
+}
 
 void ViewMain::addMainView(WidgetsContainer* view, uint32_t viewId)
 {
@@ -126,8 +129,26 @@ void ViewMain::addMainView(WidgetsContainer* view, uint32_t viewId)
   view->show();
 }
 
-void ViewMain::setTopbarVisible(float visible) { topbar->setVisible(visible); }
-void ViewMain::setEdgeTxButtonVisible(float visible) { topbar->setEdgeTxButtonVisible(visible); }
+void ViewMain::setTopbarVisible(float visible)
+{
+  topbar->setVisible(visible);
+}
+
+void ViewMain::setEdgeTxButtonVisible(float visible)
+{
+  headerIcon->show(isVisible);
+
+  if (isVisible)
+  {
+    coord_t y = 0;
+    if (visible == 0.0f) {
+      y = -EdgeTxStyles::MENU_HEADER_HEIGHT;
+    } else if (visible > 0.0f && visible < 1.0f){
+      y = -(float)EdgeTxStyles::MENU_HEADER_HEIGHT * (1.0f - visible);
+    }
+    if (y != headerIcon->top()) headerIcon->setTop(y);
+  }
+}
 
 unsigned ViewMain::getMainViewsCount() const
 {
@@ -144,7 +165,14 @@ void ViewMain::setCurrentMainView(unsigned viewId)
   lv_obj_set_tile_id(tile_view, viewId, 0, LV_ANIM_OFF);
 }
 
-void setRequestedMainView(uint8_t view) { g_model.view = view; }
+void setRequestedMainView(uint8_t view)
+{
+  auto viewMain = ViewMain::instance();
+  if (view < viewMain->getMainViewsCount()) {
+    viewMain->setCurrentMainView(view);
+    saveViewId(view);
+  }
+}
 
 void ViewMain::nextMainView()
 {
@@ -180,8 +208,8 @@ void ViewMain::updateTopbarVisibility()
   int leftScroll = scrollPos % width();
   if (leftScroll == 0) {
     int view = scrollPos / pageWidth;
-    setTopbarVisible(hasTopbar(view));
-    setEdgeTxButtonVisible(hasTopbar(view) || isAppMode(view));
+    setTopbarVisible(isVisible && hasTopbar(view) ? 1.0f : 0.0f);
+    showTopBarEdgeTxButton();
   } else {
     int leftIdx = scrollPos / pageWidth;
     bool leftTopbar = hasTopbar(leftIdx);
@@ -190,15 +218,15 @@ void ViewMain::updateTopbarVisibility()
     float ratio;
 
     if (leftTopbar && rightTopbar) {
-      ratio = 1.0;
+      ratio = 1.0f;
     } else if (leftTopbar) {
       // scrolling from a screen with Topbar
-      ratio = 1.0 - (float)leftScroll / (float)pageWidth;
+      ratio = 1.0f - (float)leftScroll / (float)pageWidth;
     } else if (rightTopbar) {
       // scrolling to a screen with Topbar
       ratio = (float)leftScroll / (float)pageWidth;
     } else {
-      ratio = 0.0;
+      ratio = 0.0f;
     }
 
     setTopbarVisible(ratio);
@@ -209,15 +237,15 @@ void ViewMain::updateTopbarVisibility()
     ratio = (float)leftScroll / (float)pageWidth;
 
     if (leftTopbar && rightTopbar) {
-      ratio = 1.0;
+      ratio = 1.0f;
     } else if (leftTopbar) {
       // scrolling from a screen with Topbar
-      ratio = 1.0 - (float)leftScroll / (float)pageWidth;
+      ratio = 1.0f - (float)leftScroll / (float)pageWidth;
     } else if (rightTopbar) {
       // scrolling to a screen with Topbar
       ratio = (float)leftScroll / (float)pageWidth;
     } else {
-      ratio = 0.0;
+      ratio = 0.0f;
     }
 
     setEdgeTxButtonVisible(ratio);
@@ -261,25 +289,20 @@ void ViewMain::onCancel()
 
 void ViewMain::refreshWidgetSelectTimer()
 {
-  if (!widget_select_timer) {
-    widget_select_timer = lv_timer_create(ViewMain::ws_timer, 10 * 1000, this);
-  } else {
-    lv_timer_reset(widget_select_timer);
-  }
+  widgetSelectCancelTime = get_tmr10ms() + 1000; // 10 seconds
 }
 
-bool ViewMain::enableWidgetSelect(bool enable)
+void ViewMain::enableWidgetSelect(bool enable)
 {
   TRACE("enableWidgetSelect(%d)", enable);
-  // TODO: start timer
-  if (widget_select == enable) return false;
+  if (widget_select == enable) return;
   widget_select = enable;
 
   lv_obj_t* tile = lv_tileview_get_tile_act(tile_view);
-  if (!tile) return true;
+  if (!tile) return;
 
   auto cont_obj = lv_obj_get_child(tile, 0);
-  if (!cont_obj) return true;
+  if (!cont_obj) return;
 
   auto cont = (WidgetsContainer*)lv_obj_get_user_data(cont_obj);
 
@@ -293,29 +316,21 @@ bool ViewMain::enableWidgetSelect(bool enable)
     lv_obj_clear_flag(tile_view, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_clear_flag(tile_view, LV_OBJ_FLAG_SCROLL_CHAIN_HOR);
     lv_obj_clear_flag(tile_view, LV_OBJ_FLAG_SCROLL_CHAIN_VER);
+
+    refreshWidgetSelectTimer();
   } else {
     lv_obj_add_flag(tile_view, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(tile_view, LV_OBJ_FLAG_SCROLL_CHAIN_HOR);
     lv_obj_add_flag(tile_view, LV_OBJ_FLAG_SCROLL_CHAIN_VER);
 
-    if (widget_select_timer) {
-      lv_timer_del(widget_select_timer);
-      widget_select_timer = nullptr;
-    }
+    widgetSelectCancelTime = 0;
   }
-
-  return true;
-}
-
-void ViewMain::ws_timer(lv_timer_t* t)
-{
-  ViewMain* view = (ViewMain*)t->user_data;
-  if (!view) return;
-  view->enableWidgetSelect(false);
 }
 
 bool ViewMain::onLongPress()
 {
+  killAllEvents();
+  lv_indev_reset(nullptr, nullptr);
   if (isAppMode()) {
     int view = getCurrentMainView();
     if (customScreens[view]->getWidget(0))
@@ -323,8 +338,6 @@ bool ViewMain::onLongPress()
   } else {
     enableWidgetSelect(true);
   }
-  killEvents(KEY_ENTER);
-  lv_indev_wait_release(lv_indev_get_act());
   return false;
 }
 
@@ -333,8 +346,8 @@ void ViewMain::show(bool visible)
   if (deleted()) return;
   isVisible = visible;
   int view = getCurrentMainView();
-  setTopbarVisible(visible && hasTopbar(view));
-  setEdgeTxButtonVisible(visible && (hasTopbar(view) || isAppMode()));
+  setTopbarVisible(isVisible && hasTopbar(view) ? 1.0f : 0.0f);
+  showTopBarEdgeTxButton();
   for (int i = 0; i < MAX_CUSTOM_SCREENS; i += 1) {
     if (customScreens[i]) {
       customScreens[i]->show(visible);
@@ -369,22 +382,24 @@ bool ViewMain::hasTopbar(unsigned view)
 
 void ViewMain::showTopBarEdgeTxButton()
 {
-  topbar->setEdgeTxButtonVisible(hasTopbar() || isAppMode());
+  setEdgeTxButtonVisible(isVisible && (hasTopbar() || isAppMode()) ? 1.0f : 0.0f);
 }
 
 void ViewMain::hideTopBarEdgeTxButton()
 {
-  topbar->setEdgeTxButtonVisible(0.0);
+  setEdgeTxButtonVisible(0.0f);
 }
 
 void ViewMain::_refreshWidgets()
 {
-  if (!_deleted) {
+  if (!deleted()) {
     topbar->refreshWidgets(isVisible && hasTopbar());
     for (int i = 0; i < MAX_CUSTOM_SCREENS; i += 1) {
       if (customScreens[i])
         customScreens[i]->refreshWidgets(isVisible);
     }
+    if (widget_select && widgetSelectCancelTime < get_tmr10ms())
+      enableWidgetSelect(false);
   }
 }
 

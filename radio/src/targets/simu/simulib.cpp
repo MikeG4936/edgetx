@@ -46,7 +46,29 @@
 #endif
 
 #include <assert.h>
+#include <clocale>
 #include <deque>
+#include <stdint.h>
+#if defined(__wasm__)
+#include <thread>
+#endif
+
+// Dummy CPU ID
+static const uint32_t cpu_uid_data[3] = {0x12345678, 0x55AA55AA, 0x87654321};
+const uint32_t * const cpu_uid = &cpu_uid_data[0];
+
+// Monotonic event counter incremented each time haptic fires.
+// Host (WasmSimulatorInterface) compares against last-seen value to detect new events.
+uint32_t simuHapticValue = 0;
+
+// Required stubs — called by firmware but no-ops in simulator
+void hapticOn(uint32_t pwmPercent) { (void)pwmPercent; }
+void hapticOff() {}
+
+// WASM export — polled by host every 50ms to detect haptic events
+uint32_t WASM_EXPORT(simuGetHaptic)() {
+  return simuHapticValue;
+}
 
 int g_snapshot_idx = 0;
 
@@ -57,10 +79,14 @@ char * main_thread_error = nullptr;
 bool simu_shutdown = false;
 bool simu_running = false;
 bool simuCreateDefaultSettings = false;
+bool simuInitDone = false;
+bool simuBootComplete = false;
 
 
 volatile rotenc_t rotencValue = 0;
+#if defined(COLORLCD)
 volatile uint32_t rotencDt = 0;
+#endif
 
 rotenc_t rotaryEncoderGetValue()
 {
@@ -70,7 +96,6 @@ rotenc_t rotaryEncoderGetValue()
 extern const etx_hal_adc_driver_t simu_adc_driver;
 
 void lcdCopy(void * dest, void * src);
-void lcdFlushed();
 
 #if defined(AUX_SERIAL) || defined(AUX2_SERIAL)
 static void hostSerialInit();
@@ -78,6 +103,11 @@ static void hostSerialInit();
 
 void simuInit()
 {
+  // Force the C locale for numeric conversions (strtof/strtod, etc.),
+  // otherwise the simulator picks up the host locale (e.g. es_ES) which
+  // uses a comma as decimal separator and breaks Lua number parsing.
+  setlocale(LC_NUMERIC, "C");
+
 #if defined(ROTARY_ENCODER_NAVIGATION)
   rotencValue = 0;
 #endif
@@ -123,10 +153,45 @@ void simuCreateDefaults()
   simuCreateDefaultSettings = true;
 }
 
-void simuStart(bool tests)
+#if defined(__wasm__)
+static int32_t simuUtcOffset = 0;
+#endif
+
+bool simuLocalTime(time_t t, struct tm* result)
+{
+  struct tm* tmp;
+#if defined(__wasm__)
+  t += simuUtcOffset;
+  tmp = gmtime(&t);
+#else
+  tmp = localtime(&t);
+#endif
+  if (tmp == nullptr) return false;
+  *result = *tmp;
+  return true;
+}
+
+time_t simuLocalTimeToEpoch(struct tm* tm)
+{
+#if defined(__wasm__)
+  // wasi-libc's mktime() is timezone-less, i.e. equivalent to timegm()
+  time_t t = mktime(tm);
+  return t == (time_t)-1 ? t : t - simuUtcOffset;
+#else
+  return mktime(tm);
+#endif
+}
+
+static void simuStartImpl(bool tests, int32_t utcOffset, bool bootOnThread)
 {
   if (simu_running)
     return;
+
+#if defined(__wasm__)
+  simuUtcOffset = utcOffset;
+#else
+  (void)utcOffset;
+#endif
 
 #if !defined(COLORLCD)
   menuLevel = 0;
@@ -134,6 +199,8 @@ void simuStart(bool tests)
 
   startOptions = (tests ? 0 : OPENTX_START_NO_SPLASH | OPENTX_START_NO_CALIBRATION | OPENTX_START_NO_CHECKS);
   simu_shutdown = false;
+  simuInitDone = false;
+  simuBootComplete = false;
 
   /*
     g_tmr10ms must be non-zero otherwise some SF functions (that use this timer as a marker when it was last executed)
@@ -152,20 +219,19 @@ void simuStart(bool tests)
 
 #if defined(RTCLOCK)
   time_t rawtime;
-  struct tm * timeinfo;
+  struct tm timeinfo;
   time (&rawtime);
-  timeinfo = localtime (&rawtime);
 
-  if (timeinfo != nullptr) {
+  if (simuLocalTime(rawtime, &timeinfo)) {
     struct gtm gti;
-    gti.tm_sec  = timeinfo->tm_sec;
-    gti.tm_min  = timeinfo->tm_min;
-    gti.tm_hour = timeinfo->tm_hour;
-    gti.tm_mday = timeinfo->tm_mday;
-    gti.tm_mon  = timeinfo->tm_mon;
-    gti.tm_year = timeinfo->tm_year;
-    gti.tm_wday = timeinfo->tm_wday;
-    gti.tm_yday = timeinfo->tm_yday;
+    gti.tm_sec  = timeinfo.tm_sec;
+    gti.tm_min  = timeinfo.tm_min;
+    gti.tm_hour = timeinfo.tm_hour;
+    gti.tm_mday = timeinfo.tm_mday;
+    gti.tm_mon  = timeinfo.tm_mon;
+    gti.tm_year = timeinfo.tm_year;
+    gti.tm_wday = timeinfo.tm_wday;
+    gti.tm_yday = timeinfo.tm_yday;
     g_rtcTime = gmktime(&gti);
   } else {
     g_rtcTime = rawtime;
@@ -176,8 +242,18 @@ void simuStart(bool tests)
   lcdInit();
 
 #if !defined(SIMU_BOOTLOADER)
-  simuMain();
+#if defined(__wasm__)
+  if (bootOnThread) {
+    std::thread(simuMain).detach();
+  } else {
+    simuMain();
+  }
 #else
+  (void)bootOnThread;
+  simuMain();
+#endif
+#else
+  (void)bootOnThread;
   pthread_attr_t attr;
   pthread_attr_init(&attr);
   struct sched_param sp;
@@ -190,6 +266,18 @@ void simuStart(bool tests)
 
   simu_running = true;
 }
+
+void simuStart(bool tests, int32_t utcOffset)
+{
+  simuStartImpl(tests, utcOffset, false);
+}
+
+#if defined(__wasm__)
+void simuStartAsync(bool tests, int32_t utcOffset)
+{
+  simuStartImpl(tests, utcOffset, true);
+}
+#endif
 
 extern task_handle_t mixerTaskId;
 extern task_handle_t menusTaskId;
@@ -206,11 +294,45 @@ void simuStop()
   task_shutdown_all();
 
   simu_running = false;
+  simuInitDone = false;
+  simuBootComplete = false;
 }
 
 bool simuIsRunning()
 {
   return simu_running;
+}
+
+// Lua is up once the interpreter reached its steady state (or is parked
+// behind a standalone script). Builds without Lua are always ready.
+static bool simuLuaReady()
+{
+#if defined(LUA)
+  if (luaState == INTERPRETER_RUNNING) return true;
+#if defined(COLORLCD)
+  if (luaState == INTERPRETER_PAUSED) return true;
+#endif
+  return false;
+#else
+  return true;
+#endif
+}
+
+void simuCheckBootComplete()
+{
+  if (simuInitDone && !simuBootComplete && simuLuaReady())
+    simuBootComplete = true;
+}
+
+void simuGuiHook()
+{
+  simuCheckBootComplete();
+  simuUiTreePoll();
+}
+
+bool simuIsBootComplete()
+{
+  return simu_running && simuBootComplete;
 }
 
 bool simuLcdChanged()
@@ -336,9 +458,10 @@ void setSelectedUsbMode(int mode) {}
 void delay_ms(uint32_t ms) { }
 void delay_us(uint16_t us) { }
 
-void flashWrite(uint32_t *address, const uint32_t *buffer)
+bool flashWrite(uint32_t *address, const uint32_t *buffer)
 {
   sleep_ms(10);
+  return true;
 }
 
 uint32_t isBootloaderStart(const uint8_t * block)
@@ -360,8 +483,6 @@ void serialPutc(char c) { }
 void boardOff()
 {
 }
-
-void hapticOff() {}
 
 #if defined(HAS_HARDWARE_OPTIONS)
 HardwareOptions hardwareOptions;
@@ -396,9 +517,21 @@ void rtcGetTime(struct gtm * t)
 {
 }
 
-void rtcSetTime(const struct gtm * t)
+uint16_t rtcGetTimeMs(struct gtm * t)
+{
+  rtcGetTime(t);
+  return 0;
+}
+
+void rtcDriverSetTime(const struct gtm * t)
 {
 }
+
+int32_t rtcGetCalibration() { return 0; }
+void rtcSetCalibration(int32_t units) { (void)units; }
+gtime_t rtcGetCalibrationRef() { return 0; }
+void rtcSetCalibrationRef(gtime_t t) { (void)t; }
+void rtcClearCalibrationRef() {}
 
 #if defined(PCBTARANIS)
 void sdPoll10ms() {}
@@ -648,6 +781,12 @@ void simuTouchUp()
 void simuRotaryEncoderEvent(int32_t steps)
 {
 #if defined(ROTARY_ENCODER_NAVIGATION)
+  if (steps == 0) return;
+  if (g_eeGeneral.rotEncMode == ROTARY_ENCODER_MODE_INVERT_BOTH)
+    steps = -steps;
+#if defined(COLORLCD)
+  rotencDt = time_get_ms();
+#endif
   rotencValue += steps * ROTARY_ENCODER_GRANULARITY;
 #endif
 }
@@ -675,6 +814,12 @@ int32_t simuGetCapability(uint8_t cap)
       return (auxSerialGetPort(SP_AUX1) != nullptr) ? 1 : 0;
     case 5:  // CAP_SERIAL_AUX2
       return (auxSerialGetPort(SP_AUX2) != nullptr) ? 1 : 0;
+    case 6:  // CAP_TELEM_CROSSFIRE
+#if defined(CROSSFIRE)
+      return 1;
+#else
+      return 0;
+#endif
     default:
       return 0;
   }
@@ -697,9 +842,11 @@ void simuSendTelemetry(uint8_t module, uint8_t protocol,
     case 1:  // SIMU_TELEMETRY_PROTOCOL_FRSKY_HUB
       frskyDProcessPacket(module, data, len);
       break;
+#if defined(CROSSFIRE)
     case 2:  // SIMU_TELEMETRY_PROTOCOL_CROSSFIRE
       processCrossfireTelemetryFrame(module, (uint8_t*)data, len);
       break;
+#endif
     case 3:  // SIMU_TELEMETRY_PROTOCOL_FRSKY_HUB_OOB
       if (len >= 3) {
         uint8_t id = data[0];
@@ -721,7 +868,8 @@ void simuLuaReloadPermanentScripts()
 
 void simuLcdFlushed()
 {
-  ::lcdFlushed();
+  if (simu_running)
+    lcdFlushed();
 }
 
 uint8_t simuGetMaxTrainerChannels()

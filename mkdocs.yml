@@ -33,6 +33,7 @@ theme:
     - content.action.edit
 
 markdown_extensions:
+  - abbr
   - admonition
   - pymdownx.details
   - pymdownx.superfences
@@ -75,6 +76,7 @@ nav:
       - Qt Creator: building/qt-creator.md
   - Hardware Reference:
     - Radio Specifications: hardware/radio-specs.md
+    - STM32 Platform Support: hardware/stm32-platforms.md
     - DMA Mappings:
       - RadioMaster TX16S: hardware/dma-mapping-tx16s.md
       - FlySky NV14: hardware/dma-mapping-nv14.md
@@ -91,10 +93,12 @@ nav:
     - Unbrick Your Radio: troubleshooting/unbrick.md
   - Development:
     - CLI Commands: development/cli-commands.md
+    - Code Generation: development/code-generation.md
     - Control Inputs: development/control-inputs.md
     - External Module Protocols: development/external-module-protocols.md
     - YAML Parser/Generator: development/yaml-parser-generator.md
     - Mixer Synchronisation: development/mixer-synchronisation.md
+    - Header Guidelines: development/header-guidelines.md
 
 exclude_docs: |
   README.md

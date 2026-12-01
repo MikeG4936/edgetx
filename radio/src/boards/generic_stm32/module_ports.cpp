@@ -44,7 +44,12 @@
 
 #define INTMODULE_USART_IRQ_PRIORITY 5
 
-static const stm32_usart_t intmoduleUSART = {
+// NOTE: Must NOT be `const` on STM32H5/H7RS because stm32_usart_init_rx_dma()
+//       writes to the `llNode` field via DMA linked-list initialization.
+//       A `const` declaration would place this in .rodata (flash) on Cortex-M,
+//       and the const-cast writes would either HardFault or silently corrupt
+//       adjacent memory, breaking all serial ports that share the same bus.
+static stm32_usart_t intmoduleUSART = {
   .USARTx = INTMODULE_USART,
   .txGPIO = INTMODULE_TX_GPIO,
   .rxGPIO = INTMODULE_RX_GPIO,
@@ -68,6 +73,12 @@ static const stm32_usart_t intmoduleUSART = {
   .rxDMA_Stream = 0,
   .rxDMA_Channel = 0,
 #endif
+  // Internal module is full-duplex (no direction pin).
+  .set_input = nullptr,
+  // TX DMA is used for half-duplex completion IRQ only. Not needed for
+  // full-duplex; explicit zero avoids the uninitialized -> WWDG_IRQn trap.
+  .txDMA_IRQn = (IRQn_Type)0,
+  .txDMA_IRQ_Prio = 0,
 };
 
 DEFINE_STM32_SERIAL_PORT(InternalModule, intmoduleUSART, INTMODULE_FIFO_SIZE, 0);
@@ -131,7 +142,8 @@ DEFINE_STM32_SOFTSERIAL_PORT(InternalModule, intmoduleTimer);
 
 #define EXTMODULE_USART_IRQ_PRIORITY 6
 
-static const stm32_usart_t extmoduleUSART = {
+// NOTE: Must NOT be `const` on STM32H5/H7RS - see intmoduleUSART comment.
+static stm32_usart_t extmoduleUSART = {
   .USARTx = EXTMODULE_USART,
   .txGPIO = EXTMODULE_TX_GPIO,
   .rxGPIO = EXTMODULE_RX_GPIO,
@@ -152,13 +164,13 @@ DEFINE_STM32_SERIAL_PORT(ExternalModule, extmoduleUSART, INTMODULE_FIFO_SIZE, 0)
 
 
 #if (defined(EXTMODULE_TX_INVERT_GPIO) && defined(EXTMODULE_RX_INVERT_GPIO)) \
-  || defined(STM32H7) || defined(STM32H7RS)
+  || defined(STM32H5) || defined(STM32H7) || defined(STM32H7RS)
 
 #define HAS_EXTMODULE_INVERTERS
 
 static void _extmod_set_inverted(uint8_t enable)
 {
-#if defined(STM32H7) || defined(STM32H7RS)
+#if defined(STM32H5) || defined(STM32H7) || defined(STM32H7RS)
 #ifdef EXTMODULE_USART
   stm32_usart_rx_inversion(&extmoduleUSART, !enable);
   stm32_usart_tx_inversion(&extmoduleUSART, !enable);
@@ -207,6 +219,7 @@ DEFINE_STM32_SERIAL_PORT(SbusTrainer, sbus_trainer_USART, 32, 0);
 
 #endif
 
+#if defined(EXTMODULE_TIMER)
 static stm32_pulse_dma_tc_cb_t _ext_timer_DMA_TC_Callback;
 
 static const stm32_pulse_timer_t extmoduleTimer = {
@@ -227,9 +240,11 @@ static const stm32_pulse_timer_t extmoduleTimer = {
 static_assert(__STM32_PULSE_IS_TIMER_CHANNEL_SUPPORTED(EXTMODULE_TIMER_Channel),
               "Unsupported timer channel");
 
+#if !defined(STM32H5) && !defined(STM32H7RS)
 // Make sure the DMA channel is supported
 static_assert(__STM32_DMA_IS_STREAM_SUPPORTED(EXTMODULE_TIMER_DMA_STREAM),
               "Unsupported DMA stream");
+#endif
 
 #if !defined(EXTMODULE_TIMER_DMA_IRQHandler)
 #error "Missing EXTMODULE_TIMER_DMA_IRQHandler definition"
@@ -250,6 +265,7 @@ extern "C" void EXTMODULE_TIMER_IRQHandler()
 }
 
 DEFINE_STM32_SOFTSERIAL_PORT(ExternalModule, extmoduleTimer);
+#endif // EXTMODULE_TIMER
 
 #if defined(TRAINER_MODULE_CPPM_TIMER)
 
@@ -293,7 +309,8 @@ static void _set_sport_input(uint8_t enable)
 #endif
 
 #if defined(TELEMETRY_USART)
-static const stm32_usart_t sportUSART = {
+// NOTE: Must NOT be `const` on STM32H5/H7RS - see intmoduleUSART comment.
+static stm32_usart_t sportUSART = {
   .USARTx = TELEMETRY_USART,
   .txGPIO = TELEMETRY_TX_GPIO,
   .rxGPIO = TELEMETRY_RX_GPIO,
@@ -311,7 +328,7 @@ static const stm32_usart_t sportUSART = {
   .rxDMA_Stream = 0,
   .rxDMA_Channel = 0,
 #endif
-#if defined(STM32H7) || defined(STM32H7RS)
+#if defined(STM32H5) || defined(STM32H7) || defined(STM32H7RS)
   .set_input = nullptr,
 #else
   .set_input = _set_sport_input,
@@ -336,13 +353,13 @@ static void _sport_direction_init()
 #endif
 
 
-#if (defined(TELEMETRY_TX_REV_GPIO) && defined(TELEMETRY_RX_REV_GPIO)) || defined(STM32H7) || defined(STM32H7RS)
+#if (defined(TELEMETRY_TX_REV_GPIO) && defined(TELEMETRY_RX_REV_GPIO)) || defined(STM32H5) || defined(STM32H7) || defined(STM32H7RS)
 
 #define HAS_SPORT_INVERTER
 
 static void _sport_set_inverted(uint8_t enable)
 {
-#if defined(STM32H7) || defined(STM32H7RS)
+#if defined(STM32H5) || defined(STM32H7) || defined(STM32H7RS)
 #if defined(TELEMETRY_USART)
   stm32_usart_rx_inversion(&sportUSART, !enable);
   stm32_usart_tx_inversion(&sportUSART, !enable);
@@ -489,6 +506,7 @@ static const etx_module_port_t _external_ports[] = {
 #endif
   },
 #endif
+#if defined(EXTMODULE_TIMER)
   // Timer output on PPM
   {
     .port = ETX_MOD_PORT_TIMER,
@@ -515,6 +533,7 @@ static const etx_module_port_t _external_ports[] = {
     .set_inverted = nullptr,
 #endif
   },
+#endif // EXTMODULE_TIMER
 #if !defined(EXTMODULE_USART) && defined(TRAINER_MODULE_SBUS_USART)
   // RX on HEARTBEAT
   {
@@ -600,7 +619,7 @@ const etx_module_t _sport_module = {
 
 #endif // SPORT_UPDATE_PWR_GPIO
 
-#if !defined(RADIO_X10E)
+#if !defined(RADIO_X10EXPRESS)
 uint32_t __pxx1_get_inverter_comp() { return 1; }
 #endif
 

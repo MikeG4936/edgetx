@@ -22,9 +22,56 @@
 // This file is auto-generated via cfn_sorter.sh. Do not edit.
 
 #include "dataconstants.h"
+#include "hal_keys_lock.h"
 
 Functions cfn_sorted[] = {
-#if defined(TRANSLATIONS_CN)
+#if defined(TRANSLATIONS_AR)
+  /* Trainer */ FUNC_TRAINER,
+  /* Trim فوري */ FUNC_INSTANT_TRIM,
+  /* Vario */ FUNC_VARIO,
+  /* إضاءة RGB */ FUNC_RGB_LED,
+  /* إعادة ضبط */ FUNC_RESET,
+  /* إيقاف المكبر */ FUNC_DISABLE_AUDIO_AMP,
+#if defined(DEBUG)
+  /* اختبار */ FUNC_TEST,
+#endif
+#if !OLED_SCREEN
+  /* الإضاءة */ FUNC_BACKLIGHT,
+#endif
+#if OLED_SCREEN
+  /* السطوع */ FUNC_BACKLIGHT,
+#endif
+#if defined(VIDEO_SWITCH)
+  /* الشاشة للفيديو */ FUNC_LCD_TO_VIDEO,
+#endif
+  /* الصوت */ FUNC_VOLUME,
+  /* اهتزاز */ FUNC_HAPTIC,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* بلا أزرار */ FUNC_DISABLE_KEYS,
+#endif
+#if defined(COLORLCD)
+  /* بلا لمس */ FUNC_DISABLE_TOUCH,
+#endif
+  /* تجاوز */ FUNC_OVERRIDE_CHANNEL,
+  /* تشغيل صوت */ FUNC_PLAY_SOUND,
+  /* تشغيل ملف */ FUNC_PLAY_TRACK,
+  /* تعديل */ FUNC_ADJUST_GVAR,
+  /* تعيين الشاشة */ FUNC_SET_SCREEN,
+  /* ربط الموديول */ FUNC_BIND,
+  /* سجلات SD */ FUNC_LOGS,
+  /* سكربت Lua */ FUNC_PLAY_SCRIPT,
+  /* ضبط */ FUNC_SET_TIMER,
+  /* ضبط Failsafe */ FUNC_SET_FAILSAFE,
+#if defined(FUNCTION_SWITCHES)
+  /* ضغط مفتاح */ FUNC_PUSH_CUST_SWITCH,
+#endif
+  /* فحص المدى */ FUNC_RANGECHECK,
+  /* لقطة شاشة */ FUNC_SCREENSHOT,
+  /* موسيقى */ FUNC_BACKGND_MUSIC,
+  /* موسيقى || */ FUNC_BACKGND_MUSIC_PAUSE,
+  /* نطق قيمة */ FUNC_PLAY_VALUE,
+  /* وضع السباق */ FUNC_RACING_MODE,
+#elif defined(TRANSLATIONS_CN)
 #if !OLED_SCREEN
   /* 背光 */ FUNC_BACKLIGHT,
 #endif
@@ -62,6 +109,9 @@ Functions cfn_sorted[] = {
   /* 暂停背景音乐 */ FUNC_BACKGND_MUSIC_PAUSE,
   /* 振动 */ FUNC_HAPTIC,
   /* LUA脚本 */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
@@ -76,7 +126,7 @@ Functions cfn_sorted[] = {
   /* Hrát zvuk */ FUNC_PLAY_SOUND,
   /* Hudba */ FUNC_BACKGND_MUSIC,
   /* Hudba pauza */ FUNC_BACKGND_MUSIC_PAUSE,
-  /* Insta-Trim */ FUNC_INSTANT_TRIM,
+  /* Instantní trim */ FUNC_INSTANT_TRIM,
 #if OLED_SCREEN
   /* Jas */ FUNC_BACKLIGHT,
 #endif
@@ -86,9 +136,12 @@ Functions cfn_sorted[] = {
 #endif
   /* Loguj na SD */ FUNC_LOGS,
   /* Lua Skript */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
+  /* Modul bind */ FUNC_BIND,
   /* Nastav */ FUNC_ADJUST_GVAR,
-  /* Nastavit Failsafe */ FUNC_SET_FAILSAFE,
+  /* Nastavit failsafe */ FUNC_SET_FAILSAFE,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if !OLED_SCREEN
   /* Podsvětlení */ FUNC_BACKLIGHT,
 #endif
@@ -117,11 +170,11 @@ Functions cfn_sorted[] = {
 #endif
   /* Baggrund musik */ FUNC_BACKGND_MUSIC,
   /* Baggrund musik || */ FUNC_BACKGND_MUSIC_PAUSE,
+  /* Fast trim */ FUNC_INSTANT_TRIM,
   /* Højdemåler */ FUNC_VARIO,
 #if defined(COLORLCD)
   /* Ikke berøringsaktiv */ FUNC_DISABLE_TOUCH,
 #endif
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
   /* Juster */ FUNC_ADJUST_GVAR,
 #if defined(VIDEO_SWITCH)
   /* LCD til Video */ FUNC_LCD_TO_VIDEO,
@@ -129,6 +182,9 @@ Functions cfn_sorted[] = {
   /* Lua skript */ FUNC_PLAY_SCRIPT,
   /* Lydstyrke */ FUNC_VOLUME,
   /* Modul tilslut */ FUNC_BIND,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
   /* Nulstil */ FUNC_RESET,
   /* Overskriv */ FUNC_OVERRIDE_CHANNEL,
   /* RGB lys */ FUNC_RGB_LED,
@@ -162,7 +218,7 @@ Functions cfn_sorted[] = {
 #if OLED_SCREEN
   /* Helligkeit */ FUNC_BACKLIGHT,
 #endif
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if defined(COLORLCD)
   /* Kein Touch */ FUNC_DISABLE_TOUCH,
 #endif
@@ -178,14 +234,17 @@ Functions cfn_sorted[] = {
   /* LS setzen */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* Lua-Skript */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
-  /* RacingMode */ FUNC_RACING_MODE,
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Module Bind */ FUNC_BIND,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
+  /* Racing Mode */ FUNC_RACING_MODE,
+  /* Range Check */ FUNC_RANGECHECK,
   /* RGB LED */ FUNC_RGB_LED,
   /* Rücksetz. */ FUNC_RESET,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD-Aufz. */ FUNC_LOGS,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Setze */ FUNC_SET_TIMER,
   /* Spiel Töne */ FUNC_PLAY_SOUND,
   /* StartMusik */ FUNC_BACKGND_MUSIC,
@@ -211,13 +270,16 @@ Functions cfn_sorted[] = {
   /* Entrenador */ FUNC_TRAINER,
   /* Failsafe */ FUNC_SET_FAILSAFE,
   /* Haptic */ FUNC_HAPTIC,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if defined(VIDEO_SWITCH)
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua Script */ FUNC_PLAY_SCRIPT,
 #if !OLED_SCREEN
   /* Luz Fondo */ FUNC_BACKLIGHT,
+#endif
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
 #endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
@@ -228,7 +290,7 @@ Functions cfn_sorted[] = {
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RacingMode */ FUNC_RACING_MODE,
+  /* Racing Mode */ FUNC_RACING_MODE,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
   /* SD Logs */ FUNC_LOGS,
@@ -248,7 +310,7 @@ Functions cfn_sorted[] = {
   /* BgMusic */ FUNC_BACKGND_MUSIC,
   /* BgMusic || */ FUNC_BACKGND_MUSIC_PAUSE,
   /* Haptic */ FUNC_HAPTIC,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if OLED_SCREEN
   /* Kirkkaus */ FUNC_BACKLIGHT,
 #endif
@@ -256,7 +318,10 @@ Functions cfn_sorted[] = {
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua Script */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
+  /* Module Bind */ FUNC_BIND,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
 #endif
@@ -266,15 +331,15 @@ Functions cfn_sorted[] = {
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RacingMode */ FUNC_RACING_MODE,
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Racing Mode */ FUNC_RACING_MODE,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
   /* Safety */ FUNC_OVERRIDE_CHANNEL,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
   /* Set */ FUNC_SET_TIMER,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Set Main Screen */ FUNC_SET_SCREEN,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,
@@ -289,7 +354,7 @@ Functions cfn_sorted[] = {
   /* Définir Écran Princ. */ FUNC_SET_SCREEN,
   /* Désact. Ampli Audio */ FUNC_DISABLE_AUDIO_AMP,
   /* Écolage */ FUNC_TRAINER,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
   /* Jouer fichier */ FUNC_PLAY_TRACK,
   /* Jouer son */ FUNC_PLAY_SOUND,
 #if defined(VIDEO_SWITCH)
@@ -301,6 +366,9 @@ Functions cfn_sorted[] = {
   /* Luminosité */ FUNC_BACKLIGHT,
 #endif
   /* Musique */ FUNC_BACKGND_MUSIC,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* Non Tactile */ FUNC_DISABLE_TOUCH,
 #endif
@@ -310,7 +378,7 @@ Functions cfn_sorted[] = {
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
   /* Racing Mode */ FUNC_RACING_MODE,
-  /* Règle Failsafe */ FUNC_SET_FAILSAFE,
+  /* Régler Failsafe */ FUNC_SET_FAILSAFE,
   /* Remise à 0 */ FUNC_RESET,
   /* Remplace */ FUNC_OVERRIDE_CHANNEL,
 #if !OLED_SCREEN
@@ -326,28 +394,6 @@ Functions cfn_sorted[] = {
   /* Vibreur */ FUNC_HAPTIC,
   /* Volume */ FUNC_VOLUME,
 #elif defined(TRANSLATIONS_HE)
-  /* Audio Amp Off */ FUNC_DISABLE_AUDIO_AMP,
-  /* BgMusic */ FUNC_BACKGND_MUSIC,
-  /* BgMusic || */ FUNC_BACKGND_MUSIC_PAUSE,
-  /* Haptic */ FUNC_HAPTIC,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
-#if defined(VIDEO_SWITCH)
-  /* LCD to Video */ FUNC_LCD_TO_VIDEO,
-#endif
-  /* Lua Script */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
-  /* Override */ FUNC_OVERRIDE_CHANNEL,
-  /* Play Track */ FUNC_PLAY_TRACK,
-  /* Play Value */ FUNC_PLAY_VALUE,
-#if defined(FUNCTION_SWITCHES)
-  /* Push CS */ FUNC_PUSH_CUST_SWITCH,
-#endif
-  /* RangeCheck */ FUNC_RANGECHECK,
-  /* RGB leds */ FUNC_RGB_LED,
-  /* SD Logs */ FUNC_LOGS,
-  /* Set */ FUNC_SET_TIMER,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
-  /* Vario */ FUNC_VARIO,
 #if !OLED_SCREEN
   /* אור אחורי */ FUNC_BACKLIGHT,
 #endif
@@ -355,19 +401,44 @@ Functions cfn_sorted[] = {
 #if defined(DEBUG)
   /* בדיקה */ FUNC_TEST,
 #endif
+  /* בדיקת טווח */ FUNC_RANGECHECK,
 #if OLED_SCREEN
   /* בהירות */ FUNC_BACKLIGHT,
 #endif
+  /* הגדר */ FUNC_SET_TIMER,
+  /* הגדר כשל קליטה */ FUNC_SET_FAILSAFE,
   /* הגדרת מסך ראשי */ FUNC_SET_SCREEN,
   /* הפעל סאונד */ FUNC_PLAY_SOUND,
+  /* הפעל סקריפט Lua */ FUNC_PLAY_SCRIPT,
+  /* השהיית מוזיקת רקע */ FUNC_BACKGND_MUSIC_PAUSE,
+  /* השמע ערך */ FUNC_PLAY_VALUE,
   /* התאם */ FUNC_ADJUST_GVAR,
+  /* וריומטר */ FUNC_VARIO,
+  /* טריינר */ FUNC_TRAINER,
+  /* לוגים לכרטיס SD */ FUNC_LOGS,
+#if defined(FUNCTION_SWITCHES)
+  /* לחץ מתג מותאם */ FUNC_PUSH_CUST_SWITCH,
+#endif
 #if defined(COLORLCD)
   /* ללא מסך מגע */ FUNC_DISABLE_TOUCH,
 #endif
-  /* מדריך */ FUNC_TRAINER,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* ללא מקשים */ FUNC_DISABLE_KEYS,
+#endif
+  /* מגבר שמע כבוי */ FUNC_DISABLE_AUDIO_AMP,
+  /* מוזיקת רקע */ FUNC_BACKGND_MUSIC,
+#if defined(VIDEO_SWITCH)
+  /* מסך לוידאו */ FUNC_LCD_TO_VIDEO,
+#endif
   /* מצב תחרות */ FUNC_RACING_MODE,
+  /* נגן קובץ קול */ FUNC_PLAY_TRACK,
+  /* נורות RGB */ FUNC_RGB_LED,
   /* עוצמת קול */ FUNC_VOLUME,
+  /* עקיפה */ FUNC_OVERRIDE_CHANNEL,
   /* צילום מסך */ FUNC_SCREENSHOT,
+  /* צימוד מודול */ FUNC_BIND,
+  /* קיזוז מיידי */ FUNC_INSTANT_TRIM,
+  /* רטט */ FUNC_HAPTIC,
 #elif defined(TRANSLATIONS_IT)
   /* Amp Audio Off */ FUNC_DISABLE_AUDIO_AMP,
   /* Azzera */ FUNC_RESET,
@@ -376,7 +447,7 @@ Functions cfn_sorted[] = {
   /* Disab. touch */ FUNC_DISABLE_TOUCH,
 #endif
   /* Ignora */ FUNC_OVERRIDE_CHANNEL,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if defined(VIDEO_SWITCH)
   /* LCD su video */ FUNC_LCD_TO_VIDEO,
 #endif
@@ -390,10 +461,13 @@ Functions cfn_sorted[] = {
   /* Modo Racing */ FUNC_RACING_MODE,
   /* Musica Sf */ FUNC_BACKGND_MUSIC,
   /* Musica Sf || */ FUNC_BACKGND_MUSIC_PAUSE,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(FUNCTION_SWITCHES)
   /* Premi CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Regola */ FUNC_ADJUST_GVAR,
 #if !OLED_SCREEN
   /* Retroillum. */ FUNC_BACKLIGHT,
@@ -401,7 +475,7 @@ Functions cfn_sorted[] = {
   /* Screenshot */ FUNC_SCREENSHOT,
   /* Script Lua */ FUNC_PLAY_SCRIPT,
   /* Set */ FUNC_SET_TIMER,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Setta Schermo Princ. */ FUNC_SET_SCREEN,
   /* Suona */ FUNC_PLAY_SOUND,
   /* Suona Traccia */ FUNC_PLAY_TRACK,
@@ -421,6 +495,9 @@ Functions cfn_sorted[] = {
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* LUAスクリプト */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
@@ -459,6 +536,9 @@ Functions cfn_sorted[] = {
   /* LCD -> 비디오 출력 */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua 스크립트 실행 */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
   /* RGB LED */ FUNC_RGB_LED,
   /* SD 로그 저장 */ FUNC_LOGS,
   /* 값 재생 */ FUNC_PLAY_VALUE,
@@ -509,12 +589,15 @@ Functions cfn_sorted[] = {
 #if OLED_SCREEN
   /* Helderheid */ FUNC_BACKLIGHT,
 #endif
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if defined(VIDEO_SWITCH)
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua Script */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
+  /* Module Bind */ FUNC_BIND,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
 #endif
@@ -524,14 +607,14 @@ Functions cfn_sorted[] = {
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RacingMode */ FUNC_RACING_MODE,
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Racing Mode */ FUNC_RACING_MODE,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
   /* Schermafdr */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
   /* Set */ FUNC_SET_TIMER,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Set Main Screen */ FUNC_SET_SCREEN,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,
@@ -554,9 +637,12 @@ Functions cfn_sorted[] = {
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Logi->SD */ FUNC_LOGS,
-  /* ModuleBind */ FUNC_BIND,
+  /* Module Bind */ FUNC_BIND,
   /* Muz. tła */ FUNC_BACKGND_MUSIC,
   /* Muz. tła || */ FUNC_BACKGND_MUSIC_PAUSE,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
 #endif
@@ -566,12 +652,12 @@ Functions cfn_sorted[] = {
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RacingMode */ FUNC_RACING_MODE,
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Racing Mode */ FUNC_RACING_MODE,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Resetuj */ FUNC_RESET,
   /* RGB ledy */ FUNC_RGB_LED,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Set Main Screen */ FUNC_SET_SCREEN,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
   /* SkryptyLua */ FUNC_PLAY_SCRIPT,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,
@@ -605,13 +691,16 @@ Functions cfn_sorted[] = {
   /* LuzFundo */ FUNC_BACKLIGHT,
 #endif
   /* ModCorrida */ FUNC_RACING_MODE,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
 #endif
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Rep Valor */ FUNC_PLAY_VALUE,
   /* Reset */ FUNC_RESET,
   /* Script Lua */ FUNC_PLAY_SCRIPT,
@@ -632,6 +721,9 @@ Functions cfn_sorted[] = {
   /* LCD в видео */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua скрипт */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
   /* Play Value */ FUNC_PLAY_VALUE,
   /* RGB подсветка */ FUNC_RGB_LED,
   /* SD логи */ FUNC_LOGS,
@@ -690,6 +782,9 @@ Functions cfn_sorted[] = {
   /* Lås */ FUNC_OVERRIDE_CHANNEL,
   /* Lärare */ FUNC_TRAINER,
   /* Musik */ FUNC_BACKGND_MUSIC,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
   /* Parkoppla modul */ FUNC_BIND,
   /* Pausa musik */ FUNC_BACKGND_MUSIC_PAUSE,
   /* Range check */ FUNC_RANGECHECK,
@@ -712,8 +807,57 @@ Functions cfn_sorted[] = {
   /* Vario */ FUNC_VARIO,
   /* Volym */ FUNC_VOLUME,
   /* Återställ */ FUNC_RESET,
+#elif defined(TRANSLATIONS_SK)
+#if defined(COLORLCD)
+  /* Deaktivácia dotyku */ FUNC_DISABLE_TOUCH,
+#endif
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* Deaktivácia klávesov */ FUNC_DISABLE_KEYS,
+#endif
+  /* Hlasitosť */ FUNC_VOLUME,
+  /* Hlásiť stav */ FUNC_PLAY_VALUE,
+  /* Hudba */ FUNC_BACKGND_MUSIC,
+  /* Hudba pauza */ FUNC_BACKGND_MUSIC_PAUSE,
+#if OLED_SCREEN
+  /* Jas */ FUNC_BACKLIGHT,
+#endif
+  /* Kontrola dosahu */ FUNC_RANGECHECK,
+#if defined(VIDEO_SWITCH)
+  /* LCD na video */ FUNC_LCD_TO_VIDEO,
+#endif
+  /* Loguj na SD */ FUNC_LOGS,
+  /* Lua Skript */ FUNC_PLAY_SCRIPT,
+  /* Nastav */ FUNC_ADJUST_GVAR,
+  /* Nastaviť failsafe */ FUNC_SET_FAILSAFE,
+  /* Okamžitý trim */ FUNC_INSTANT_TRIM,
+  /* Párovanie modulu */ FUNC_BIND,
+#if !OLED_SCREEN
+  /* Podsvietenie */ FUNC_BACKLIGHT,
+#endif
+  /* Prehrať wav */ FUNC_PLAY_TRACK,
+  /* Prehrať zvuk */ FUNC_PLAY_SOUND,
+  /* Pretekársky režim */ FUNC_RACING_MODE,
+  /* Reset */ FUNC_RESET,
+  /* RGB svetlo */ FUNC_RGB_LED,
+  /* Snímka LCD */ FUNC_SCREENSHOT,
+#if defined(FUNCTION_SWITCHES)
+  /* Stlač CS */ FUNC_PUSH_CUST_SWITCH,
+#endif
+#if defined(DEBUG)
+  /* Test */ FUNC_TEST,
+#endif
+  /* Tréner */ FUNC_TRAINER,
+  /* Vario */ FUNC_VARIO,
+  /* Vibrovať */ FUNC_HAPTIC,
+  /* Vybrať hlavnú obrazovku */ FUNC_SET_SCREEN,
+  /* Vypnutie zosilňovača zvuku */ FUNC_DISABLE_AUDIO_AMP,
+  /* Zámok */ FUNC_OVERRIDE_CHANNEL,
+  /* Zmena */ FUNC_SET_TIMER,
 #elif defined(TRANSLATIONS_TW)
   /* Lua腳本 */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
@@ -793,6 +937,9 @@ Functions cfn_sorted[] = {
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua Скрипт */ FUNC_PLAY_SCRIPT,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
@@ -810,12 +957,15 @@ Functions cfn_sorted[] = {
   /* Brightness */ FUNC_BACKLIGHT,
 #endif
   /* Haptic */ FUNC_HAPTIC,
-  /* Inst. Trim */ FUNC_INSTANT_TRIM,
+  /* Instant Trim */ FUNC_INSTANT_TRIM,
 #if defined(VIDEO_SWITCH)
   /* LCD to Video */ FUNC_LCD_TO_VIDEO,
 #endif
   /* Lua Script */ FUNC_PLAY_SCRIPT,
-  /* ModuleBind */ FUNC_BIND,
+  /* Module Bind */ FUNC_BIND,
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  /* No Keys */ FUNC_DISABLE_KEYS,
+#endif
 #if defined(COLORLCD)
   /* No Touch */ FUNC_DISABLE_TOUCH,
 #endif
@@ -826,14 +976,14 @@ Functions cfn_sorted[] = {
 #if defined(FUNCTION_SWITCHES)
   /* Push CS */ FUNC_PUSH_CUST_SWITCH,
 #endif
-  /* RacingMode */ FUNC_RACING_MODE,
-  /* RangeCheck */ FUNC_RANGECHECK,
+  /* Racing Mode */ FUNC_RACING_MODE,
+  /* Range Check */ FUNC_RANGECHECK,
   /* Reset */ FUNC_RESET,
   /* RGB leds */ FUNC_RGB_LED,
   /* Screenshot */ FUNC_SCREENSHOT,
   /* SD Logs */ FUNC_LOGS,
   /* Set */ FUNC_SET_TIMER,
-  /* SetFailsafe */ FUNC_SET_FAILSAFE,
+  /* Set Failsafe */ FUNC_SET_FAILSAFE,
   /* Set Main Screen */ FUNC_SET_SCREEN,
 #if defined(DEBUG)
   /* Test */ FUNC_TEST,

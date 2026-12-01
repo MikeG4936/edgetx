@@ -96,7 +96,7 @@ configure_file(${COMPANION_SRC_DIRECTORY}/version.h.in ${CMAKE_BINARY_DIR}/versi
 ### Generate .qm files and assemble resource (qrc) file.
 
 # available Companion translations (src/translations/*.ts)
-set(LANGUAGES cs da de en es fi fr he it ja ko nl pl pt ru sv zh_CN zh_TW)
+set(LANGUAGES ar cs da de en es fi fr he it ja ko nl pl pt ru sv zh_CN zh_TW)
 foreach(language ${LANGUAGES})
   list(APPEND companion_TS translations/companion_${language}.ts)
 endforeach(language)
@@ -136,10 +136,19 @@ endif()
 ############# Import radio hardware definitions ###############
 
 set(HWDEFS_DIR "${CMAKE_SOURCE_DIR}/radio/src/boards/hw_defs")
-set(HWDEFS_TMPL "${COMPANION_SRC_DIRECTORY}/hwdefs.qrc.in")
-set(HWDEFS_PHDR "HWDEF_JSON_LIST")
 set(HWDEFS_QRC "${CMAKE_CURRENT_BINARY_DIR}/hwdefs.qrc")
-set(HWDEFS_CMD "${COMPANION_SRC_DIRECTORY}/../util/generate_hwdefs_qrc.py")
+
+# CONFIGURE_DEPENDS re-runs the glob on each build, so adding or removing
+# a definition regenerates the qrc in an existing build folder
+file(GLOB HWDEF_JSON_FILES CONFIGURE_DEPENDS "${HWDEFS_DIR}/*.json")
+list(SORT HWDEF_JSON_FILES)
+set(HWDEF_JSON_ENTRIES "")
+foreach(json_file ${HWDEF_JSON_FILES})
+  get_filename_component(json_file_name ${json_file} NAME)
+  list(APPEND HWDEF_JSON_ENTRIES "    <file alias=\"${json_file_name}\">${json_file}</file>")
+endforeach()
+list(JOIN HWDEF_JSON_ENTRIES "\n" HWDEF_JSON_LIST)
+configure_file(${COMPANION_SRC_DIRECTORY}/hwdefs.qrc.in ${HWDEFS_QRC} @ONLY)
 
 ############# Common lib ###############
 
@@ -157,16 +166,6 @@ set(common_MOC_HDRS
   )
 
 qt_wrap_cpp(common_SRCS ${common_MOC_HDRS})
-
-# qrc used by Companion and Simulator
-add_custom_command(OUTPUT ${HWDEFS_QRC}
-  COMMAND ${PYTHON_EXECUTABLE} ${HWDEFS_CMD}
-      -d ${HWDEFS_DIR}
-      -t ${HWDEFS_TMPL}
-      -p ${HWDEFS_PHDR}
-      -o ${HWDEFS_QRC}
-  DEPENDS ${HWDEFS_TMPL}
-)
 
 set(common_RESOURCES
   companion.qrc
@@ -207,6 +206,7 @@ add_subdirectory(generaledit)
 add_subdirectory(modeledit)
 add_subdirectory(print)
 add_subdirectory(progress)
+add_subdirectory(prefsedit)
 add_subdirectory(shared)
 add_subdirectory(simulation)
 add_subdirectory(storage)
@@ -219,13 +219,10 @@ add_subdirectory(wizard)
 include_directories(${maxLibQt_SOURCE_DIR}/widgets)
 
 set(companion_NAMES
-  apppreferencesdialog
   helpers_html
-  labels
   logsdialog
   mainwindow
   mdichild
-  modelslist
   profilechooser
   dialogs/filesyncdialog
   )
@@ -268,22 +265,15 @@ target_link_libraries(${COMPANION_NAME} PRIVATE
   flash
   wizard
   print
+  prefsedit
+)
+
+# Companion can hand off to the standalone simulator (--simulator)
+target_compile_definitions(${COMPANION_NAME} PRIVATE
+  SIMULATOR_EXE_NAME="${SIMULATOR_NAME}"
 )
 
 PrintTargetReport("${COMPANION_NAME}")
-
-# Copy WASM simulator modules next to executables for local dev
-if(SIMULATOR_WASM_DIR)
-  foreach(_target ${COMPANION_NAME} ${SIMULATOR_NAME})
-    add_custom_command(TARGET ${_target} POST_BUILD
-      COMMAND ${CMAKE_COMMAND}
-        -DSRC_DIR=${SIMULATOR_WASM_DIR}
-        -DDST_DIR=$<TARGET_FILE_DIR:${_target}>
-        -P ${CMAKE_SOURCE_DIR}/cmake/CopyWasmModules.cmake
-      COMMENT "Copying WASM simulator modules to ${_target} output"
-    )
-  endforeach()
-endif()
 
 ############# Standalone simulator ###############
 
@@ -298,6 +288,19 @@ target_link_libraries(${SIMULATOR_NAME} PRIVATE
   ${CPN_COMMON_LIB}
   ${SDL2_LIBRARIES}
 )
+
+# Copy WASM simulator modules next to executables for local dev
+if(SIMULATOR_WASM_DIR)
+  foreach(_target ${COMPANION_NAME} ${SIMULATOR_NAME})
+    add_custom_command(TARGET ${_target} POST_BUILD
+      COMMAND ${CMAKE_COMMAND}
+        -DSRC_DIR=${SIMULATOR_WASM_DIR}
+        -DDST_DIR=$<TARGET_FILE_DIR:${_target}>
+        -P ${CMAKE_SOURCE_DIR}/cmake/CopyWasmModules.cmake
+      COMMENT "Copying WASM simulator modules to ${_target} output"
+    )
+  endforeach()
+endif()
 
 add_subdirectory(tests)
 
@@ -339,9 +342,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   set(COMPANION_DESKTOP_FILE ${CMAKE_CURRENT_BINARY_DIR}/${COMPANION_NAME}.desktop)
   configure_file(${COMPANION_TARGETS_DIR}/companion.desktop.in ${COMPANION_DESKTOP_FILE} @ONLY)
 
-  set(SIMULATOR_DESKTOP_FILE ${CMAKE_CURRENT_BINARY_DIR}/${SIMULATOR_NAME}.desktop)
-  configure_file(${COMPANION_TARGETS_DIR}/simulator.desktop.in ${SIMULATOR_DESKTOP_FILE} @ONLY)
-
   # libsim*.so files
   install(DIRECTORY ${CMAKE_BINARY_DIR}/plugins/
           DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/${COMPANION_NAME})
@@ -363,11 +363,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
 
   if(OPENSSL_FOUND)
     get_filename_component(OPENSSL_SSL_LIBRARY_DIR ${OPENSSL_SSL_LIBRARY} DIRECTORY)
-    install(DIRECTORY ${OPENSSL_SSL_LIBRARY_DIR}/
-            DESTINATION ${CMAKE_INSTALL_PREFIX}/lib
-            FILES_MATCHING
-              PATTERN "libcrypto.so.*"
-              PATTERN "libssl.so.*")
+    # Not install(DIRECTORY): it would recreate every subdir as an empty dir
+    file(GLOB OPENSSL_RUNTIME_LIBS
+         "${OPENSSL_SSL_LIBRARY_DIR}/libcrypto.so.*"
+         "${OPENSSL_SSL_LIBRARY_DIR}/libssl.so.*")
+    install(FILES ${OPENSSL_RUNTIME_LIBS}
+            DESTINATION ${CMAKE_INSTALL_PREFIX}/lib)
   endif()
 
   set(OperatingSystem "Linux")
@@ -447,9 +448,18 @@ elseif(APPLE)
   set(companion_app_dir "${COMPANION_OSX_APP_BUNDLE_NAME}.app")
   set(companion_res_dir "${companion_app_dir}/Contents/Resources")
 
-  # Only Companion is distributed for macOS
   install(TARGETS ${COMPANION_NAME}
           BUNDLE DESTINATION . COMPONENT Runtime)
+
+  # The standalone simulator ships inside the Companion bundle as a plain executable,
+  # sharing its Qt frameworks, SDL and WASM modules
+  set_target_properties(${SIMULATOR_NAME} PROPERTIES
+      MACOSX_BUNDLE FALSE
+      INSTALL_RPATH "@executable_path/../Frameworks"
+      BUILD_WITH_INSTALL_RPATH TRUE
+  )
+  install(TARGETS ${SIMULATOR_NAME}
+          RUNTIME DESTINATION "${companion_app_dir}/Contents/MacOS" COMPONENT Runtime)
 
   # libsims
   install(DIRECTORY ${CMAKE_BINARY_DIR}/plugins/
@@ -560,6 +570,7 @@ elseif(APPLE)
     CONTENT "
       qt_deploy_runtime_dependencies(
         EXECUTABLE \"${companion_app_dir}\"
+        ADDITIONAL_EXECUTABLES \"${companion_app_dir}/Contents/MacOS/${SIMULATOR_NAME}\"
         NO_TRANSLATIONS
         NO_COMPILER_RUNTIME
         GENERATE_QT_CONF
@@ -570,12 +581,141 @@ elseif(APPLE)
   # Run macdeployqt
   install(SCRIPT ${qt_deploy_companion} COMPONENT Runtime)
 
-  # Bundle SDL2
+  option(COMPANION_VERIFY_BUNDLE
+         "Fail the install if the macOS bundle references libraries outside itself" ON)
+  set(COMPANION_VERIFY_BUNDLE_ALLOW "" CACHE STRING
+      "Regex of absolute library paths the bundle verification may ignore")
+
+  # Bundle SDL2 (copy the real dylib; IMPORTED_RUNTIME_ARTIFACTS keeps
+  # Homebrew symlinks and breaks the app inside a .dmg). Homebrew's
+  # sdl2-compat also loads SDL3 from @loader_path/libSDL3.dylib at runtime.
+  set(_bundle_expects_sdl3 FALSE)
+  set(_bundled_sdl2 FALSE)
   if(TARGET SDL2::SDL2)
-    install(IMPORTED_RUNTIME_ARTIFACTS SDL2::SDL2
-            FRAMEWORK DESTINATION "${companion_app_dir}/Contents/Frameworks"
-            LIBRARY   DESTINATION "${companion_app_dir}/Contents/Frameworks"
-            COMPONENT Runtime)
+    get_target_property(_sdl2_location SDL2::SDL2 IMPORTED_LOCATION)
+    if(NOT _sdl2_location)
+      get_target_property(_sdl2_location SDL2::SDL2 IMPORTED_LOCATION_RELEASE)
+    endif()
+    if(_sdl2_location AND _sdl2_location MATCHES "\\.framework(/|$)")
+      # Genuine upstream SDL2.framework (a manual framework install): no SDL3 dlopen
+      # shim to worry about, and IMPORTED_RUNTIME_ARTIFACTS copies frameworks
+      # correctly — it's only the dylib case below whose symlinks it mangles.
+      # CI no longer takes this path; setup-sdl.sh builds sdl2-compat + SDL3 instead.
+      message(STATUS "Bundling SDL2 framework: ${_sdl2_location}")
+      install(IMPORTED_RUNTIME_ARTIFACTS SDL2::SDL2
+              FRAMEWORK DESTINATION "${companion_app_dir}/Contents/Frameworks"
+              LIBRARY   DESTINATION "${companion_app_dir}/Contents/Frameworks"
+              COMPONENT Runtime)
+      set(_bundled_sdl2 TRUE)
+    elseif(_sdl2_location)
+      message(STATUS "Bundling SDL2 library: ${_sdl2_location}")
+      set(_bundled_sdl2 TRUE)
+      get_filename_component(_sdl2_real "${_sdl2_location}" REALPATH)
+      get_filename_component(_sdl2_name "${_sdl2_location}" NAME)
+      install(FILES "${_sdl2_real}"
+              DESTINATION "${companion_app_dir}/Contents/Frameworks"
+              RENAME "${_sdl2_name}"
+              COMPONENT Runtime)
+
+      set(_sdl3_real "")
+      find_package(SDL3 CONFIG QUIET)
+      if(TARGET SDL3::SDL3-shared)
+        get_target_property(_sdl3_location SDL3::SDL3-shared IMPORTED_LOCATION_RELEASE)
+        if(NOT _sdl3_location)
+          get_target_property(_sdl3_location SDL3::SDL3-shared IMPORTED_LOCATION)
+        endif()
+        if(_sdl3_location)
+          get_filename_component(_sdl3_real "${_sdl3_location}" REALPATH)
+        endif()
+      endif()
+      if(NOT _sdl3_real)
+        set(_sdl3_hints "")
+        # SDL3 usually lives right next to SDL2 (setup-sdl.sh installs both to one prefix) -
+        # check there before falling back to Homebrew heuristics.
+        get_filename_component(_sdl2_libdir "${_sdl2_location}" DIRECTORY)
+        list(APPEND _sdl3_hints "${_sdl2_libdir}")
+        if(DEFINED ENV{HOMEBREW_PREFIX})
+          list(APPEND _sdl3_hints
+            "$ENV{HOMEBREW_PREFIX}/opt/sdl3/lib"
+            "$ENV{HOMEBREW_PREFIX}/lib")
+        endif()
+        find_program(_brew_EXECUTABLE brew)
+        if(_brew_EXECUTABLE)
+          execute_process(
+            COMMAND "${_brew_EXECUTABLE}" --prefix sdl3
+            OUTPUT_VARIABLE _brew_sdl3_prefix
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            ERROR_QUIET
+            RESULT_VARIABLE _brew_sdl3_result
+          )
+          if(_brew_sdl3_result EQUAL 0 AND _brew_sdl3_prefix)
+            list(APPEND _sdl3_hints "${_brew_sdl3_prefix}/lib")
+          endif()
+        endif()
+        find_library(_sdl3_library
+          NAMES SDL3.0 SDL3
+          HINTS ${_sdl3_hints}
+          NO_DEFAULT_PATH
+        )
+        if(NOT _sdl3_library)
+          find_library(_sdl3_library NAMES SDL3.0 SDL3)
+        endif()
+        if(_sdl3_library)
+          get_filename_component(_sdl3_real "${_sdl3_library}" REALPATH)
+        endif()
+      endif()
+      if(_sdl3_real)
+        install(FILES "${_sdl3_real}"
+                DESTINATION "${companion_app_dir}/Contents/Frameworks"
+                RENAME "libSDL3.dylib"
+                COMPONENT Runtime)
+        set(_bundle_expects_sdl3 TRUE)
+      else()
+        message(FATAL_ERROR
+          "SDL3 not found, but the bundled SDL2 (${_sdl2_location}) is sdl2-compat, which "
+          "dlopens libSDL3.dylib at runtime - Companion would not start without it. Install "
+          "SDL3, or point CMAKE_PREFIX_PATH/HOMEBREW_PREFIX at a prefix that has it.")
+      endif()
+
+      install(CODE "
+        set(_fw \"\${CMAKE_INSTALL_PREFIX}/${companion_app_dir}/Contents/Frameworks\")
+        execute_process(
+          COMMAND install_name_tool -id \"@executable_path/../Frameworks/${_sdl2_name}\" \"\${_fw}/${_sdl2_name}\"
+          RESULT_VARIABLE _sdl2_id_result
+          ERROR_VARIABLE _sdl2_id_error
+        )
+        if(NOT _sdl2_id_result EQUAL 0)
+          message(FATAL_ERROR \"install_name_tool failed for ${_sdl2_name}: \${_sdl2_id_error}\")
+        endif()
+        if(EXISTS \"\${_fw}/libSDL3.dylib\")
+          execute_process(
+            COMMAND install_name_tool -id \"@executable_path/../Frameworks/libSDL3.dylib\" \"\${_fw}/libSDL3.dylib\"
+            RESULT_VARIABLE _sdl3_id_result
+            ERROR_VARIABLE _sdl3_id_error
+          )
+          if(NOT _sdl3_id_result EQUAL 0)
+            message(FATAL_ERROR \"install_name_tool failed for libSDL3.dylib: \${_sdl3_id_error}\")
+          endif()
+        endif()
+      " COMPONENT Runtime)
+    else()
+      message(WARNING "SDL2::SDL2 has no IMPORTED_LOCATION; SDL2 will not be bundled")
+    endif()
+
+    # Point the executable at the SDL copies bundled above. qt_deploy_runtime_dependencies
+    # ran before they existed, and install_name_tool -id only fixes each dylib's own id, so
+    # nothing else guarantees this. Runs for both the framework and dylib branches, and must
+    # stay ahead of the re-sign below so the signature covers the rewritten load commands.
+    # Skipped when nothing was bundled - rewriting to Frameworks would then point the
+    # executable at files that are not there.
+    if(_bundled_sdl2)
+      configure_file(
+        "${COMPANION_TARGETS_DIR}/bundle_sdl_fixup.cmake.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/bundle_sdl_fixup.cmake"
+        @ONLY
+      )
+      install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/bundle_sdl_fixup.cmake" COMPONENT Runtime)
+    endif()
   endif()
 
   # Re-sign bundle after all contents are installed
@@ -587,6 +727,17 @@ elseif(APPLE)
         COMMAND codesign --force --deep -s - \${app_dir}
       )
   " COMPONENT Runtime)
+
+  # Last gate: a bundle that still points at /opt/homebrew or a build-machine Qt prefix
+  # starts on the machine that built it and nowhere else. Fail here rather than ship it.
+  if(COMPANION_VERIFY_BUNDLE)
+    configure_file(
+      "${COMPANION_TARGETS_DIR}/bundle_verify.cmake.in"
+      "${CMAKE_CURRENT_BINARY_DIR}/bundle_verify.cmake"
+      @ONLY
+    )
+    install(SCRIPT "${CMAKE_CURRENT_BINARY_DIR}/bundle_verify.cmake" COMPONENT Runtime)
+  endif()
 
 else()
   # Detect architecture for linuxdeploy AppImage

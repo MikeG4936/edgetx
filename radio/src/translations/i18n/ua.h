@@ -146,11 +146,12 @@
 #define TR_AUX_SERIAL_MODES_9          "Відлаг."
 #define TR_AUX_SERIAL_MODES_10         "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11         "Зовн. модуль"	/* for untranslated - use english */
+#define TR_GLOBAL                      "Global"
 #define TR_SWTYPES_1                   "Немає"
 #define TR_SWTYPES_2                   "Перемик."
 #define TR_SWTYPES_3                   "2поз. пер."
 #define TR_SWTYPES_4                   "3поз. пер."
-#define TR_SWTYPES_5                   "Global"
+#define TR_SWTYPES_5                   TR_GLOBAL
 #define TR_POTTYPES_1                  "Немає"
 #define TR_POTTYPES_2                  "Потенц."
 #define TR_POTTYPES_3                  TR("Пот. з крок.","Потенц. з кроком")
@@ -169,6 +170,11 @@
 #define TR_USBMODES_2                  TR("Джойст.","Джойстик")
 #define TR_USBMODES_3                  TR("SD карт.","SD картка")
 #define TR_USBMODES_4                  "Послід."	/* for untranslated - use english */
+#define TR_MODEL_USBMODES_1            TR_GLOBAL
+#define TR_MODEL_USBMODES_2            TR_USBMODES_1
+#define TR_MODEL_USBMODES_3            TR_USBMODES_2
+#define TR_MODEL_USBMODES_4            TR_USBMODES_3
+#define TR_MODEL_USBMODES_5            TR_USBMODES_4
 #define TR_JACK_MODES_1                "Вибір"
 #define TR_JACK_MODES_2                "Аудіо"
 #define TR_JACK_MODES_3                "Трен."
@@ -199,7 +205,7 @@
 #define TR_CURVE_TYPES_1               "Стандарт"
 #define TR_CURVE_TYPES_2               "Вибір"
 
-#define TR_ADCFILTERVALUES_1           "Global"
+#define TR_ADCFILTERVALUES_1           TR_GLOBAL
 #define TR_ADCFILTERVALUES_2           "Off"
 #define TR_ADCFILTERVALUES_3           "On"	/* use english */
 
@@ -243,6 +249,7 @@
 #define TR_SF_SCREENSHOT               "Скріншот"
 #define TR_SF_RACING_MODE              "Режим перегонів"
 #define TR_SF_DISABLE_TOUCH            "Сенсор вимк."
+#define TR_SF_DISABLE_KEYS             "No Keys"
 #define TR_SF_DISABLE_AUDIO_AMP        "Підсил. вимк."
 #define TR_SF_SET_SCREEN               TR_BW_COL("Set Screen", "Вибір гол. екр.")
 #define TR_SF_PUSH_CUST_SWITCH         "Push CS"
@@ -278,11 +285,6 @@
 #define TR_FUNCSOUNDS_15               TR("Crck","Crickt")
 #define TR_FUNCSOUNDS_16               TR("Alrm","AlmClk")
 
-#define LENGTH_UNIT_IMP                "ft"
-#define SPEED_UNIT_IMP                 "mph"
-#define LENGTH_UNIT_METR               "m"
-#define SPEED_UNIT_METR                "kmh"
-
 #define TR_VUNITSSYSTEM_1              "Metric"
 #define TR_VUNITSSYSTEM_2              TR("Imper.","Imperial")
 #define TR_VTELEMUNIT_1                "-"
@@ -315,6 +317,14 @@
 #define TR_VTELEMUNIT_28               "us"
 #define TR_VTELEMUNIT_29               "km"
 #define TR_VTELEMUNIT_30               "dBm"	/* for untranslated - use english */
+#define TR_VTELEMUNIT_31               ""
+#define TR_VTELEMUNIT_32               ""
+#define TR_VTELEMUNIT_33               ""
+#define TR_VTELEMUNIT_34               ""
+#define TR_VTELEMUNIT_35               ""
+#define TR_VTELEMUNIT_36               "h"
+#define TR_VTELEMUNIT_37               "min"
+#define TR_VTELEMUNIT_38               "s"
 
 #define TR_VTELEMSCREENTYPE_1          "Немає"
 #define TR_VTELEMSCREENTYPE_2          "Цифри"
@@ -344,7 +354,7 @@
 #define TR_HATSOPT_1                   "Тільки Трим."
 #define TR_HATSOPT_2                   "Тільки Кнопки"
 #define TR_HATSOPT_3                   "Перемик."
-#define TR_HATSOPT_4                   "Global"	/* for untranslated - use english */
+#define TR_HATSOPT_4                   TR_GLOBAL	/* for untranslated - use english */
 #define TR_HATSMODE_TRIMS              "Hats mode: Трим."
 #define TR_HATSMODE_KEYS               "Hats mode: Кнопки"
 #define TR_HATSMODE_KEYS_HELP          "Ліва сторона:\n"\
@@ -366,11 +376,14 @@
 
 #define TR_IMU_VSRCRAW_1             "TltX"
 #define TR_IMU_VSRCRAW_2             "TltY"
+#define TR_IMU_VSRCRAW_3             "Accl"
 #define TR_CYC_VSRCRAW_1             "CYC1"
 #define TR_CYC_VSRCRAW_2             "CYC2"
 #define TR_CYC_VSRCRAW_3             "CYC3"
 
 #define TR_SRC_BATT                    "Batt"	/* use english */
+#define TR_SRC_BAT_CURRENT             "BatI"	/* use english */
+#define TR_SRC_BAT_POWER               "BatP"	/* use english */
 #define TR_SRC_TIME                    "Час"
 #define TR_SRC_GPS                     "GPS"	/* use english */
 #define	TR_SRC_LIGHT                   "Ambient light"
@@ -467,7 +480,6 @@
 #define TR_TTRIM                       TR("T-Трим-Порожн.", "Тримувати тількти порожнє")
 #define TR_TTRIM_SW                    TR("T-Трим-Перем.", "Перемикач тримування")
 #define TR_BEEPCTR                     TR("Сигн. центр", "Сигнал в центрі")
-#define TR_USE_GLOBAL_FUNCS            TR("Глоб.функц.", "Викор. глобальні функції")
 #define TR_PROTOCOL                    TR("Проток.", "Протокол")
 #define TR_PPMFRAME                    "PPM прийм"
 #define TR_REFRESHRATE                 TR("Оновл.", "Частота оновлення")
@@ -487,7 +499,6 @@
 #define TR_GROUP                       "Group"
 #define TR_GROUP_ALWAYS_ON             "Always on"
 #define TR_LUA_OVERRIDE                "Allow Lua override"
-#define TR_GROUPS                      "Always on groups"
 #define TR_LAST                        "Last"
 #define TR_MORE_INFO                   "More info"
 #define TR_SWITCH_TYPE                 "Type"
@@ -497,7 +508,6 @@
 #define TR_TRIMS                       "Трим."
 #define TR_FADEIN                      "Вх.Згасання"
 #define TR_FADEOUT                     "Вих.Згасання"
-#define TR_DEFAULT                     "(замовч.)"
 #define   TR_CHECKTRIMS                 TR_BW_COL("\006Перев.\012трим.", "Перевірка FM трим.")
 #define TR_SWASHTYPE                   "Тип перекосу"
 #define TR_COLLECTIVE                  TR("Колективний", "Колективне джерело тону")
@@ -546,6 +556,11 @@
 #define TR_BATTERY_RANGE               TR("Діапаз. акум.", "Діапазон акумулятора")
 #define TR_BATTERYCHARGING             "Заряджання..."
 #define TR_BATTERYFULL                 "Batt заряджено"
+#define TR_CHARGE_DETECTING            "Визначення..."
+#define TR_CHARGE_TOPPING_OFF          "Дозаряджання..."
+#define TR_CHARGE_NOT_CHARGING         "Немає заряджання"
+#define TR_PRESS_RTN_TO_CLOSE          "Натисніть RTN, щоб закрити"
+#define TR_PRESS_RTN_TO_POWER_OFF      "Натисніть RTN, щоб вимкнути"
 #define TR_BATTERYNONE                 "Batt відсутня!"
 #define TR_BATTERYWARNING              "Batt розрядж."
 #define TR_INACTIVITYALARM             "Бездіяльність"
@@ -555,6 +570,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM      TR("Тренер при вимк.", "Перевіряти тренер при вимиканні")
 #define TR_MODEL_STILL_POWERED         "Модель досі під живленням"
 #define TR_TRAINER_STILL_CONNECTED     "Трен. досі підключено"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "USB досі підключено"
 #define TR_MODEL_SHUTDOWN              "Вимкнути?"
 #define TR_PRESS_ENTER_TO_CONFIRM      "Тисни enter для підтвердження"
@@ -565,13 +583,25 @@
 #define TR_BEEPCOUNTDOWN               "Відлік"
 #define TR_PERSISTENT                  TR("Присутн.", "Присутній")
 #define TR_BACKLIGHT_LABEL             "Підсвітка"
-#define TR_GHOST_MENU_LABEL            "Меню Привид"
+#define TR_STATUS_LED                  "Світлодіод стану"
+#define TR_STATUS_LED_ERROR            "Помилка"
+#define TR_STATUS_LED_READY            "Готовий"
+#define TR_STATUS_LED_EMIT             "Передача"
+#define TR_STATUS_LED_COLORS_1         "Червоний"
+#define TR_STATUS_LED_COLORS_2         "Зелений"
+#define TR_STATUS_LED_COLORS_3         "Синій"
 #define TR_STATUS                      "Статус"
 #define TR_BLONBRIGHTNESS              "ON яскравість"
 #define TR_BLOFFBRIGHTNESS             "OFF яскравість"
 #define TR_KEYS_BACKLIGHT              "Яскравість кнопки"
 #define TR_BLCOLOR                     "Колір"
 #define TR_ONE_LOG_PER_DAY             "One log per day"
+#define TR_KEY_LOCK_FMT                "Key lock (%s+%s hold)"
+#define TR_KEYS_LOCKED                 "Keys locked"
+#define TR_KEYS_LOCKED_FMT             TR_BW_COL("%s+%s to unlock", "Keys locked (%s+%s to unlock)")
+#define TR_KEYS_UNLOCKED               "Keys unlocked"
+#define TR_TOUCH_ENABLED               "Touch screen enabled"
+#define TR_TOUCH_DISABLED              "Touch screen disabled"
 #define TR_SPLASHSCREEN                "Заставка"
 #define TR_PLAY_HELLO                  "Звук запуску"
 #define TR_PWR_ON_DELAY                "Затримка увімкн."
@@ -593,7 +623,6 @@
 #define TR_SWITCHES                    "Перемикачі"
 #define TR_SWITCHES_DELAY              TR("Затримка відтвор.", "Затримка відтворення (середнє полож. перем.)")
 #define TR_SLAVE                       "Slave"		/* use english */
-#define TR_MODESRC                     "Mode\006% Source"		/* use english */
 #define TR_MULTIPLIER                  "Множник"
 #define TR_CAL                         "Калібрув."
 #define TR_CALIBRATION                 BUTTON("Калібрув.")
@@ -635,21 +664,16 @@
 #define TR_CH                          "CH"		/* use english */
 #define TR_MODEL                       "МОДЕЛЬ"
 #define TR_FM                          TR_SFC_AIR("DM", "FM")
-#define TR_EEPROMLOWMEM                "мало пам'яті EEPROM"
 #define TR_PRESS_ANY_KEY_TO_SKIP       "Натисн. кнопку щоб пропустити"
 #define TR_THROTTLE_NOT_IDLE           "Газ не вільний"
 #define TR_ALARMSDISABLED              "Авар.Сингали вимкнені"
 #define TR_PRESSANYKEY                 TR("\010Тисни будь-яку кнопку", "Тисни будь-яку кнопку")
-#define TR_BADEEPROMDATA               "невірні дані EEPROM"
 #define TR_BAD_RADIO_DATA              "Відсутні або погані радіодані"
 #define TR_RADIO_DATA_RECOVERED        TR3("Використовую резервні радіодані", "Використовую резервні налаштування радіо", "Налаштування радіо відновлені з резервних даних")
 #define TR_RADIO_DATA_UNRECOVERABLE    TR3("Невірні налаштування радіо", "Невірні налаштування радіо", "Неможливо прочитати правильні налаштування радіо")
-#define TR_EEPROMFORMATTING            "Форматую EEPROM"
 #define TR_STORAGE_FORMAT              "Підготовка сховища"
-#define TR_EEPROMOVERFLOW              "Переповнення EEPROM"
 #define TR_RADIO_SETUP                 "НАЛАШТ. АПАРАТУРИ"
 #define TR_MENUVERSION                 "ВЕРСІЯ"
-#define TR_MENU_RADIO_ANALOGS          TR("АНАЛОГ", "ТЕСТ АНАЛОГУ")
 #define TR_MENU_RADIO_ANALOGS_CALIB    "АНАЛОГИ ВІДКАЛІБРОВАНІ"
 #define TR_MENU_RADIO_ANALOGS_RAWLOWFPS "НЕОБРОБЛЕНІ АНАЛОГИ (5 Hz)"
 #define TR_MENU_FSWITCH                "КОРИСТУВАЦЬКІ ПЕРЕМИКАЧІ"
@@ -658,7 +682,6 @@
 #define TR_CHANNEL2FAILSAFE            "Канал=>АварРежим"
 #define TR_MENUMODELSEL                "ВИБІР МОДЕЛІ"
 #define TR_MENU_MODEL_SETUP            TR("НАЛАШТУВАННЯ", "НАЛАШТУВАННЯ МОДЕЛІ")
-#define TR_MENUCURVE                   "КРИВА"
 #define TR_MENULOGICALSWITCH           "ЛОГІЧНИЙ ПЕРЕМИКАЧ"
 #define TR_MENUSTAT                    "СТАТ."
 #define TR_MENUDEBUG                   "ВІДЛАГОДЖЕННЯ"
@@ -704,36 +727,30 @@
 #define TR_MULTI_SERVOFREQ             TR("Частота серво", "Частота оновлення серво")
 #define TR_MULTI_MAX_THROW             TR("Max. Хід", "Увімкн. max. хід")
 #define TR_MULTI_RFCHAN                TR("RF Канал", "Обери RF канал")
-#define TR_AFHDS3_RX_FREQ              TR("RX част.", "RX частота")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Телем.", "Unicast/Телеметрія")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Факт.потужн.", "Фактична потужність")
-#define TR_AFHDS3_POWER_SOURCE         TR("Джерело живл.", "Джерело живлення")
-#define TR_FLYSKY_TELEMETRY            TR("FlySky RSSI #", "Use FlySky RSSI")		/* use english */
+#define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
 #define TR_GPS_COORDS_FORMAT           TR("Формат коорд.", "Формат координат")
 #define TR_VARIO                       TR("Варіо", "Варіометр")
 #define TR_PITCH_AT_ZERO               "Тон низ"
 #define TR_PITCH_AT_MAX                "Тон верх"
 #define TR_REPEAT_AT_ZERO              "Повтор"
 #define TR_BATT_CALIB                  TR("Калібр.акум", "Калібрування акумулятора")
-#define TR_CURRENT_CALIB               "Калібровка струму"
 #define TR_VOLTAGE                     TR("Напруга", "Джерело напруги")
+#define TR_MODULE_SENSOR_VOLTAGE       "Напруга"
+#define TR_MODULE_SENSOR_CURRENT       "Струм"
 #define TR_SELECT_MODEL                "Оберіть модель"
-#define TR_MODELS                      "Моделі"
 #define TR_SELECT_MODE                 "Оберіть режим"
 #define TR_CREATE_MODEL                "Створіть модель"
 #define TR_FAVORITE_LABEL              "Обрані"
 #define TR_MODELS_MOVED                "Невикористані моделі переміщено до"
 #define TR_NEW_MODEL                   "Нова Модель"
-#define TR_INVALID_MODEL               "Невірна Модель"
-#define TR_EDIT_LABELS                 "Редагувати Мітки"
 #define TR_LABEL_MODEL                 "Мітка моделі"
 #define TR_MOVE_UP                     "Перем. вгору"
 #define TR_MOVE_DOWN                   "Перем. вниз"
 #define TR_ENTER_LABEL                 "Введіть мітку"
-#define TR_LABEL                       "Мітка"
 #define TR_LABELS                      "Мітки"
-#define TR_CURRENT_MODEL               "Поточна"
 #define TR_ACTIVE                      "Активна"
 #define TR_NEW                         "Нова"
 #define TR_NEW_LABEL                   "Нова мітка"
@@ -745,7 +762,6 @@
 #define TR_BACKUP_MODEL                "Резерв копія моделі"
 #define TR_DELETE_MODEL                "Видалити модель"
 #define TR_RESTORE_MODEL               "Відновити модель"
-#define TR_DELETE_ERROR                "Видалити помилку"
 #define TR_DELETE_INPUT_LINE           "Delete input line"
 #define TR_DELETE_MIX_LINE             "Delete mix line"
 #define TR_SDCARD_ERROR                TR("помилка SD", "помилка SD карти")
@@ -753,7 +769,6 @@
 #define TR_NO_FILES_ON_SD              "Немає файлів на SD!"
 #define TR_NO_SDCARD                   "SD карта відсутня"
 #define TR_WAITING_FOR_RX              "Чекаємо на RX..."
-#define TR_WAITING_FOR_TX              "Чекаємо на TX..."
 #define TR_WAITING_FOR_MODULE          TR("Чекаємо на модуль", "Чекаємо на модуль...")
 #define TR_NO_TOOLS                    "Немає інструментів"
 #define TR_NORMAL                      "Нормально"
@@ -764,29 +779,21 @@
 #define TR_FLEX_868                    "Flex 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16CH без телем.", "16CH без телеметрії")
 #define TR_16CH_WITH_TELEMETRY         TR("16CH з телем.", "16CH з телметрією")
-#define TR_8CH_WITH_TELEMETRY          TR("8CH з телем.", "8CH з телметрією")
-#define TR_EXT_ANTENNA                 "Зовн. антена"
-#define TR_PIN                         "Pin"
-#define TR_UPDATE_RX_OPTIONS           "Оновити опції RX?"
-#define TR_UPDATE_TX_OPTIONS           "Оновити опції TX?"
 #define TR_MODULES_RX_VERSION          BUTTON("Модулі / RX версії")
 #define TR_SHOW_MIXER_MONITORS         "Показати монітори мікшеру"
 #define TR_MENU_MODULES_RX_VERSION     "МОДУЛІ / RX ВЕРСІЇ"
 #define TR_MENU_FIRM_OPTIONS           "FIRMWARE ОПЦІЇ"
 #define TR_IMU                         "IMU"
 #define TR_STICKS_POTS_SLIDERS         "Вісі/Потенц./Повзунки"
-#define TR_PWM_STICKS_POTS_SLIDERS     "PWM Вісі/Потенц./Повзунки"
 #define TR_RF_PROTOCOL                 "RF протокол"
 #define TR_MODULE_OPTIONS              "Опції модулю"
-#define TR_POWER                       "Потужність"
-#define TR_NO_TX_OPTIONS               "Немає опцій TX"
 #define TR_RTC_BATT                    "RTC Batt"
-#define TR_POWER_METER_EXT             "Power Meter (EXT)"
-#define TR_POWER_METER_INT             "Power Meter (INT)"
 #define TR_SPECTRUM_ANALYSER_EXT       "Спектр (EXT)"
 #define TR_SPECTRUM_ANALYSER_INT       "Спектр (INT)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
 #define TR_GPS_MODEL_LOCATOR           "GPS model locator"
+#define TR_GPS_URI_STANDARD            "Standard"
+#define TR_GPS_URI_APPLE_MAPS          "Apple Maps"
 #define TR_REFRESH                     "Refresh"
 #define TR_SDCARD_FULL                 "SD карта повна"
 #define TR_SDCARD_FULL_EXT              TR_BW_COL(TR_SDCARD_FULL "\036Логи і скріншоти" LCDW_128_LINEBREAK "вимкнені", TR_SDCARD_FULL "\nЛоги і скріншоти вимкнені")
@@ -802,7 +809,6 @@
 #define TR_FAILSAFEWARN                "АВАРІЙНИЙ РЕЖИМ"
 #define TR_TEST_WARNING                TR("ТЕСТУВАННЯ", "ТЕСТ ПОБУДОВАНО")
 #define TR_TEST_NOTSAFE                "Використовувати тільки для тестування"
-#define TR_WRONG_SDCARDVERSION         TR("Очікувана вер.: ", "Очікувана версія: ")
 #define TR_WARN_RTC_BATTERY_LOW        "RTC Battery розряджена"
 #define TR_WARN_MULTI_LOWPOWER         "Режим низької потужності"
 #define TR_BATTERY                     "BATTERY"
@@ -811,13 +817,9 @@
 #define TR_NO_FAILSAFE                 "Аварійний режим не налаштовано"
 #define TR_KEYSTUCK                    "Залипання кнопки"
 #define TR_VOLUME                      "Загальна гучн."
-#define TR_LCD                         "LCD"		/*use english*/
 #define TR_BRIGHTNESS                  "Яскравість"
 #define TR_CONTROL                     "Control"
 #define TR_SF_OVERRIDDEN               "Overridden by SF/GF"
-#define TR_CPU_TEMP                    "CPU темп."
-#define TR_COPROC                      "Сопроцессор"
-#define TR_COPROC_TEMP                 "MB темп."
 #define TR_TTL_WARNING                 "Увага: Не перевищуйте 3.3V на пінах TX/RX!"
 #define TR_FUNC                        "Функція"
 #define TR_V1                          "V1"
@@ -830,22 +832,17 @@
 #define TR_NO_SCRIPTS_ON_SD            "Немає скриптів на SD"
 #define TR_SCRIPT_SYNTAX_ERROR         TR("Синтакс. пом.", "Синтаксична помилка")
 #define TR_SCRIPT_PANIC                "Скрипт панікує"
-#define TR_SCRIPT_KILLED               "Скрипт вбито"
 #define TR_SCRIPT_ERROR                "Невідома помилка"
 #define TR_PLAY_FILE                   "Грати"
 #define TR_DELETE_FILE                 "Видалити"
 #define TR_COPY_FILE                   "Копіювати"
 #define TR_RENAME_FILE                 "Перейменувати"
 #define TR_ASSIGN_BITMAP               "Призначити зображення"
-#define TR_ASSIGN_SPLASH               "Заставка"
 #define TR_EXECUTE_FILE                "Виконати"
 #define TR_REMOVED                     " видалено"
 #define TR_SD_INFO                     "Інформація"
 #define TR_NA                          "Н/Д"
-#define TR_FORMATTING                  "Форматую..."
-#define TR_TEMP_CALIB                  "Калібр. темп."
 #define TR_TIME                        "Час"
-#define TR_MAXBAUDRATE                 "Max швидкість"
 #define TR_BAUDRATE                    "Швидкість"
 #define TR_CRSF_ARMING_MODE            "Arm using"
 #define TR_CRSF_ARMING_MODES           TR_CH"5", TR_SWITCH
@@ -870,8 +867,6 @@
 #define TR_FAV_MATCH_MODE_1          "Обов'язк. співпад."
 #define TR_FAV_MATCH_MODE_2          "Необов'язк. співпад."
 
-#define TR_SELECT_TEMPLATE_FOLDER      "Обрати теку моделі"
-#define TR_SELECT_TEMPLATE             "ОБЕРІТЬ ШАБЛОН МОДЕЛІ:"
 #define TR_NO_TEMPLATES                "В цій теці не знайдено шаблонів моделей"
 #define TR_SAVE_TEMPLATE               "Зберегти як шаблон"
 #define TR_BLANK_MODEL                 "Порожня модель"
@@ -880,21 +875,18 @@
 #define TR_ASK_OVERWRITE               "Бажаєш перезаписати?"
 
 #define TR_BLUETOOTH                   "Bluetooth"		/*use english*/
-#define TR_BLUETOOTH_DISC              "Визначити"
 #define TR_BLUETOOTH_INIT              "Init"
 #define TR_BLUETOOTH_DIST_ADDR         "Адр. призначення"
 #define TR_BLUETOOTH_LOCAL_ADDR        "Місцева адр."
 #define TR_BLUETOOTH_PIN_CODE          "PIN код"
 #define TR_BLUETOOTH_NODEVICES         "Пристрій Не Знайдено"
 #define TR_BLUETOOTH_SCANNING          "Сканування..."
-#define TR_BLUETOOTH_BAUDRATE          "Швидкість BT"
 #define TR_BLUETOOTH_MODES_1           "---"
 #define TR_BLUETOOTH_MODES_2           "Телеметрія"
 #define TR_BLUETOOTH_MODES_3           "Тренер"
 #define TR_BLUETOOTH_MODES_4           "Активовано"
 
 #define TR_SD_INFO_TITLE               "SD інфо"
-#define TR_SD_SPEED                    "Швидкість:"
 #define TR_SD_SECTORS                  "Сектори:"
 #define TR_SD_SIZE                     "Розмір:"
 #define TR_TYPE                        "Тип"
@@ -923,13 +915,11 @@
 #define TR_FLASH_BOOTLOADER            "Прошити завантаж."
 #define TR_FLASH_DEVICE                TR("Прошити пристрій","Прошити пристрій")
 #define TR_FLASH_EXTERNAL_DEVICE       TR("Прошити посл.порт", "Прошити пристрій посл.порт.")
-#define TR_FLASH_RECEIVER_OTA          "Пришити приймач OTA"
 #define TR_FLASH_RECEIVER_BY_EXTERNAL_MODULE_OTA "Прошити RX зовн. OTA"
 #define TR_FLASH_RECEIVER_BY_INTERNAL_MODULE_OTA "Прошити RX внутр. OTA"
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_EXTERNAL_MODULE_OTA "Прошити FC зовн. OTA"
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_INTERNAL_MODULE_OTA "Прошити FC внутр. OTA"
 #define TR_FLASH_BLUETOOTH_MODULE      TR("Прошити BT модуль", "Прошити Bluetooth модуль")
-#define TR_FLASH_POWER_MANAGEMENT_UNIT "Прошити пристрій управління живленням"
 #define TR_DEVICE_NO_RESPONSE          TR("Пристрій не відповідає", "Пристрій не відповідає")
 #define TR_DEVICE_FILE_ERROR           TR("Проблема з файлом пристрою", "Проблема з файлом пристрою")
 #define TR_DEVICE_DATA_REFUSED         TR("Дані пристрою відхилено", "Дані пристрою відхилено")
@@ -945,14 +935,9 @@
 #define TR_FIRMWARE_UPDATE_ERROR       TR("Помилка оновлення FW", "Помилка оновлення Firmware")
 #define TR_FIRMWARE_UPDATE_SUCCESS     "Прошивка успішна"
 #define TR_WRITING                     "Запис..."
-#define TR_CONFIRM_FORMAT              "Підтвердити формат?"
 #define TR_INTERNALRF                  "Внутрійшній RF"
 #define TR_INTERNAL_MODULE             TR("Внутр. модуль", "Внутрішній модуль")
 #define TR_EXTERNAL_MODULE             TR("Зовн. модуль", "Зовнішній модуль")
-#define TR_EDGETX_UPGRADE_REQUIRED     "Потрібне оновлення EdgeTX"
-#define TR_TELEMETRY_DISABLED          "Телем. вимкнуто"
-#define TR_MORE_OPTIONS_AVAILABLE      "Доступні додаткові опції"
-#define TR_NO_MODULE_INFORMATION       "Інформація по модулю відсутня"
 #define TR_EXTERNALRF                  "Зовнішній RF"
 #define TR_FAILSAFE                    TR("Відмова", "Режим відмови")
 #define TR_FAILSAFESET                 "НАЛАШТУВАННЯ АВАРІЙНОГО РЕЖИМУ"
@@ -963,9 +948,6 @@
 #define TR_NONE                        "Немає"
 #define TR_NONE_UPPERCASE              "НЕМАЄ"
 #define TR_MENUSENSOR                  "СЕНСОР"
-#define TR_POWERMETER_PEAK             "Пікове"
-#define TR_POWERMETER_POWER            "Потужність"
-#define TR_POWERMETER_ATTN             "Атт"
 #define TR_POWERMETER_FREQ             "Част."
 #define TR_MENUTOOLS                   "ІНСТРУМЕНТИ"
 #define TR_MIC_RECORDER                "Запис мікрофона"
@@ -977,14 +959,17 @@
 #define TR_GET_READY                   "Готуйтесь..."
 #define TR_SAVED                       "Збережено:"
 #define TR_SAVE_AS                     "Зберегти як"
+#define TR_AUTO_TRIM                   "Auto-trim"
+#define TR_TRIM_START                  "Trim start"
+#define TR_TRIM_END                    "Trim end"
 #define TR_OPEN_ERROR                  "Помилка відкриття"
 #define TR_TURN_OFF_RECEIVER           "Вимкнути приймач"
 #define TR_STOPPING                    "Зупинка..."
 #define TR_MENU_SPECTRUM_ANALYSER      "АНАЛІЗАТОР СПЕКТРУ"
-#define TR_MENU_POWER_METER            "ВИМІРЮВАЧ ПОТУЖНОСТІ"
 #define TR_SENSOR                      "СЕНСОР"
 #define TR_COUNTRY_CODE                "Код країни"
 #define TR_USBMODE                     "Режим USB"
+#define TR_USB_CHARGE                  "Заряджати коли увімкнено"
 #define TR_JACK_MODE                   "Режим коннектора"
 #define TR_VOICE_LANGUAGE              "Мова голосу"
 #define TR_TEXT_LANGUAGE               "Text language"
@@ -1010,8 +995,6 @@
 #define TR_USB_JOYSTICK                "USB Джойстик (HID)"
 #define TR_USB_MASS_STORAGE            "USB Сховище (SD)"
 #define TR_USB_SERIAL                  "USB Посл. порт (VCP)"
-#define TR_SETUP_SCREENS               "Налаштування екранів"
-#define TR_MONITOR_SCREENS             "Монітори"
 #define TR_AND_SWITCH                  "AND switch"
 #define TR_SF                          "SF"
 #define TR_GF                          "GF"
@@ -1023,7 +1006,6 @@
 #define TR_BYTES                       "байти"
 #define TR_MODULE_BIND                 BUTTON(TR("Прив.", "Прив'язати"))
 #define TR_MODULE_UNBIND               BUTTON("Відв'язати")
-#define TR_POWERMETER_ATTN_NEEDED     "Потрібен атенюатор"
 #define TR_PXX2_SELECT_RX              "Оберіть RX"
 #define TR_PXX2_DEFAULT                "<замовч>"
 #define TR_BT_SELECT_DEVICE            "Оберіть пристрій"
@@ -1039,13 +1021,10 @@
 #define TR_REGISTER                    BUTTON(TR("Регі.", "Регістр"))
 #define TR_MODULE_RANGE                BUTTON(TR("Діап.", "Діапазон"))
 #define TR_RANGE_TEST                  "Тест діапазону"
-#define TR_RECEIVER_OPTIONS            TR("ОПЦІЇ ПРМ.", "ОПЦІЇ ПРИЙМАЧА")
 #define TR_RESET_BTN                   BUTTON("Скин.")
 #define TR_KEYS_BTN                    BUTTON("Кнопк")
 #define TR_ANALOGS_BTN                 BUTTON(TR("Анл.", "Аналоги"))
 #define TR_FS_BTN                      BUTTON(TR("Користув.перемик.", TR_FUNCTION_SWITCHES))
-#define TR_TOUCH_NOTFOUND              "Сенсорний екран не знайдено"
-#define TR_TOUCH_EXIT                  "Натисніть на екран щоб вийти"
 #define TR_SET                         BUTTON("Встановл.")
 #define TR_TRAINER                     "Тренер"
 #define TR_CHANS                       "Канали"
@@ -1111,12 +1090,10 @@
 #define TR_CHECKLIST                   TR("Чекліст", "Чекліст Дисплею")
 #define TR_CHECKLIST_INTERACTIVE       TR3("Інт. спис.", "Інтеракт. список", "Інтерактивний список")
 #define TR_AUX_SERIAL_MODE             "Послідовний порт"
-#define TR_AUX2_SERIAL_MODE            "Послідовний порт 2"
 #define TR_AUX_SERIAL_PORT_POWER       "Порт живлення"
 #define TR_SCRIPT                      "Скрипт"
 #define TR_INPUTS                      "Входи"
 #define TR_OUTPUTS                     "Виходи"
-#define TR_CONFIRMRESET                TR("Стерти все", "Стерти налаштування всіх моделей?")
 #define TR_TOO_MANY_LUA_SCRIPTS        "Забагато Lua скриптів!"
 #define TR_SPORT_UPDATE_POWER_MODE     "Режим живлення SP"
 #define TR_SPORT_UPDATE_POWER_MODES_1  "AUTO"
@@ -1153,10 +1130,8 @@
 #define TR_LAST_CHANNEL              "Last channel"
 #define TR_FILL_BACKGROUND           "Заповнити фон?"
 #define TR_BG_COLOR                  "Колір фону"
-#define TR_SLIDERS_TRIMS             "Повзунки+трими"
 #define TR_SLIDERS                   "Повзунки"
 #define TR_FLIGHT_MODE               "Режим польоту"
-#define TR_INVALID_FILE              "Невірний файл"
 #define TR_TIMER_SOURCE              "Джерело таймеру"
 #define TR_SIZE                      "Розмір"
 #define TR_SHADOW                    "Тінь"
@@ -1182,8 +1157,7 @@
 // About screen
 #define TR_ABOUTUS                     TR(" ПРО... ", "ПРО...")
 
-#define TR_CHR_HOUR                    'h'
-#define TR_CHR_INPUT                   'I'   // Values between A-I will work
+#define TR_CHR_INPUT                   "I"   // Values between A-I will work
 
 #define TR_BEEP_VOLUME                 "Гучн. сигналу"
 #define TR_WAV_VOLUME                  "Гучність Wav"
@@ -1194,15 +1168,12 @@
 #define TR_FLASH_WRITE                 "Запис Flash..."
 #define TR_OTA_UPDATE                  "Оновлення OTA..."
 #define TR_MODULE_RESET                "Скидання модулю..."
-#define TR_UNKNOWN_RX                  "Невідомий RX"
 #define TR_UNSUPPORTED_RX              "Несумісний RX"
-#define TR_OTA_UPDATE_ERROR            "Помилка оновлення OTA"
 #define TR_DEVICE_RESET                "Скидання пристрою..."
 #define TR_ALTITUDE                    "Висота"
 #define TR_SCALE                       "Масштаб"
 #define TR_VIEW_CHANNELS               "Перегляд каналів"
 #define TR_VIEW_NOTES                  "Перегляд нотаток"
-#define TR_MODEL_SELECT                "Вибір моделі"
 #define TR_ID                          "ID"
 #define TR_PRECISION                   "Точність"
 #define TR_RATIO                       "Коефіцієнт"
@@ -1234,7 +1205,6 @@
 #define TR_REMOVE_SCREEN               "Видалити екран"
 #define TR_SETUP_WIDGETS               "Налаштування віджетів"
 #define TR_THEME                       "Тема"
-#define TR_SETUP                       "Встановлення"
 #define TR_LAYOUT                      "Шар"
 #define TR_TEXT_COLOR                  "Колір тексту"
 #define TR_MENU_INPUTS                 CHAR_INPUT "Входи"
@@ -1255,6 +1225,7 @@
 #define TR_MENU_OTHER                  "Інше"
 #define TR_MENU_INVERT                 "Інверт"
 #define TR_AUDIO_MUTE                  TR("Аудіо стоп","Тихо якщо немає звуку")
+#define TR_PWM_OUTPUT                  "PWM output"
 #define TR_JITTER_FILTER               "Фільтр ADC"
 #define TR_DEAD_ZONE                   "Мертва зона"
 #define TR_RTC_CHECK                   TR("Перевір RTC", "Перевір напругу RTC")
@@ -1266,13 +1237,9 @@
 #define TR_ADD_ALL_TRIMS_TO_SUBTRIMS    "Додати всі трими до субтримів"
 #define TR_DUPLICATE                    "Дублювати"
 #define TR_ACTIVATE                     "Встановити активним"
-#define TR_RED                          "Червоний"
-#define TR_BLUE                         "Синій"
-#define TR_GREEN                        "Зелений"
 #define TR_COLOR_PICKER                 "Обирач кольору"
 #define TR_FIXED                        "Fixed"
 #define TR_EDIT_THEME_DETAILS           "Редагувати деталі теми"
-#define TR_THEME_COLOR_DEFAULT         "ЗАМОВЧ"
 #define TR_THEME_COLOR_PRIMARY1        "ОСНОВНИЙ1"
 #define TR_THEME_COLOR_PRIMARY2        "ОСНОВНИЙ2"
 #define TR_THEME_COLOR_PRIMARY3        "ОСНОВНИЙ3"
@@ -1320,6 +1287,7 @@
 #define TR_VOICE_SWEDISH                "Шведська"
 #define TR_VOICE_TAIWANESE              "Тайська"
 #define TR_VOICE_JAPANESE               "Японська"
+#define TR_VOICE_ARABIC                 "Арабська"
 #define TR_VOICE_HEBREW                 "Іврит"
 #define TR_VOICE_UKRAINIAN              "Українська"
 #define TR_VOICE_KOREAN                 "корейська"

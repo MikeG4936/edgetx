@@ -225,7 +225,17 @@ HardwarePanel::HardwarePanel(QWidget * parent, GeneralSettings & generalSettings
     addParams();
   }
 
-  if (Boards::getCapability(board, Board::HasBluetooth)) {
+  if (Boards::getCapability(board, Board::HasTrainerJackCrossover)) {
+    addLabel(tr("Trainer lead"));
+    AutoComboBox *trainerLead = new AutoComboBox(this);
+    trainerLead->addItem(tr("Crossover"), 0);
+    trainerLead->addItem(tr("Standard"), 1);
+    trainerLead->setField(generalSettings.trainerTipOnly, this);
+    params->append(trainerLead);
+    addParams();
+  }
+
+  if (firmware->getCapability(BluetoothEnabled)) {
     addLabel(tr("Bluetooth"));
 
     AutoComboBox *bluetoothMode = new AutoComboBox(this);
@@ -279,7 +289,7 @@ HardwarePanel::HardwarePanel(QWidget * parent, GeneralSettings & generalSettings
     antennaMode->setField(generalSettings.antennaMode, this);
     params->append(antennaMode);
 
-    if (!(m_internalModule == MODULE_TYPE_XJT_PXX1 && HAS_EXTERNAL_ANTENNA(board))) {
+    if (!((m_internalModule == MODULE_TYPE_XJT_PXX1 || Boards::getCapability(board, Board::HasHardwareAntennaSwitch)) && Boards::getCapability(board, Board::HasExternalAntenna))) {
       antennaLabel->setVisible(false);
       antennaMode->setVisible(false);
     }
@@ -301,12 +311,12 @@ HardwarePanel::HardwarePanel(QWidget * parent, GeneralSettings & generalSettings
   ExclusiveComboGroup *exclGroup = new ExclusiveComboGroup(
       this, [=](const QVariant &value) { return value == 0; });
 
-  if (Boards::getCapability(board, Board::HasAuxSerialMode) ||
-      Boards::getCapability(board, Board::HasAux2SerialMode) ||
+  if (firmware->getCapability(AuxSerialAvailable) ||
+      firmware->getCapability(Aux2SerialAvailable) ||
       Boards::getCapability(board, Board::HasVCPSerialMode))
     addSection(tr("Serial ports"));
 
-  if (Boards::getCapability(board, Board::HasAuxSerialMode)) {
+  if (firmware->getCapability(AuxSerialAvailable)) {
     addLabel(tr("AUX1"));
     AutoComboBox *serialPortMode = new AutoComboBox(this);
     serialPortMode->setModel(tabFilteredModels->getItemModel(FIM_AUX1SERIALMODES));
@@ -321,11 +331,11 @@ HardwarePanel::HardwarePanel(QWidget * parent, GeneralSettings & generalSettings
 
     addParams();
 
-    if (!Boards::getCapability(board, Board::HasSoftwareSerialPower))
+    if (!Boards::getCapability(board, Board::HasAuxSerialPower))
       serialPortPower->setVisible(false);
   }
 
-  if (Boards::getCapability(board, Board::HasAux2SerialMode)) {
+  if (firmware->getCapability(Aux2SerialAvailable)) {
     addLabel(tr("AUX2"));
     AutoComboBox *serialPortMode = new AutoComboBox(this);
     serialPortMode->setModel(tabFilteredModels->getItemModel(FIM_AUX2SERIALMODES));
@@ -340,7 +350,7 @@ HardwarePanel::HardwarePanel(QWidget * parent, GeneralSettings & generalSettings
 
     addParams();
 
-    if (!Boards::getCapability(board, Board::HasSoftwareSerialPower))
+    if (!Boards::getCapability(board, Board::HasAux2SerialPower))
       serialPortPower->setVisible(false);
   }
 
@@ -418,11 +428,10 @@ void HardwarePanel::on_internalModuleChanged()
       internalModuleBaudRate->setVisible(false);
     }
 
-    if (m_internalModule == MODULE_TYPE_XJT_PXX1 && HAS_EXTERNAL_ANTENNA(board)) {
-        antennaLabel->setVisible(true);
-        antennaMode->setVisible(true);
-    }
-    else {
+    if ((m_internalModule == MODULE_TYPE_XJT_PXX1 || Boards::getCapability(board, Board::HasHardwareAntennaSwitch)) && Boards::getCapability(board, Board::HasExternalAntenna)) {
+      antennaLabel->setVisible(true);
+      antennaMode->setVisible(true);
+    } else {
       antennaLabel->setVisible(false);
       antennaMode->setVisible(false);
     }

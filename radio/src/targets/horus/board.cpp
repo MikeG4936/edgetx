@@ -30,6 +30,7 @@
 #include "hal/switch_driver.h"
 #include "hal/rotary_encoder.h"
 #include "hal/usb_driver.h"
+#include "flash_driver.h"
 #include "hal/gpio.h"
 #include "hal/rgbleds.h"
 
@@ -52,8 +53,22 @@
   #include "csd203_sensor.h"
 #endif
 
-#if defined(IMU) && defined(IMU_I2C_BUS) && defined(IMU_I2C_ADDRESS)
+#if defined(IMU) && defined(IMU_I2C_BUS) && \
+    (defined(IMU_I2C_ADDRESS) || defined(IMU_ICM42627) || \
+     defined(IMU_SC7U22) || defined(IMU_LSM6DS33))
   #define HAS_IMU
+  #include "gyro.h"
+  #include "stm32_i2c_driver.h"
+  #if defined(IMU_ICM42627)
+  #include "drivers/icm42627.h"
+  #endif
+  #if defined(IMU_SC7U22)
+  #include "drivers/sc7u22.h"
+  #endif
+  #if defined(IMU_LSM6DS33) || \
+      (!defined(IMU_ICM42627) && !defined(IMU_SC7U22) && defined(IMU_I2C_ADDRESS))
+  #include "drivers/lsm6ds.h"
+  #endif
 #endif
 
 HardwareOptions hardwareOptions;
@@ -96,10 +111,18 @@ void boardBLInit()
 {
   rotaryEncoderInit();
   SDRAM_Init();
+
+#if defined(BOOTLOADER_DFU)
+  usbRegisterDFUMedia(stm32_flash_dfu_media);
+#endif
 }
 
 #if !defined(BOOT)
 #include "edgetx.h"
+
+#if defined(VOICE_CONTROL_SENSOR)
+  #include "drivers/CI1302.h"
+#endif
 
 #if defined(PCBX12S)
 static void audio_set_rst_pin(bool set)
@@ -133,25 +156,26 @@ void audioInit()
 #endif
 
 #if defined(HAS_IMU)
-#include "gyro.h"
-#include "stm32_i2c_driver.h"
-#include "drivers/icm42627.h"
-#include "drivers/lsm6ds.h"
+static const etx_imu_t _imu_candidates[] = {
+#if defined(IMU_ICM42627)
+  { &imu_icm42627_driver, IMU_I2C_BUS, ICM42627_I2C_BASE_ADDR },
+  { &imu_icm42627_driver, IMU_I2C_BUS, ICM42627_I2C_BASE_ADDR + 1 },
+#endif
+#if defined(IMU_SC7U22)
+  { &imu_sc7u22_driver, IMU_I2C_BUS, SC7U22_I2C_BASE_ADDR },
+  { &imu_sc7u22_driver, IMU_I2C_BUS, SC7U22_I2C_BASE_ADDR + 1 },
+#endif
+#if defined(IMU_LSM6DS33) || \
+    (!defined(IMU_ICM42627) && !defined(IMU_SC7U22) && defined(IMU_I2C_ADDRESS))
+  { &imu_lsm6ds_driver, IMU_I2C_BUS, IMU_I2C_ADDRESS },
+#endif
+};
 
 static void gyroInit()
 {
-#if defined(RADIO_V16)
-  const etx_imu_driver_t *driver = &imu_icm42627_driver;
-#else
-  const etx_imu_driver_t *driver = &imu_lsm6ds_driver;
-#endif
-
-  const etx_imu_t candidates[] = {
-    { driver, IMU_I2C_BUS, IMU_I2C_ADDRESS },
-  };
-
-  gyroStart(imuDetect(candidates, DIM(candidates)));
+  gyroStart(imuDetect(_imu_candidates, DIM(_imu_candidates)));
 }
+
 #endif
 
 void boardInit()
@@ -224,6 +248,10 @@ void boardInit()
   bluetoothInit(BLUETOOTH_DEFAULT_BAUDRATE, true);
 #endif
 
+#if defined(VOICE_CONTROL_SENSOR)
+  voiceControlInit();
+#endif
+
 #if defined(VIDEO_SWITCH)
   videoSwitchInit();
 #endif
@@ -243,13 +271,7 @@ void boardInit()
   rtcInit(); // RTC must be initialized before rambackupRestore() is called
 #endif
 
-#if !defined(POWER_LED_BLUE)
-  ledBlue();
-#else
-  #if defined(LED_GREEN_GPIO)
-  ledGreen();
-  #endif
-#endif
+  ledBoot();
 
 #if defined(HAS_IMU)
   gyroInit();

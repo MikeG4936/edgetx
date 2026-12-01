@@ -19,6 +19,7 @@
  * GNU General Public License for more details.
  */
 #include "keys.h"
+#include "cli.h"
 
 #include "edgetx_helpers.h"
 #include "definitions.h"
@@ -28,7 +29,7 @@
 #include "hal/rotary_encoder.h"
 #include "dataconstants.h"
 
-#if !defined(BOOT) && (defined(USE_HATS_AS_KEYS) || defined(PCBXLITE))
+#if !defined(BOOT)
 #include "edgetx.h"
 #endif
 
@@ -182,6 +183,35 @@ void Key::killEvents()
 
 static Key keys[MAX_KEYS];
 static Key trim_keys[MAX_TRIMS * 2];
+
+#if !defined(BOOT) && defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+// Per-target key combo (from hal.h KEYS_LOCK_KEY1/KEY2) long-pressed together
+// toggles a software key lock.
+static bool s_keys_locked = false;
+static bool s_keys_lock_notify = false;
+static uint8_t s_keys_lock_combo_cnt = 0;
+
+bool areKeysLocked() { return s_keys_locked; }
+
+bool consumeKeysLockToggleEvent()
+{
+  if (!s_keys_lock_notify) return false;
+  s_keys_lock_notify = false;
+  return true;
+}
+
+void setKeyLockedState(bool state)
+{
+  if (g_eeGeneral.keyLockEnabled && s_keys_locked != state) {
+    s_keys_locked = state;
+    s_keys_lock_notify = true;
+  }
+}
+#else
+bool areKeysLocked() { return false; }
+bool consumeKeysLockToggleEvent() { return false; }
+void setKeyLockedState(bool state) {}
+#endif
 
 /**
  * @brief returns true if there is an event waiting.
@@ -476,11 +506,14 @@ uint16_t keyMapping(uint16_t event)
   return event;
 }
 
-bool keysPollingCycle()
+uint8_t keysPollingCycle()
 {
   uint32_t trims_input;
   pollKeys();
   uint32_t keys_input = readKeys();
+#if defined(CLI_INPUT_INJECT)
+  keys_input |= cliInjectedKeys();
+#endif
 
 #if defined(USE_HATS_AS_KEYS)
   transpose_trims(&keys_input);
@@ -493,12 +526,52 @@ bool keysPollingCycle()
 #else
   trims_input = READ_TRIMS();
 #endif
+#if defined(CLI_INPUT_INJECT)
+  trims_input |= cliInjectedTrims();
+#endif
+
+#if !defined(BOOT) && defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+  // Combo keys (from hal.h) long-pressed together toggle the key lock; killing
+  // the per-key events while both are held prevents their individual actions
+  // from firing.
+  if (g_eeGeneral.keyLockEnabled &&
+      keyIsSupported(KEYS_LOCK_KEY1) && keyIsSupported(KEYS_LOCK_KEY2)) {
+    bool both = (keys_input & (1u << KEYS_LOCK_KEY1)) &&
+                (keys_input & (1u << KEYS_LOCK_KEY2));
+    if (both) {
+      keys[KEYS_LOCK_KEY1].killEvents();
+      keys[KEYS_LOCK_KEY2].killEvents();
+      if (s_keys_lock_combo_cnt < 0xFF) s_keys_lock_combo_cnt++;
+      if (s_keys_lock_combo_cnt == KEY_LONG_DELAY) {
+        s_keys_locked = !s_keys_locked;
+        s_keys_lock_notify = true;
+      }
+    } else {
+      s_keys_lock_combo_cnt = 0;
+    }
+  } else {
+    // Feature disabled: never leave keys stuck locked.
+    s_keys_locked = false;
+    s_keys_lock_combo_cnt = 0;
+  }
+#endif
 
   for (int i = 0; i < MAX_KEYS; i++) {
     event_t evt = keys[i].input(keys_input & (1 << i));
     if (evt) {
       evt = keyMapping(evt | i);
+#if !defined(BOOT) && defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+      if (evt) {
+        if (!s_keys_locked) {
+          pushEvent(evt);
+        } else if ((evt & _MSK_KEY_FLAGS) == _MSK_KEY_FIRST) {
+          // Re-show the "Keys locked" toast on each new key press while locked.
+          s_keys_lock_notify = true;
+        }
+      }
+#else
       if (evt) pushEvent(evt);
+#endif
     }
   }
 
@@ -508,7 +581,12 @@ bool keysPollingCycle()
     if (evt) pushTrimEvent(evt | i);
   }
 
-  return keys_input || trims_input;
+  // Report trims separately so they count as controls, not keys, for the
+  // backlight. Nav hats (USE_HATS_AS_KEYS) are folded into keys_input.
+  uint8_t activity = 0;
+  if (keys_input) activity |= KEY_ACTIVITY_KEYS;
+  if (trims_input) activity |= KEY_ACTIVITY_TRIMS;
+  return activity;
 }
 
 #if !defined(COLORLCD)

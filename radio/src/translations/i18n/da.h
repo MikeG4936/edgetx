@@ -145,11 +145,12 @@
 #define TR_AUX_SERIAL_MODES_10         "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11         "Eksternt modul"
 
+#define TR_GLOBAL                      "Global"
 #define TR_SWTYPES_1                   "Ingen"
 #define TR_SWTYPES_2                   "2 pos skift"
 #define TR_SWTYPES_3                   "2 position"
 #define TR_SWTYPES_4                   "3 position"
-#define TR_SWTYPES_5                   "Global"
+#define TR_SWTYPES_5                   TR_GLOBAL
 
 #define TR_POTTYPES_1                  "Ingen"
 #define TR_POTTYPES_2                  TR("Drejek.", "Drejekontakt")
@@ -169,6 +170,11 @@
 #define TR_USBMODES_2                  TR("Joyst","Joystik")
 #define TR_USBMODES_3                  TR("Lager","USB lager")
 #define TR_USBMODES_4                  TR("Data", "USB data")
+#define TR_MODEL_USBMODES_1            TR_GLOBAL
+#define TR_MODEL_USBMODES_2            TR_USBMODES_1
+#define TR_MODEL_USBMODES_3            TR_USBMODES_2
+#define TR_MODEL_USBMODES_4            TR_USBMODES_3
+#define TR_MODEL_USBMODES_5            TR_USBMODES_4
 #define TR_JACK_MODES_1                "Spørg"
 #define TR_JACK_MODES_2                "Audio"
 #define TR_JACK_MODES_3                "Træner"
@@ -199,7 +205,7 @@
 #define TR_CURVE_TYPES_1               "Standard"
 #define TR_CURVE_TYPES_2               "Tilpasset"
 
-#define TR_ADCFILTERVALUES_1           "Global"
+#define TR_ADCFILTERVALUES_1           TR_GLOBAL
 #define TR_ADCFILTERVALUES_2           "Fra"
 #define TR_ADCFILTERVALUES_3           "Til"
 
@@ -216,7 +222,7 @@
 #define TR_CSWSTAY                     "Edge"
 
 #define TR_SF_TRAINER                  "Træner"
-#define TR_SF_INST_TRIM                "Inst. Trim"
+#define TR_SF_INST_TRIM                "Fast trim"
 #define TR_SF_RESET                    "Nulstil"
 #define TR_SF_SET_TIMER                "Sæt"
 #define TR_SF_VOLUME                   "Lydstyrke"
@@ -240,8 +246,9 @@
 #define TR_SF_SAFETY                   TR("Overs.", "Overskriv")
 
 #define TR_SF_SCREENSHOT               "Skærm klip"
-#define TR_SF_RACING_MODE              "Ræs tilstand"
+#define TR_SF_RACING_MODE              TR("Ræs til.", "Ræs tilstand")
 #define TR_SF_DISABLE_TOUCH            "Ikke berøringsaktiv"
+#define TR_SF_DISABLE_KEYS             "No Keys"
 #define TR_SF_DISABLE_AUDIO_AMP        TR("Sluk audio amp", "Sluk audio amplifier")
 #define TR_SF_SET_SCREEN               TR_BW_COL("Vis skærm", "Vælg hoved skærm")
 #define TR_SF_PUSH_CUST_SWITCH         TR("Tryk BK", "Tryk bruger kontakt")
@@ -278,11 +285,6 @@
 #define TR_FUNCSOUNDS_15               TR("Crck","Crickt")
 #define TR_FUNCSOUNDS_16               TR("Alrm","Alarm")
 
-#define LENGTH_UNIT_IMP                "ft"
-#define SPEED_UNIT_IMP                 "mph"
-#define LENGTH_UNIT_METR               "m"
-#define SPEED_UNIT_METR                "kmh"
-
 #define TR_VUNITSSYSTEM_1              "Metrisk"
 #define TR_VUNITSSYSTEM_2              TR("Imper.","Imperiel")
 #define TR_VTELEMUNIT_1                "-"
@@ -315,6 +317,14 @@
 #define TR_VTELEMUNIT_28               "us"
 #define TR_VTELEMUNIT_29               "km"
 #define TR_VTELEMUNIT_30               "dBm"
+#define TR_VTELEMUNIT_31               ""
+#define TR_VTELEMUNIT_32               ""
+#define TR_VTELEMUNIT_33               ""
+#define TR_VTELEMUNIT_34               ""
+#define TR_VTELEMUNIT_35               ""
+#define TR_VTELEMUNIT_36               "h"
+#define TR_VTELEMUNIT_37               "min"
+#define TR_VTELEMUNIT_38               "s"
 
 #define TR_VTELEMSCREENTYPE_1          "Ingen"
 #define TR_VTELEMSCREENTYPE_2          "Tal"
@@ -344,7 +354,7 @@
 #define TR_HATSOPT_1                   "Kun trim"
 #define TR_HATSOPT_2                   "Kun knap"
 #define TR_HATSOPT_3                   "Trim / Knap"
-#define TR_HATSOPT_4                   "Global"
+#define TR_HATSOPT_4                   TR_GLOBAL
 #define TR_HATSMODE_TRIMS              "Joystik: Trim"
 #define TR_HATSMODE_KEYS               "Joystik: Knap"
 #define TR_HATSMODE_KEYS_HELP          "Venstre side:\n"\
@@ -366,12 +376,15 @@
 
 #define TR_IMU_VSRCRAW_1               "TitX"
 #define TR_IMU_VSRCRAW_2               "TitY"
+#define TR_IMU_VSRCRAW_3             "Accl"
 
 #define TR_CYC_VSRCRAW_1               "CYC1"
 #define TR_CYC_VSRCRAW_2               "CYC2"
 #define TR_CYC_VSRCRAW_3               "CYC3"
 
 #define TR_SRC_BATT                    "Bat."
+#define TR_SRC_BAT_CURRENT             "BatI"
+#define TR_SRC_BAT_POWER               "BatP"
 #define TR_SRC_TIME                    "Time"
 #define TR_SRC_GPS                     "GPS"
 #define	TR_SRC_LIGHT                   "Ambient lys"
@@ -468,7 +481,6 @@
 #define TR_TTRIM                       TR("T-trim-tomg", "Trim tomgang alene")
 #define TR_TTRIM_SW                    TR("T-trim-ko", "Trim kontakt")
 #define TR_BEEPCTR                     TR("Sum cen pos", "Summe ved center position")
-#define TR_USE_GLOBAL_FUNCS            TR("Glob.Funk.", "Brug global funk.")
 #define TR_PROTOCOL                    TR("Proto", "Protokol")
 #define TR_PPMFRAME                    "PPM frame"
 #define TR_REFRESHRATE                 TR("Genfrisk", "Genfrisk rate")
@@ -488,7 +500,6 @@
 #define TR_GROUP                       "Group"
 #define TR_GROUP_ALWAYS_ON             "Altid til"
 #define TR_LUA_OVERRIDE                "Tillad Lua overskrivning"
-#define TR_GROUPS                      "Altid til gruppe"
 #define TR_LAST                        "Sidste"
 #define TR_MORE_INFO                   "Mere info"
 #define TR_SWITCH_TYPE                 "Type"
@@ -498,7 +509,6 @@
 #define TR_TRIMS                       "Trim"
 #define TR_FADEIN                      "Tone ind"
 #define TR_FADEOUT                     "Tone ud"
-#define TR_DEFAULT                     "(standard)"
 #define TR_CHECKTRIMS                   TR_BW_COL("\006Kontroller\012trim", "Kontroller FT trim")
 #define TR_SWASHTYPE                   "Styreplade type"
 #define TR_COLLECTIVE                  TR("Collective", "Coll. pitch kilde")
@@ -549,6 +559,11 @@
 #define TR_BATTERY_RANGE               TR("Bat. interval", "Batteri spændings interval")
 #define TR_BATTERYCHARGING             "Lader..."
 #define TR_BATTERYFULL                 "Fuldt batteri"
+#define TR_CHARGE_DETECTING            "Registrerer..."
+#define TR_CHARGE_TOPPING_OFF          "Topladning..."
+#define TR_CHARGE_NOT_CHARGING         "Lader ikke"
+#define TR_PRESS_RTN_TO_CLOSE          "Tryk RTN for at lukke"
+#define TR_PRESS_RTN_TO_POWER_OFF      "Tryk RTN for at slukke"
 #define TR_BATTERYNONE                 "Intet!"
 #define TR_BATTERYWARNING              "Lavt batteri"
 #define TR_INACTIVITYALARM             "Inaktiv"
@@ -558,6 +573,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM      TR("Træner alarm", "Kontroller træner forbindelse")
 #define TR_MODEL_STILL_POWERED         "Model stadig med strøm"
 #define TR_TRAINER_STILL_CONNECTED     "Træner fortsat forbundet"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "USB stadig forbundet"
 #define TR_MODEL_SHUTDOWN              "Luk ned?"
 #define TR_PRESS_ENTER_TO_CONFIRM      "Tryk enter for bekræft"
@@ -568,13 +586,25 @@
 #define TR_BEEPCOUNTDOWN               "Nedtælling"
 #define TR_PERSISTENT                  TR("Varig", "Varig")
 #define TR_BACKLIGHT_LABEL             "Baggrunds lys"
-#define TR_GHOST_MENU_LABEL            "GHOST MENU"
+#define TR_STATUS_LED                  "Status-LED"
+#define TR_STATUS_LED_ERROR            "Fejl"
+#define TR_STATUS_LED_READY            "Klar"
+#define TR_STATUS_LED_EMIT             "Sender"
+#define TR_STATUS_LED_COLORS_1         "Rød"
+#define TR_STATUS_LED_COLORS_2         "Grøn"
+#define TR_STATUS_LED_COLORS_3         "Blå"
 #define TR_STATUS                      "Status"
 #define TR_BLONBRIGHTNESS              "TIL klarhed"
 #define TR_BLOFFBRIGHTNESS             "FRA klarhed"
 #define TR_KEYS_BACKLIGHT              "Taster klarhed"
 #define TR_BLCOLOR                     "Farve"
 #define TR_ONE_LOG_PER_DAY             "One log per day"
+#define TR_KEY_LOCK_FMT                "Key lock (%s+%s hold)"
+#define TR_KEYS_LOCKED                 "Keys locked"
+#define TR_KEYS_LOCKED_FMT             TR_BW_COL("%s+%s to unlock", "Keys locked (%s+%s to unlock)")
+#define TR_KEYS_UNLOCKED               "Keys unlocked"
+#define TR_TOUCH_ENABLED               "Touch screen enabled"
+#define TR_TOUCH_DISABLED              "Touch screen disabled"
 #define TR_SPLASHSCREEN                "Start skærm"
 #define TR_PLAY_HELLO                  "Startop lyd"
 #define TR_PWR_ON_DELAY                "Forsinkelse ved tænd"
@@ -596,7 +626,6 @@
 #define TR_SWITCHES                    "Kontakter"
 #define TR_SWITCHES_DELAY              TR("Cen forsink", "Center forsinkelse")
 #define TR_SLAVE                       "Slave"
-#define TR_MODESRC                     "Mode\006% Kilde"
 #define TR_MULTIPLIER                  "Multiplier"
 #define TR_CAL                         "Kal"
 #define TR_CALIBRATION                 BUTTON("Kalibrering")
@@ -638,21 +667,16 @@
 #define TR_CH                          "KA"
 #define TR_MODEL                       "MODEL"
 #define TR_FM                          TR_SFC_AIR("DM", "FT")
-#define TR_EEPROMLOWMEM                "EEPROM lav mem"
 #define TR_PRESS_ANY_KEY_TO_SKIP       "Tryk en tast ..."
 #define TR_THROTTLE_NOT_IDLE           TR("Gas ikke sat lav", "Gas ikke sat i tomgang")
 #define TR_ALARMSDISABLED              "Alarmer afkoblet"
 #define TR_PRESSANYKEY                 TR("\010Tryk en tast", "Tryk en tast")
-#define TR_BADEEPROMDATA               "Dårlig EEprom data"
 #define TR_BAD_RADIO_DATA              "Manglende eller dårlig radio data"
 #define TR_RADIO_DATA_RECOVERED        TR3("Anvender radio data fra backup","Anvender radio indstillinger fra backup","Radio indstillinger genskabt fra backup")
 #define TR_RADIO_DATA_UNRECOVERABLE    TR3("Radio indstillinger fejlagtige","Radio indstillinger ikke gyyldige", "Ikke muligt at indlæse gyyldige radio indstillinger")
-#define TR_EEPROMFORMATTING            "Formaterer EEPROM"
 #define TR_STORAGE_FORMAT              "Lager klargøres"
-#define TR_EEPROMOVERFLOW              "EEPROM overflow"
 #define TR_RADIO_SETUP                 "RADIO SETUP"
 #define TR_MENUVERSION                 "VERSION"
-#define TR_MENU_RADIO_ANALOGS          TR("ANALOG", "ANALOG TEST")
 #define TR_MENU_RADIO_ANALOGS_CALIB    "KALIBRERET ANALOG"
 #define TR_MENU_RADIO_ANALOGS_RAWLOWFPS "RÅ ANALOG (5 Hz)"
 #define TR_MENU_FSWITCH                "KONTAKTER DER KAN TILPASSES"
@@ -662,7 +686,6 @@
 #define TR_MENUMODELSEL                TR("MODELLER", "MODEL VALG")
 #define TR_MENU_MODEL_SETUP            TR("SETUP", "MODEL SETUP")
 
-#define TR_MENUCURVE                   "KURVE"
 #define TR_MENULOGICALSWITCH           "LOGISK FUNKTION"
 #define TR_MENUSTAT                    "STAT"
 #define TR_MENUDEBUG                   "DEBUG"
@@ -708,36 +731,30 @@
 #define TR_MULTI_SERVOFREQ             TR("Servo hast", "Servo opdaterings hastighed")
 #define TR_MULTI_MAX_THROW             TR("Max. udslag", "Aktiver max. udslag")
 #define TR_MULTI_RFCHAN                TR("RF kanal", "Vælg RF kanal")
-#define TR_AFHDS3_RX_FREQ              TR("RX frekv.", "RX frekvens")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "Unicast/Telemetri")
 #define TR_AFHDS3_ONE_TO_MANY          "Multicast"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Akt. strøm", "Aktuel strøm")
-#define TR_AFHDS3_POWER_SOURCE         TR("Strøm", "Strøm kilde")
-#define TR_FLYSKY_TELEMETRY            TR("FlySky RSSI #", "Brug FlySky RSSI værdi uden reskalering")
+#define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
 #define TR_GPS_COORDS_FORMAT           TR("GPS kordi.", "Kordinat format")
 #define TR_VARIO                       TR("Højde", "Højdemåler")
 #define TR_PITCH_AT_ZERO               "Højde nul"
 #define TR_PITCH_AT_MAX                "Højde max"
 #define TR_REPEAT_AT_ZERO              "Gentag nul"
 #define TR_BATT_CALIB                  TR("Bat. kalib", "Batteri kalibering")
-#define TR_CURRENT_CALIB               "Aktuel kalib"
 #define TR_VOLTAGE                     TR("Spænding", "Spænding kilde")
+#define TR_MODULE_SENSOR_VOLTAGE       "Spænding"
+#define TR_MODULE_SENSOR_CURRENT       "Strøm"
 #define TR_SELECT_MODEL                "Vælg model"
-#define TR_MODELS                      "Modeller"
 #define TR_SELECT_MODE                 "Vælg tilstand"
 #define TR_CREATE_MODEL                "Opret model"
 #define TR_FAVORITE_LABEL              "Favoritter"
 #define TR_MODELS_MOVED                "Ubrugte modeller flyttet til"
 #define TR_NEW_MODEL                   "Ny model"
-#define TR_INVALID_MODEL               "Ingen billede"
-#define TR_EDIT_LABELS                 "Ret type"
 #define TR_LABEL_MODEL                 "Navngiv model"
 #define TR_MOVE_UP                     "Ingen billede"
 #define TR_MOVE_DOWN                   "Flyt ned"
 #define TR_ENTER_LABEL                 "Vælg type"
-#define TR_LABEL                       "Type"
 #define TR_LABELS                      "Typer"
-#define TR_CURRENT_MODEL               "Aktuel"
 #define TR_ACTIVE                      "Aktiv"
 #define TR_NEW                         "Ny"
 #define TR_NEW_LABEL                   "Ny type"
@@ -749,7 +766,6 @@
 #define TR_BACKUP_MODEL                "Backup model"
 #define TR_DELETE_MODEL                "Slet model"
 #define TR_RESTORE_MODEL               "Genskab model"
-#define TR_DELETE_ERROR                "Slet fejl"
 #define TR_DELETE_INPUT_LINE           "Delete input line"
 #define TR_DELETE_MIX_LINE             "Delete mix line"
 #define TR_SDCARD_ERROR                TR("SD fejl", "SD kort fejl")
@@ -757,7 +773,6 @@
 #define TR_NO_FILES_ON_SD              "Ingen filer på SD!"
 #define TR_NO_SDCARD                   "Ingen SD kort"
 #define TR_WAITING_FOR_RX              "Venter på RX..."
-#define TR_WAITING_FOR_TX              "Venter på TX..."
 #define TR_WAITING_FOR_MODULE          TR("Venter modul", "Venter på modul...")
 #define TR_NO_TOOLS                    "Ingen mulige værktøjer"
 #define TR_NORMAL                      "Normal"
@@ -768,29 +783,21 @@
 #define TR_FLEX_868                    "Flex 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16KA uden telem.", "16KA uden telemetri")
 #define TR_16CH_WITH_TELEMETRY         TR("16KA med telem.", "16KA med telemetri")
-#define TR_8CH_WITH_TELEMETRY          TR(" 8KA med telem.", " 8KA med telemetri")
-#define TR_EXT_ANTENNA                 TR("Ext. antenne", "Ekstern antenne")
-#define TR_PIN                         "Pind"
-#define TR_UPDATE_RX_OPTIONS           "Opdater RX tilvalg?"
-#define TR_UPDATE_TX_OPTIONS           "Opdater TX tilvalg?"
 #define TR_MODULES_RX_VERSION          BUTTON("Moduler / RX version")
 #define TR_SHOW_MIXER_MONITORS         "Vis mixer monitor"
 #define TR_MENU_MODULES_RX_VERSION     "MODULER / RX VERSION"
 #define TR_MENU_FIRM_OPTIONS           "FIRMWARE TILVALG"
 #define TR_IMU                         "IMU"
 #define TR_STICKS_POTS_SLIDERS         "pinde/drejekontakter/skydere"
-#define TR_PWM_STICKS_POTS_SLIDERS     "PWM pinde/drejekontakter/skydere"
 #define TR_RF_PROTOCOL                 "RF protokol"
 #define TR_MODULE_OPTIONS              "Modul tilvalg"
-#define TR_POWER                       "Strøm"
-#define TR_NO_TX_OPTIONS               "Ingen TX tilvalg"
 #define TR_RTC_BATT                    "RTC Bat."
-#define TR_POWER_METER_EXT             "Strøm meter (EXT)"
-#define TR_POWER_METER_INT             "Strøm meter (INT)"
 #define TR_SPECTRUM_ANALYSER_EXT       "Spectrum (EXT)"
 #define TR_SPECTRUM_ANALYSER_INT       "Spectrum (INT)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
 #define TR_GPS_MODEL_LOCATOR           "GPS model locator"
+#define TR_GPS_URI_STANDARD            "Standard"
+#define TR_GPS_URI_APPLE_MAPS          "Apple Maps"
 #define TR_REFRESH                     "Refresh"
 #define TR_SDCARD_FULL                 "SD kort fuldt"
 #define   TR_SDCARD_FULL_EXT            TR_BW_COL(TR_SDCARD_FULL "\036Log & skærmklip" LCDW_128_LINEBREAK "deaktiveret", TR_SDCARD_FULL "\nLog & skærmklip deaktiveret")
@@ -806,7 +813,6 @@
 #define TR_FAILSAFEWARN                "FEJLSIKR."
 #define TR_TEST_WARNING                TR("TESTER", "TEST BYG")
 #define TR_TEST_NOTSAFE                "Brug kun til test"
-#define TR_WRONG_SDCARDVERSION         TR("Forventet ver: ", "Forventet version: ")
 #define TR_WARN_RTC_BATTERY_LOW        "RTC batteri lav"
 #define TR_WARN_MULTI_LOWPOWER         "Lav strøm tilstand"
 #define TR_BATTERY                     "BATTERI"
@@ -815,13 +821,9 @@
 #define TR_NO_FAILSAFE                 "Fejlsikring ikke defineret"
 #define TR_KEYSTUCK                    "Tast hænger"
 #define TR_VOLUME                      "Lydstyrke"
-#define TR_LCD                         "LCD"
 #define TR_BRIGHTNESS                  "Skarphed"
 #define TR_CONTROL                     "Control"
 #define TR_SF_OVERRIDDEN               "Overridden by SF/GF"
-#define TR_CPU_TEMP                    "CPU temp."
-#define TR_COPROC                      "CoProc"
-#define TR_COPROC_TEMP                 TR("CoProc temp", "CoProc temp.")
 #define TR_TTL_WARNING                 "Advarsel: Spænding på TX/RX poler må ikke overstige 3,3V!"
 #define TR_FUNC                        "Funktion"
 #define TR_V1                          TR("V1", "Værdi 1")
@@ -834,22 +836,17 @@
 #define TR_NO_SCRIPTS_ON_SD            "Ingen scripts på SD"
 #define TR_SCRIPT_SYNTAX_ERROR         TR("Syntax fejl", "Script syntax fejl")
 #define TR_SCRIPT_PANIC                "Script panik"
-#define TR_SCRIPT_KILLED               "Script dræbt"
 #define TR_SCRIPT_ERROR                "Ukendt fejl"
 #define TR_PLAY_FILE                   "Spil"
 #define TR_DELETE_FILE                 "Slet"
 #define TR_COPY_FILE                   "Kopi"
 #define TR_RENAME_FILE                 "Omdøb"
 #define TR_ASSIGN_BITMAP               "Tildel billede"
-#define TR_ASSIGN_SPLASH               "Start billde"
 #define TR_EXECUTE_FILE                "Udfør"
 #define TR_REMOVED                     " slettet"
 #define TR_SD_INFO                     "Information"
 #define TR_NA                          "N/A"
-#define TR_FORMATTING                  "Formattere..."
-#define TR_TEMP_CALIB                  "Temp. kalib"
 #define TR_TIME                        "Tid"
-#define TR_MAXBAUDRATE                 "Max bauds"
 #define TR_BAUDRATE                    "Baudrate"
 #define TR_CRSF_ARMING_MODE            TR("Aktiver m.", "Aktiver med")
 #define TR_CRSF_ARMING_MODES           TR_CH"5", TR_SWITCH
@@ -874,8 +871,6 @@
 #define TR_FAV_MATCH_MODE_1            "Skal have match"
 #define TR_FAV_MATCH_MODE_2            "Kan have match"
 
-#define TR_SELECT_TEMPLATE_FOLDER      "VÆLG EN SKABELON MAPPE:"
-#define TR_SELECT_TEMPLATE             "VÆLG EN SKABELON til MODEL:"
 #define TR_NO_TEMPLATES                "Ingen model skabeloner fundet i mappe"
 #define TR_SAVE_TEMPLATE               "Gem som skabelon"
 #define TR_BLANK_MODEL                 "Tom model"
@@ -884,21 +879,18 @@
 #define TR_ASK_OVERWRITE               "Vil du overskrive?"
 
 #define TR_BLUETOOTH                   "Bluetooth"
-#define TR_BLUETOOTH_DISC              "Opdag/søg"
 #define TR_BLUETOOTH_INIT              "Init"
 #define TR_BLUETOOTH_DIST_ADDR         "Dist adr"
 #define TR_BLUETOOTH_LOCAL_ADDR        "Lokal adr"
 #define TR_BLUETOOTH_PIN_CODE          "PIN kode"
 #define TR_BLUETOOTH_NODEVICES         "Ingen enheder fundet"
 #define TR_BLUETOOTH_SCANNING          "Søger..."
-#define TR_BLUETOOTH_BAUDRATE          "BT Baudrate"
 #define TR_BLUETOOTH_MODES_1           "---"
 #define TR_BLUETOOTH_MODES_2           "Telemetri"
 #define TR_BLUETOOTH_MODES_3           "Træner"
 #define TR_BLUETOOTH_MODES_4           "Aktiveret"
 
 #define TR_SD_INFO_TITLE               "SD INFO"
-#define TR_SD_SPEED                    "Hastighed:"
 #define TR_SD_SECTORS                  "Sektorer:"
 #define TR_SD_SIZE                     "Størrelse:"
 #define TR_TYPE                        "Type"
@@ -927,13 +919,11 @@
 #define TR_FLASH_BOOTLOADER            "Installer bootloader"
 #define TR_FLASH_DEVICE                TR("Inst. enhed", "Installer enhed")
 #define TR_FLASH_EXTERNAL_DEVICE       TR("Inst. S.Port", "Installer S.Port enhed")
-#define TR_FLASH_RECEIVER_OTA          "Installer modtager OTA"
 #define TR_FLASH_RECEIVER_BY_EXTERNAL_MODULE_OTA TR("Inst. RX via ext. OTA", "Installer RX via extern OTA")
 #define TR_FLASH_RECEIVER_BY_INTERNAL_MODULE_OTA TR("Inst. RX via int. OTA", "Installer RX via intern OTA")
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_EXTERNAL_MODULE_OTA TR("Inst. FC via ext. OTA", "Installer FC via extern OTA")
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_INTERNAL_MODULE_OTA TR("Inst. FC via int. OTA", "Installer FC via intern OTA")
 #define TR_FLASH_BLUETOOTH_MODULE      TR("Inst. BT module", "Installer Bluetooth modul")
-#define TR_FLASH_POWER_MANAGEMENT_UNIT "Installer strøm styring"
 #define TR_DEVICE_NO_RESPONSE          TR("Enhed svarer ikke", "Enhed svarer ikke")
 #define TR_DEVICE_FILE_ERROR           TR("Enhed fil prob.", "Enhed fil prob.")
 #define TR_DEVICE_DATA_REFUSED         TR("Enhed data afvist", "Enhed data afvist")
@@ -949,14 +939,9 @@
 #define TR_FIRMWARE_UPDATE_ERROR       TR("FW opdatering fejl", "Firmware opdaterings fejl")
 #define TR_FIRMWARE_UPDATE_SUCCESS     "Installation successful"
 #define TR_WRITING                     "Skriver..."
-#define TR_CONFIRM_FORMAT              "Bekræft formattering?"
 #define TR_INTERNALRF                  "Intern RF"
 #define TR_INTERNAL_MODULE             TR("Int. module", "Intern modul")
 #define TR_EXTERNAL_MODULE             TR("Ext. module", "Eksternt modul")
-#define TR_EDGETX_UPGRADE_REQUIRED     "EdgeTX kræver opgradering"
-#define TR_TELEMETRY_DISABLED          "Telem. deaktiveret"
-#define TR_MORE_OPTIONS_AVAILABLE      "Flere tilvalg mulige"
-#define TR_NO_MODULE_INFORMATION       "Ingen modul information"
 #define TR_EXTERNALRF                  "Ekstern RF"
 #define TR_FAILSAFE                    TR("Fejlsikring", "Fejlsikring tilst")
 #define TR_FAILSAFESET                 "FEJLSIKRING INDSTILLING"
@@ -967,9 +952,6 @@
 #define TR_NONE                        "Ingen"
 #define TR_NONE_UPPERCASE              "INGEN"
 #define TR_MENUSENSOR                  "SENSOR"
-#define TR_POWERMETER_PEAK             "Spids"
-#define TR_POWERMETER_POWER            "Strøm"
-#define TR_POWERMETER_ATTN             "Attn"
 #define TR_POWERMETER_FREQ             "Freq."
 #define TR_MENUTOOLS                   "VÆRKTØJ"
 #define TR_MIC_RECORDER                "Mikrofon optager"
@@ -981,14 +963,17 @@
 #define TR_GET_READY                   "Gør dig klar..."
 #define TR_SAVED                       "Gemt:"
 #define TR_SAVE_AS                     "Gem som"
+#define TR_AUTO_TRIM                   "Auto-trim"
+#define TR_TRIM_START                  "Trim start"
+#define TR_TRIM_END                    "Trim end"
 #define TR_OPEN_ERROR                  "Åbn fejl"
 #define TR_TURN_OFF_RECEIVER           "Sluk modtager"
 #define TR_STOPPING                    "Standser..."
 #define TR_MENU_SPECTRUM_ANALYSER      "SPECTRUM ANALYSE"
-#define TR_MENU_POWER_METER            "STRØM MÅLER"
 #define TR_SENSOR                      "SENSOR"
 #define TR_COUNTRY_CODE                "Lande kode"
-#define TR_USBMODE                     "USB tilstand"
+#define TR_USBMODE                     TR("USB tilst.", "USB tilstand")
+#define TR_USB_CHARGE                  "Oplad med radio tændt"
 #define TR_JACK_MODE                   "Jack tilstand"
 #define TR_VOICE_LANGUAGE              "Stemme sprog"
 #define TR_TEXT_LANGUAGE               "Text language"
@@ -1014,8 +999,6 @@
 #define TR_USB_JOYSTICK                "USB joystick (HID)"
 #define TR_USB_MASS_STORAGE            "USB lager (SD)"
 #define TR_USB_SERIAL                  "USB seriel (VCP)"
-#define TR_SETUP_SCREENS               "Setup skærm"
-#define TR_MONITOR_SCREENS             "Monitor"
 #define TR_AND_SWITCH                  "OG kontakt"
 #define TR_SF                          "SF"
 #define TR_GF                          "GF"
@@ -1027,7 +1010,6 @@
 #define TR_BYTES                       "bytes"
 #define TR_MODULE_BIND                 BUTTON(TR("Tils", "Tilslut"))
 #define TR_MODULE_UNBIND               BUTTON("Afkobl")
-#define TR_POWERMETER_ATTN_NEEDED     "Attestering nødvendig"
 #define TR_PXX2_SELECT_RX              "Vælg RX"
 #define TR_PXX2_DEFAULT                "<default>"
 #define TR_BT_SELECT_DEVICE            "Vælg enhed"
@@ -1043,13 +1025,10 @@
 #define TR_REGISTER                    BUTTON(TR("Reg", "Registrer"))
 #define TR_MODULE_RANGE                BUTTON(TR("Ræk", "Rækkevidde"))
 #define TR_RANGE_TEST                  "Test af rækkevidde"
-#define TR_RECEIVER_OPTIONS            TR("MODT. VALG", "MODTAGER VALG")
 #define TR_RESET_BTN                   BUTTON("Nulstil")
 #define TR_KEYS_BTN                    BUTTON("Taster")
 #define TR_ANALOGS_BTN                 BUTTON(TR("Analo", "Analoge"))
 #define TR_FS_BTN                      BUTTON(TR("Tilpasset sw", TR_FUNCTION_SWITCHES))
-#define TR_TOUCH_NOTFOUND              "Tryk skærm ikke fundet"
-#define TR_TOUCH_EXIT                  "Tryk på skærm for at forlade"
 #define TR_SET                         BUTTON("Sæt")
 #define TR_TRAINER                     "Træner"
 #define TR_CHANS                       "Chans"
@@ -1115,12 +1094,10 @@
 #define TR_CHECKLIST                   TR("Checkliste", "Vis checkliste")
 #define TR_CHECKLIST_INTERACTIVE       TR3("C-Interakt", "Interakt. checklist", "Interaktiv checklist")
 #define TR_AUX_SERIAL_MODE             "Seriel port"
-#define TR_AUX2_SERIAL_MODE            "Seriel port 2"
 #define TR_AUX_SERIAL_PORT_POWER       "Port strøm"
 #define TR_SCRIPT                      "Script"
 #define TR_INPUTS                      "Indgange"
 #define TR_OUTPUTS                     "Udgange"
-#define TR_CONFIRMRESET                TR("Slet ALLE", "Slet ALLE modeller og indstillinger?")
 #define TR_TOO_MANY_LUA_SCRIPTS        "For mange Lua skript!"
 #define TR_SPORT_UPDATE_POWER_MODE     "SP Strøm"
 #define TR_SPORT_UPDATE_POWER_MODES_1  "AUTO"
@@ -1157,10 +1134,8 @@
 #define TR_LAST_CHANNEL              "Last channel"
 #define TR_FILL_BACKGROUND           "Udfyld baggrund?"
 #define TR_BG_COLOR                  "BG farve"
-#define TR_SLIDERS_TRIMS             "Skyder+Trim"
 #define TR_SLIDERS                   "Skydere"
 #define TR_FLIGHT_MODE               "Flyve tilstand"
-#define TR_INVALID_FILE              "Ugyldig fil"
 #define TR_TIMER_SOURCE              "Tidtagning kilde"
 #define TR_SIZE                      "Størrelse"
 #define TR_SHADOW                    "Skygge"
@@ -1186,8 +1161,7 @@
 // About screen
 #define TR_ABOUTUS                     TR(" OM ", "OM")
 
-#define TR_CHR_HOUR                    't'
-#define TR_CHR_INPUT                   'K'   // Values between A-I will work
+#define TR_CHR_INPUT                   "K"   // Values between A-I will work
 
 #define TR_BEEP_VOLUME                 "Summe lydstyrke"
 #define TR_WAV_VOLUME                  "Wav lydstyrke"
@@ -1198,15 +1172,12 @@
 #define TR_FLASH_WRITE                 "Flash skrives..."
 #define TR_OTA_UPDATE                  "OTA opdatering..."
 #define TR_MODULE_RESET                "Nulstil modul..."
-#define TR_UNKNOWN_RX                  "Ukendt RX"
 #define TR_UNSUPPORTED_RX              "Ikke understøttet RX"
-#define TR_OTA_UPDATE_ERROR            "OTA opdaterings fejl"
 #define TR_DEVICE_RESET                "Nulstil enhed..."
 #define TR_ALTITUDE                    "Højde"
 #define TR_SCALE                       "Skala"
 #define TR_VIEW_CHANNELS               "Vis kanaler"
 #define TR_VIEW_NOTES                  "Vis noter"
-#define TR_MODEL_SELECT                "Vælg model"
 #define TR_ID                          "ID"
 #define TR_PRECISION                   "Præcision"
 #define TR_RATIO                       "Forhold"
@@ -1240,7 +1211,6 @@
 #define TR_SETUP_WIDGETS               "Opsæt widget"
 
 #define TR_THEME                       "Tema"
-#define TR_SETUP                       "Opsætning"
 #define TR_LAYOUT                      "Layout"
 #define TR_TEXT_COLOR                  "Tekst farve"
 #define TR_MENU_INPUTS                 CHAR_INPUT "Indgange"
@@ -1261,6 +1231,7 @@
 #define TR_MENU_OTHER                  "Andet"
 #define TR_MENU_INVERT                 "Invers"
 #define TR_AUDIO_MUTE                  TR("Audio fra","Audio fra, hvis der ikke gives lyd")
+#define TR_PWM_OUTPUT                  "PWM output"
 #define TR_JITTER_FILTER               "ADC filter"
 #define TR_DEAD_ZONE                   "Dødt område"
 #define TR_RTC_CHECK                   TR("Check RTC", "Check RTC spænding")
@@ -1274,13 +1245,9 @@
 
 #define TR_DUPLICATE                   "Dupliker"
 #define TR_ACTIVATE                    "Sæt aktiv"
-#define TR_RED                         "Rød"
-#define TR_BLUE                        "Blå"
-#define TR_GREEN                       "Grøn"
 #define TR_COLOR_PICKER                "Farve vælger"
 #define TR_FIXED                       "Fixed"
 #define TR_EDIT_THEME_DETAILS          "Ret tema detajler"
-#define TR_THEME_COLOR_DEFAULT         "STANDARD"
 #define TR_THEME_COLOR_PRIMARY1        "PRIMÆR 1"
 #define TR_THEME_COLOR_PRIMARY2        "PRIMÆR 2"
 #define TR_THEME_COLOR_PRIMARY3        "PRIMÆR 3"
@@ -1328,6 +1295,7 @@
 #define TR_VOICE_SWEDISH               "Svensk"
 #define TR_VOICE_TAIWANESE             "Taiwanesisk"
 #define TR_VOICE_JAPANESE              "Japansk"
+#define TR_VOICE_ARABIC                "Arabisk"
 #define TR_VOICE_HEBREW                "Hebraisk"
 #define TR_VOICE_UKRAINIAN             "Ukrainisk"
 #define TR_VOICE_KOREAN                "koreansk"

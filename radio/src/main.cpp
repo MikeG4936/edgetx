@@ -56,7 +56,9 @@ bool hpDetected = false;
 
 uint8_t currentBacklightBright = 0;
 uint8_t requiredBacklightBright = 0;
-uint8_t mainRequestFlags = 0;
+#if defined(STATUS_LED_PWM)
+uint8_t requiredStatusLedBright = STATUS_LED_BRIGHT_MAX;
+#endif
 
 static bool _usbDisabled = false;
 
@@ -67,7 +69,7 @@ void closeUsbMenu()
 {
   if (_usbMenu && !usbPlugged()) {
     // USB has been unplugged meanwhile
-    _usbMenu->deleteLater();
+    _usbMenu->closeWindow();
   }
 }
 
@@ -77,7 +79,7 @@ void openUsbMenu()
 
   _usbMenu = new Menu();
 
-  _usbMenu->setCloseHandler([]() { _usbMenu = nullptr; });
+  _usbMenu->onClosing([=]() { _usbMenu = nullptr; });
 
   _usbMenu->setCancelHandler([]() {
     if (usbPlugged() && (getSelectedUsbMode() == USB_UNSELECTED_MODE)) {
@@ -162,7 +164,18 @@ class UsbSDConnected : public Window
 static UsbSDConnected* usbConnectedWindow = nullptr;
 #endif
 
+#if defined(STM32) && !defined(SIMU)
 void usbSessionCleanup(bool wait_sd = true);
+
+// Model USB mode takes priority, falling back to the radio setting
+static uint8_t getModelUsbMode()
+{
+  uint8_t mode = g_model.usbMode == USBMODE_GLOBAL ? g_eeGeneral.USBMode
+                                                   : g_model.usbMode - 1;
+  // e.g. serial selected on a target without USB serial
+  return mode > USB_MAX_MODE ? USB_UNSELECTED_MODE : mode;
+}
+#endif
 
 void handleUsbConnection()
 {
@@ -174,18 +187,27 @@ void handleUsbConnection()
     TRACE("USB unplugged");
     closeUsbMenu();
     _pluggedUsb = false;
+#if defined(USB_CHARGE_CONTROL)
+    usbChargerEnableCharge(true);
+#endif
   } else if (!_pluggedUsb && usbPlugged()) {
     TRACE("USB plugged");
     _pluggedUsb = true;
     _usbDisabled = false;
+#if defined(USB_CHARGE_CONTROL)
+    // Apply on plug, not on usbStart(): the mode popup can sit open for a long
+    // time and the radio would charge until a mode is picked
+    usbChargerEnableCharge(!g_eeGeneral.usbChargeDisabled);
+#endif
   }
 
   if (!_usbDisabled && !usbStarted() && usbPlugged()) {
     if (getSelectedUsbMode() == USB_UNSELECTED_MODE) {
-      if (g_eeGeneral.USBMode == USB_UNSELECTED_MODE) {
+      uint8_t usbMode = getModelUsbMode();
+      if (usbMode == USB_UNSELECTED_MODE) {
         openUsbMenu();
       } else {
-        setSelectedUsbMode(g_eeGeneral.USBMode);
+        setSelectedUsbMode(usbMode);
       }
     }
 
@@ -245,7 +267,7 @@ void usbSessionCleanup(bool wait_sd)
   TRACE("USB stopped");
 #if defined(COLORLCD)
   if (usbConnectedWindow) {
-    usbConnectedWindow->deleteLater();
+    usbConnectedWindow->closeWindow();
     usbConnectedWindow = nullptr;
   }
 #endif
@@ -258,7 +280,7 @@ void usbSessionCleanup(bool wait_sd)
       MainWindow::instance()->blockUntilClose(true, []() {
         return SD_CARD_PRESENT();
       }, true);
-      w->deleteLater();
+      w->closeWindow();
     }
 #endif
     edgeTxResume();
@@ -327,6 +349,57 @@ void checkHatsAsKeys()
   POPUP_BUBBLE(hatsModeKeys ? STR_HATSMODE_KEYS : STR_HATSMODE_TRIMS, 2000);
 }
 #endif
+
+#if !defined(COLORLCD)
+// Tick count at which to clear our key-lock message. 0 = no message active.
+static tmr10ms_t s_keysLockMsgUntil = 0;
+static const char* s_keysLockMsg = nullptr;
+static const char* s_keysLockInfo = nullptr;
+#endif
+
+void checkKeysLock()
+{
+  if (consumeKeysLockToggleEvent()) {
+    audioKeyPress();
+    const char* lockedMsg = STR_KEYS_LOCKED;
+#if defined(KEYS_LOCK_KEY1) && defined(KEYS_LOCK_KEY2)
+    static char lockedBuf[45];
+    const char* k1 = keysGetLabel((EnumKeys)KEYS_LOCK_KEY1);
+    const char* k2 = keysGetLabel((EnumKeys)KEYS_LOCK_KEY2);
+    snprintf(lockedBuf, sizeof(lockedBuf), STR_KEYS_LOCKED_FMT,
+             k1 ? k1 : "?", k2 ? k2 : "?");
+    lockedMsg = lockedBuf;
+#endif
+#if defined(COLORLCD)
+    POPUP_BUBBLE(areKeysLocked() ? lockedMsg : STR_KEYS_UNLOCKED, 1500);
+#else
+    // Can't use a modal POPUP_INFORMATION: keys may be locked, so the user
+    // couldn't dismiss it. Keep our own deadline and re-arm POPUP_WAIT every
+    // tick below — that survives other code clearing warningText (e.g. the
+    // GVAR display in view_main.cpp).
+    s_keysLockMsg = areKeysLocked() ? STR_KEYS_LOCKED : STR_KEYS_UNLOCKED;
+    s_keysLockInfo = areKeysLocked() ? lockedMsg : nullptr;
+    s_keysLockMsgUntil = get_tmr10ms() + 150;
+#endif
+  }
+
+#if !defined(COLORLCD)
+  if (s_keysLockMsgUntil) {
+    if ((int32_t)(get_tmr10ms() - s_keysLockMsgUntil) >= 0) {
+      s_keysLockMsgUntil = 0;
+      // Only clear if our message is still the active one; another popup
+      // may have replaced it in the meantime.
+      if (warningText == s_keysLockMsg) CLEAR_POPUP();
+      s_keysLockMsg = nullptr;
+      s_keysLockInfo = nullptr;
+    } else {
+      // Keep the popup fresh every tick — another path (GVAR, etc.) may
+      // have cleared warningText; just re-arm it.
+      POPUP_WAIT(s_keysLockMsg, s_keysLockInfo);
+    }
+  }
+#endif
+}
 
 void checkStorageUpdate()
 {
@@ -400,6 +473,8 @@ void periodicTick()
 }
 
 #if defined(GUI) && defined(COLORLCD)
+static LAYOUT_VAL_SCALED(GV_POPUP_WIDTH, 200)
+
 void guiMain(event_t evt)
 {
 #if defined(LUA)
@@ -422,24 +497,6 @@ void guiMain(event_t evt)
   }
 #endif
 
-  bool mainViewRequested = (mainRequestFlags & (1u << REQUEST_MAIN_VIEW));
-  if (mainViewRequested) {
-    auto viewMain = ViewMain::instance();
-    if (g_model.view < viewMain->getMainViewsCount()) {
-      viewMain->setCurrentMainView(g_model.view);
-      storageDirty(EE_MODEL);
-    } else {
-      g_model.view = viewMain->getCurrentMainView();
-    }
-    mainRequestFlags &= ~(1u << REQUEST_MAIN_VIEW);
-  }
-
-  bool screenshotRequested = (mainRequestFlags & (1u << REQUEST_SCREENSHOT));
-  if (screenshotRequested) {
-    writeScreenshot();
-    mainRequestFlags &= ~(1u << REQUEST_SCREENSHOT);
-  }
-
   // For color screens show a popup deferred from another task
   show_ui_popup();
   // Show GVAR popup
@@ -450,7 +507,7 @@ void guiMain(event_t evt)
     p = strAppend(p, g_model.gvars[gvarLastChanged].name, LEN_GVAR_NAME);
     p = strAppend(p, " = ", 3);
     p = strAppendSigned(p, GVAR_VALUE(gvarLastChanged, getGVarFlightMode(mixerCurrentFlightMode, gvarLastChanged)));
-    POPUP_BUBBLE(s, gvarDisplayTimer * 10, 200);
+    POPUP_BUBBLE(s, gvarDisplayTimer * 10, GV_POPUP_WIDTH);
     gvarDisplayTimer = 0;
   }
 }
@@ -549,16 +606,13 @@ void guiMain(event_t evt)
   }
 
   if (refreshNeeded) lcdRefresh();
-
-  if (mainRequestFlags & (1u << REQUEST_SCREENSHOT)) {
-    writeScreenshot();
-    mainRequestFlags &= ~(1u << REQUEST_SCREENSHOT);
-  }
 }
 #endif
 
 // from logs.cpp
 void initLoggingTimer();
+
+__attribute__((weak)) void customUIActions() {}
 
 void perMain()
 {
@@ -581,13 +635,10 @@ void perMain()
   periodicTick();
   DEBUG_TIMER_STOP(debugTimerPerMain1);
 
-  if (mainRequestFlags & (1u << REQUEST_FLIGHT_RESET)) {
-    TRACE("Executing requested Flight Reset");
-    flightReset();
-    mainRequestFlags &= ~(1u << REQUEST_FLIGHT_RESET);
-  }
-
   checkBacklight();
+#if defined(STATUS_LED_COLORS)
+  checkStatusLed();
+#endif
 
 #if defined(COLORLCD)
   // Freeze the whole UI while a USB session is active: on TX16S all
@@ -602,6 +653,8 @@ void perMain()
 #if defined(USE_HATS_AS_KEYS)
   checkHatsAsKeys();
 #endif
+
+  checkKeysLock();
 
 #if defined(COLORLCD)
   MainWindow::instance()->run();
@@ -652,9 +705,18 @@ void perMain()
   bindButtonHandler(evt);
 #endif
 
+  if (radioGFEnabled())
+    evalUIFunctions(g_eeGeneral.customFn, globalFunctionsContext);
+  if (modelSFEnabled())
+    evalUIFunctions(g_model.customFn, modelFunctionsContext);
+
 #if defined(GUI)
   DEBUG_TIMER_START(debugTimerGuiMain);
 #if defined(COLORLCD)
+
+  // Radio specific UI actions
+  customUIActions();
+
   guiMain(0);
 #else
   guiMain(evt);

@@ -140,7 +140,7 @@ if(HELI)
   add_gui_src(model/model_heli.cpp)
 endif()
 
-if(PXX2 OR MULTIMODULE)
+if(MULTIMODULE)
   add_gui_src(radio/radio_spectrum_analyser.cpp)
 endif()
 
@@ -162,8 +162,8 @@ if(MULTIMODULE)
   add_gui_src(module/multi_rfprotos.cpp)
 endif()
 
-if(INTERNAL_MODULE_PXX1)
-  add_gui_src(module/pxx1_settings.cpp)
+if(INTERNAL_MODULE_PXX1 OR EXTERNAL_ANTENNA)
+  add_gui_src(module/ext_antenna_settings.cpp)
 endif()
 
 if(PXX2)

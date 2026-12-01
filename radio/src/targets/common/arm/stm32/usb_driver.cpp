@@ -58,7 +58,7 @@ extern "C" {
 
 // TODO: configured where needed
 #define DEFAULT_USB_MODE USB_MASS_STORAGE_MODE;
-#if defined(FIRMWARE_QSPI)
+#if defined(FIRMWARE_QSPI) || defined(BOOTLOADER_DFU)
 static const USBD_DFU_MediaTypeDef* _dfu_media[USBD_DFU_MAX_ITF_NUM] = {nullptr};
 #endif
 
@@ -113,6 +113,12 @@ extern "C" void OTG_HS_IRQHandler()
   DEBUG_INTERRUPT(INT_OTG_FS);
   HAL_PCD_IRQHandler(&hpcd_USB_OTG);
 }
+#elif defined(USB_DRD_FS)
+extern "C" void USB_DRD_FS_IRQHandler()
+{
+  DEBUG_INTERRUPT(INT_OTG_FS);
+  HAL_PCD_IRQHandler(&hpcd_USB_OTG);
+}
 #else
 extern "C" void OTG_FS_IRQHandler()
 {
@@ -123,17 +129,23 @@ extern "C" void OTG_FS_IRQHandler()
 
 void usbInit()
 {
-#if defined(STM32H7)
+#if defined(STM32H7) || defined STM32H5
   HAL_PWREx_EnableUSBVoltageDetector();
 #endif
+
   gpio_init_af(USB_GPIO_DM, USB_GPIO_AF, GPIO_PIN_SPEED_VERY_HIGH);
   gpio_init_af(USB_GPIO_DP, USB_GPIO_AF, GPIO_PIN_SPEED_VERY_HIGH);
-  
+
 #if defined(USB_GPIO_VBUS)
 #if defined(USB_GPIO_VBUS_OPEN_DRAIN)
   gpio_init(USB_GPIO_VBUS, GPIO_IN_PU, GPIO_PIN_SPEED_LOW);
 #else
   gpio_init(USB_GPIO_VBUS, GPIO_IN, GPIO_PIN_SPEED_LOW);
+#endif
+
+#if defined(USB_GPIO_SEL)
+  gpio_init(USB_GPIO_SEL, GPIO_OUT, GPIO_PIN_SPEED_LOW);
+  gpio_set(USB_GPIO_SEL);
 #endif
   // prime debounce state...
   usbPlugged();
@@ -141,7 +153,7 @@ void usbInit()
 
 // TODO: seems this is only needed for USB wakeup,
 //       which we do not support.
-#if !defined(STM32H7RS)
+#if !defined(STM32H7RS) && !defined(STM32H5)
 #if defined(LL_APB2_GRP1_PERIPH_SYSCFG)
   LL_APB2_GRP1_EnableClock(LL_APB2_GRP1_PERIPH_SYSCFG);
 #elif defined(LL_APB4_GRP1_PERIPH_SYSCFG)
@@ -154,7 +166,6 @@ void usbInit()
   usbDriverStarted = false;
 }
 
-extern void usbInitLUNs();
 extern USBD_HandleTypeDef hUsbDevice;
 extern "C" USBD_StorageTypeDef USBD_Storage_Interface_fops;
 #if defined(DIAG_BANK2_FENCE) && !defined(BOOT)
@@ -171,13 +182,12 @@ void usbStart()
   switch (getSelectedUsbMode()) {
     case USB_MASS_STORAGE_MODE:
       // initialize USB as MSC device
-      usbInitLUNs();
       USBD_RegisterClass(&hUsbDevice, &USBD_MSC);
       USBD_MSC_RegisterStorage(&hUsbDevice, &USBD_Storage_Interface_fops);
       break;
 
 #if defined(BOOT)
-#if defined(FIRMWARE_QSPI)
+#if defined(FIRMWARE_QSPI) || defined(BOOTLOADER_DFU)
     case USB_DFU_MODE:
       USBD_RegisterClass(&hUsbDevice, &USBD_DFU);
       for (unsigned i = 0; i < USBD_DFU_MAX_ITF_NUM; i++){
@@ -235,7 +245,7 @@ bool usbStarted()
 }
 
 #if defined(BOOT)
-#if defined(FIRMWARE_QSPI)
+#if defined(FIRMWARE_QSPI) || defined(BOOTLOADER_DFU)
 int usbRegisterDFUMedia(const void* dfu_media)
 {
   for (unsigned i = 0; i < USBD_DFU_MAX_ITF_NUM; i++) {
@@ -246,7 +256,7 @@ int usbRegisterDFUMedia(const void* dfu_media)
   }
   return -1;
 }
-#endif //  !defined(FIRMWARE_QSPI)
+#endif // FIRMWARE_QSPI || BOOTLOADER_DFU
 #else // !BOOT
 
 #if defined(USBJ_EX)

@@ -25,6 +25,9 @@
 #include "edgetx_types.h"
 
 #include "hal/key_driver.h"
+#if !defined(BOOT)
+#include "hal_keys_lock.h"
+#endif
 
 constexpr event_t EVT_REFRESH =        0x1000;
 constexpr event_t EVT_ENTRY =          0x1001;
@@ -53,26 +56,6 @@ constexpr event_t _MSK_VIRTUAL_KEY =   0x2000;
 constexpr event_t EVT_VIRTUAL_KEY(uint8_t key)
 {
   return (key | _MSK_VIRTUAL_KEY);
-}
-
-constexpr event_t EVT_VIRTUAL_KEY_MIN = EVT_VIRTUAL_KEY('m');
-constexpr event_t EVT_VIRTUAL_KEY_MAX = EVT_VIRTUAL_KEY('M');
-constexpr event_t EVT_VIRTUAL_KEY_PLUS = EVT_VIRTUAL_KEY('+');
-constexpr event_t EVT_VIRTUAL_KEY_MINUS = EVT_VIRTUAL_KEY('-');
-constexpr event_t EVT_VIRTUAL_KEY_FORWARD = EVT_VIRTUAL_KEY('F');
-constexpr event_t EVT_VIRTUAL_KEY_BACKWARD = EVT_VIRTUAL_KEY('B');
-constexpr event_t EVT_VIRTUAL_KEY_DEFAULT = EVT_VIRTUAL_KEY('0');
-constexpr event_t EVT_VIRTUAL_KEY_UP = EVT_VIRTUAL_KEY('U');
-constexpr event_t EVT_VIRTUAL_KEY_DOWN = EVT_VIRTUAL_KEY('D');
-constexpr event_t EVT_VIRTUAL_KEY_LEFT = EVT_VIRTUAL_KEY('L');
-constexpr event_t EVT_VIRTUAL_KEY_RIGHT = EVT_VIRTUAL_KEY('R');
-constexpr event_t EVT_VIRTUAL_KEY_NEXT = EVT_VIRTUAL_KEY('N');
-constexpr event_t EVT_VIRTUAL_KEY_PREVIOUS = EVT_VIRTUAL_KEY('P');
-constexpr event_t EVT_VIRTUAL_KEY_SIGN = EVT_VIRTUAL_KEY(177);
-
-constexpr bool IS_VIRTUAL_KEY_EVENT(event_t event)
-{
-  return (event & 0xF000) == _MSK_VIRTUAL_KEY;
 }
 
 // Touch events for Lua widgets - assuming _MSK_KEY_* for PCBHORUS
@@ -183,8 +166,22 @@ void killTrimEvents(event_t event);
 bool keysGetState(uint8_t key);
 uint8_t keysGetTrimState(uint8_t trim);
 
-bool keysPollingCycle();
+// Activity flags returned by keysPollingCycle(). Trims are reported
+// separately so they can be treated as controls, not keys, for backlight.
+enum {
+  KEY_ACTIVITY_KEYS  = 0x01,
+  KEY_ACTIVITY_TRIMS = 0x02,
+};
+
+uint8_t keysPollingCycle();
 bool rotaryEncoderPollingCycle();
+
+// Holding the per-target combo (KEYS_LOCK_KEY1 + KEYS_LOCK_KEY2 from hal.h)
+// for KEY_LONG_DELAY toggles the key lock. While locked, key events are
+// suppressed; trims/sticks/switches still work.
+bool areKeysLocked();
+bool consumeKeysLockToggleEvent();
+void setKeyLockedState(bool);
 
 #if defined(USE_HATS_AS_KEYS)
 void setHatsAsKeys(bool val);

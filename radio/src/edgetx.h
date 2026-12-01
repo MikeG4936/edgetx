@@ -94,6 +94,7 @@ enum RotaryEncoderMode {
 #include "debug.h"
 
 #include "myeeprom.h"
+#include "hal/led_driver.h"
 #include "curves.h"
 
 void memswap(void * a, void * b, uint8_t size);
@@ -151,12 +152,19 @@ void memswap(void * a, void * b, uint8_t size);
 
 struct CustomFunctionsContext {
   MASK_FUNC_TYPE activeFunctions;
+  MASK_FUNC_TYPE activeUIFunctions;
   MASK_CFN_TYPE  activeSwitches;
+  MASK_CFN_TYPE  activeUISwitches;
   tmr10ms_t lastFunctionTime[MAX_SPECIAL_FUNCTIONS];
 
   inline bool isFunctionActive(uint8_t func)
   {
-    return activeFunctions & ((MASK_FUNC_TYPE)1 << func);
+    return (activeFunctions | activeUIFunctions) & ((MASK_FUNC_TYPE)1 << func);
+  }
+
+  inline bool isFunctionSwitchActive(uint8_t functionIdx)
+  {
+    return (activeSwitches | activeUISwitches) & ((MASK_CFN_TYPE)1 << functionIdx);
   }
 
   void reset()
@@ -232,7 +240,7 @@ inline void RAISE_ALERT(const char *title, const char *msg, const char *info,
 }
 inline void ALERT(const char *title, const char *msg, uint8_t sound)
 {
-  raiseAlert(title, msg, STR_PRESS_ANY_KEY_TO_SKIP, sound);
+  raiseAlert(title, msg, STR_OK, sound);
 }
 
 #else // !COLORLCD && GUI
@@ -335,15 +343,22 @@ void getADC();
 
 void resetBacklightTimeout();
 void checkBacklight();
+#if defined(STATUS_LED_PWM)
+void calcStatusLedBright(int16_t source);
+#endif
+#if defined(STATUS_LED_COLORS)
+void checkStatusLed();
+void statusLedSetPhase(uint8_t phase);
+uint8_t statusLedPhaseColor(uint8_t phase);
+bool statusLedColorAvailable(int color);
+#endif
 
-uint16_t isqrt32(uint32_t n);
+#include "maths.h"
 
 void setDefaultOwnerId();
 void generalDefault();
 void generalDefaultSwitches();
 void generalDefaultUILanguage();
-
-uint32_t hash(const void * ptr, uint32_t size);
 
 #define calc100to256_16Bits(x) calc100to256(x)
 #define calc100toRESX_16Bits(x) calc100toRESX(x)
@@ -421,7 +436,6 @@ inline bool isMixActive(uint8_t mix)
 enum FunctionsActive {
   FUNCTION_TRAINER_STICK1,
   FUNCTION_TRAINER_CHANNELS = FUNCTION_TRAINER_STICK1 + MAX_STICKS,
-  FUNCTION_INSTANT_TRIM,
   FUNCTION_VARIO,
   FUNCTION_LOGS,
   FUNCTION_BACKGND_MUSIC,
@@ -431,6 +445,7 @@ enum FunctionsActive {
   FUNCTION_DISABLE_TOUCH,
   FUNCTION_DISABLE_AUDIO_AMP,
   FUNCTION_VOLUME,
+  FUNCTION_DISABLE_KEYS,
 };
 
 #define VARIO_FREQUENCY_ZERO   700/*Hz*/
@@ -445,6 +460,7 @@ inline bool isFunctionActive(uint8_t func)
   return globalFunctionsContext.isFunctionActive(func) || modelFunctionsContext.isFunctionActive(func);
 }
 void evalFunctions(CustomFunctionData * functions, CustomFunctionsContext & functionsContext);
+void evalUIFunctions(CustomFunctionData * functions, CustomFunctionsContext & functionsContext);
 inline void customFunctionsReset()
 {
   globalFunctionsContext.reset();
@@ -520,6 +536,11 @@ enum AUDIO_SOUNDS {
   AU_TIMER2_ELAPSED,
   AU_TIMER3_ELAPSED,
 
+#if defined(VOICE_CONTROL_SENSOR)
+  AU_HELLORADIO,
+  AU_OKAY,
+#endif
+
   AU_SPECIAL_SOUND_FIRST,
   AU_SPECIAL_SOUND_BEEP1 = AU_SPECIAL_SOUND_FIRST,
   AU_SPECIAL_SOUND_BEEP2,
@@ -568,16 +589,13 @@ constexpr uint8_t OPENTX_START_NO_SPLASH = 0x01;
 constexpr uint8_t OPENTX_START_NO_CALIBRATION = 0x02;
 constexpr uint8_t OPENTX_START_NO_CHECKS = 0x04;
 
-#if STATUS_LEDS
+#if defined(STATUS_LED_COLORS)
+  #define LED_ERROR_BEGIN()            statusLedSetPhase(STATUS_LED_PHASE_ERROR)
+  #define LED_ERROR_END()              statusLedSetPhase(STATUS_LED_PHASE_READY)
+#elif STATUS_LEDS
+  // a single colour: lit on error only
   #define LED_ERROR_BEGIN()            ledRed()
-  // Green "ready to use" if available, unless overridden by user or mfg preference
-#if !defined(POWER_LED_BLUE) && (defined(LED_GREEN_GPIO) || defined(LED_STRIP_GPIO))
-  #define LED_ERROR_END() ledGreen()
-  #define LED_BIND() ledBlue()
-#else
-// Either green is not an option, or blue is preferred "ready to use" color
-  #define LED_ERROR_END()              ledBlue()
-#endif
+  #define LED_ERROR_END()              ledOff()
 #else
   #define LED_ERROR_BEGIN()
   #define LED_ERROR_END()
@@ -678,7 +696,7 @@ union ReusableBuffer
 #endif
 #if defined(PXX2)
     OtaUpdateInformation otaUpdateInformation;
-    char otaReceiverVersion[64];  // Large enough for TR_CURRENT_VERSION string plus version number
+    char otaReceiverVersion[64];  // Large enough for STR_CURRENT_VERSION string plus version number
 #endif
   } sdManager;
 
@@ -698,16 +716,13 @@ union ReusableBuffer
   };
 #endif
 
-  struct {
 #if !defined(COLORLCD)
+  struct {
     scriptInfo script[NUM_BODY_LINES];
     uint8_t oldOffset;
     uint8_t linesCount;
-#endif
-#if defined(PXX2)
-    ModuleInformation modules[NUM_MODULES];
-#endif
   } radioTools;
+#endif
 
   struct {
     uint8_t bars[LCD_W];
@@ -736,14 +751,6 @@ union ReusableBuffer
 #endif
 
   struct {
-    uint32_t freq;
-    int16_t power;
-    int16_t peak;
-    uint8_t attn;
-    uint8_t dirty;
-  } powerMeter;
-
-  struct {
     uint8_t maxNameLen;
   } modelFailsafe;
 };
@@ -767,7 +774,7 @@ extern uint8_t g_vbat100mV;
 
 inline uint8_t GET_TXBATT_BARS(uint8_t barsMax)
 {
-  return limit<int8_t>(0, divRoundClosest(barsMax * (g_vbat100mV - g_eeGeneral.vBatMin - 90), 30 + g_eeGeneral.vBatMax - g_eeGeneral.vBatMin), barsMax);
+  return limit<int>(0, divRoundClosest(barsMax * (g_vbat100mV - g_eeGeneral.vBatMin - 90), 30 + g_eeGeneral.vBatMax - g_eeGeneral.vBatMin), barsMax);
 }
 
 inline bool IS_TXBATT_WARNING()

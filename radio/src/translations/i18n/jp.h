@@ -144,11 +144,12 @@
 #define TR_AUX_SERIAL_MODES_9          "デバッグ"
 #define TR_AUX_SERIAL_MODES_10         "SpaceMouse"
 #define TR_AUX_SERIAL_MODES_11         "外部モジュール"
+#define TR_GLOBAL                      "グローバル"
 #define TR_SWTYPES_1                   "なし"
 #define TR_SWTYPES_2                   "トグル"
 #define TR_SWTYPES_3                   "2POS"
 #define TR_SWTYPES_4                   "3POS"
-#define TR_SWTYPES_5                   "グローバル"
+#define TR_SWTYPES_5                   TR_GLOBAL
 #define TR_POTTYPES_1                  "なし"
 #define TR_POTTYPES_2                  "ダイヤル"
 #define TR_POTTYPES_3                  TR("Pot w. det","ダイヤル(ノッチ)")
@@ -167,6 +168,11 @@
 #define TR_USBMODES_2                  TR("Joyst","JoyStick")
 #define TR_USBMODES_3                  TR("SDカード","ストレージ")
 #define TR_USBMODES_4                  "シリアル"
+#define TR_MODEL_USBMODES_1            TR_GLOBAL
+#define TR_MODEL_USBMODES_2            TR_USBMODES_1
+#define TR_MODEL_USBMODES_3            TR_USBMODES_2
+#define TR_MODEL_USBMODES_4            TR_USBMODES_3
+#define TR_MODEL_USBMODES_5            TR_USBMODES_4
 #define TR_JACK_MODES_1                "確認"
 #define TR_JACK_MODES_2                "音声"
 #define TR_JACK_MODES_3                "トレーナー"
@@ -197,7 +203,7 @@
 #define TR_CURVE_TYPES_1               "スタンダード"
 #define TR_CURVE_TYPES_2               "カスタム"
 
-#define TR_ADCFILTERVALUES_1           "グローバル"
+#define TR_ADCFILTERVALUES_1           TR_GLOBAL
 #define TR_ADCFILTERVALUES_2           "OFF"
 #define TR_ADCFILTERVALUES_3           "ON"
 
@@ -241,6 +247,7 @@
 #define TR_SF_SCREENSHOT               "画面キャプチャ"
 #define TR_SF_RACING_MODE              "レースモード"
 #define TR_SF_DISABLE_TOUCH            "非タッチ"
+#define TR_SF_DISABLE_KEYS             "No Keys"
 #define TR_SF_DISABLE_AUDIO_AMP        "オーディオアンプ OFF"
 #define TR_SF_SET_SCREEN               TR_BW_COL("画面設定", "メイン画面設定")
 #define TR_SF_PUSH_CUST_SWITCH         "Push CS"
@@ -276,11 +283,6 @@
 #define TR_FUNCSOUNDS_15               TR("Crck","Crickt")
 #define TR_FUNCSOUNDS_16               TR("Alrm","AlmClk")
 
-#define LENGTH_UNIT_IMP                "ft"
-#define SPEED_UNIT_IMP                 "mph"
-#define LENGTH_UNIT_METR               "m"
-#define SPEED_UNIT_METR                "kmh"
-
 #define TR_VUNITSSYSTEM_1              "メートル法"
 #define TR_VUNITSSYSTEM_2              "ヤードポンド法"
 #define TR_VTELEMUNIT_1                "-"
@@ -313,6 +315,14 @@
 #define TR_VTELEMUNIT_28               "us"
 #define TR_VTELEMUNIT_29               "km"
 #define TR_VTELEMUNIT_30               "dBm"
+#define TR_VTELEMUNIT_31               ""
+#define TR_VTELEMUNIT_32               ""
+#define TR_VTELEMUNIT_33               ""
+#define TR_VTELEMUNIT_34               ""
+#define TR_VTELEMUNIT_35               ""
+#define TR_VTELEMUNIT_36               "h"
+#define TR_VTELEMUNIT_37               "min"
+#define TR_VTELEMUNIT_38               "s"
 
 #define TR_VTELEMSCREENTYPE_1          "無効"
 #define TR_VTELEMSCREENTYPE_2          "数値"
@@ -363,12 +373,15 @@
 
 #define TR_IMU_VSRCRAW_1             "チルトX軸"
 #define TR_IMU_VSRCRAW_2             "チルトY軸"
+#define TR_IMU_VSRCRAW_3             "Accl"
 
 #define TR_CYC_VSRCRAW_1             "CYC1"
 #define TR_CYC_VSRCRAW_2             "CYC2"
 #define TR_CYC_VSRCRAW_3             "CYC3"
 
 #define TR_SRC_BATT                    "Batt"
+#define TR_SRC_BAT_CURRENT             "BatI"
+#define TR_SRC_BAT_POWER               "BatP"
 #define TR_SRC_TIME                    "Time"
 #define TR_SRC_GPS                     "GPS"
 #define	TR_SRC_LIGHT                   "Ambient light"
@@ -465,7 +478,6 @@
 #define TR_TTRIM                       TR("T-Trim-Idle", "アイドル時トリム")
 #define TR_TTRIM_SW                    TR("T-Trim-Sw", "トリムスイッチ")
 #define TR_BEEPCTR                     TR("Ctr Beep", "中央値でビープ")
-#define TR_USE_GLOBAL_FUNCS            TR("Glob.Funcs", "グローバルFuncs利用")
 #define TR_PROTOCOL                    TR("Proto", "プロトコル")
 #define TR_PPMFRAME                    "PPMフレーム"
 #define TR_REFRESHRATE                 TR("Refresh", "リフレッシュレート")
@@ -485,7 +497,6 @@
 #define TR_GROUP                       "Group"
 #define TR_GROUP_ALWAYS_ON             "Always on"
 #define TR_LUA_OVERRIDE                "Allow Lua override"
-#define TR_GROUPS                      "Always on groups"
 #define TR_LAST                        "Last"
 #define TR_MORE_INFO                   "More info"
 #define TR_SWITCH_TYPE                 "Type"
@@ -495,7 +506,6 @@
 #define TR_TRIMS                       "トリム"
 #define TR_FADEIN                      "フェードイン"
 #define TR_FADEOUT                     "フェードアウト"
-#define TR_DEFAULT                     "(デフォルト)"
 #define   TR_CHECKTRIMS                 TR_BW_COL("\006チェック\012トリム", "現在の飛行モードのトリムをチェック")
 #define TR_SWASHTYPE                   "スワッシュタイプ"
 #define TR_COLLECTIVE                  TR("Collective", "Coll. pitch ソース")
@@ -544,6 +554,11 @@
 #define TR_BATTERY_RANGE               TR("Batt. range", "バッテリー表示範囲")
 #define TR_BATTERYCHARGING             "充電中..."
 #define TR_BATTERYFULL                 "フル充電"
+#define TR_CHARGE_DETECTING            "検出中..."
+#define TR_CHARGE_TOPPING_OFF          "仕上げ充電中..."
+#define TR_CHARGE_NOT_CHARGING         "未充電"
+#define TR_PRESS_RTN_TO_CLOSE          "RTNを押して閉じる"
+#define TR_PRESS_RTN_TO_POWER_OFF      "RTNを押して電源オフ"
 #define TR_BATTERYNONE                 "バッテリー空!!"
 #define TR_BATTERYWARNING              "バッテリー低値"
 #define TR_INACTIVITYALARM             "無効な状態"
@@ -553,6 +568,9 @@
 #define TR_TRAINER_SHUTDOWN_ALARM      TR("Trainer shutdown", "シャットダウン時にトレーナーをチェック")
 #define TR_MODEL_STILL_POWERED         "電源が入ったままです"
 #define TR_TRAINER_STILL_CONNECTED     "トレーナー通信はまだ継続しています"
+#define TR_TRAINER_JACK_MODE           "Trainer lead"
+#define TR_TRAINER_JACK_MODES_1        "Crossover"
+#define TR_TRAINER_JACK_MODES_2        "Standard"
 #define TR_USB_STILL_CONNECTED         "USBが接続されたままです"
 #define TR_MODEL_SHUTDOWN              "シャットダウンしますか？"
 #define TR_PRESS_ENTER_TO_CONFIRM      "Enterを押して確認してください"
@@ -563,13 +581,25 @@
 #define TR_BEEPCOUNTDOWN               "カウントダウン"
 #define TR_PERSISTENT                  TR("Persist.", "持続設定")
 #define TR_BACKLIGHT_LABEL             "バックライト"
-#define TR_GHOST_MENU_LABEL            "GHOSTメニュー"
+#define TR_STATUS_LED                  "ステータスLED"
+#define TR_STATUS_LED_ERROR            "エラー"
+#define TR_STATUS_LED_READY            "準備完了"
+#define TR_STATUS_LED_EMIT             "送信中"
+#define TR_STATUS_LED_COLORS_1         "赤"
+#define TR_STATUS_LED_COLORS_2         "緑"
+#define TR_STATUS_LED_COLORS_3         "青"
 #define TR_STATUS                      "ステータス"
 #define TR_BLONBRIGHTNESS              "バックライトON"
 #define TR_BLOFFBRIGHTNESS             "バックライトOFF"
 #define TR_KEYS_BACKLIGHT              "キー バックライト"
 #define TR_BLCOLOR                     "カラー"
 #define TR_ONE_LOG_PER_DAY             "One log per day"
+#define TR_KEY_LOCK_FMT                "Key lock (%s+%s hold)"
+#define TR_KEYS_LOCKED                 "Keys locked"
+#define TR_KEYS_LOCKED_FMT             TR_BW_COL("%s+%s to unlock", "Keys locked (%s+%s to unlock)")
+#define TR_KEYS_UNLOCKED               "Keys unlocked"
+#define TR_TOUCH_ENABLED               "Touch screen enabled"
+#define TR_TOUCH_DISABLED              "Touch screen disabled"
 #define TR_SPLASHSCREEN                "起動イメージ"
 #define TR_PLAY_HELLO                  "起動時サウンド"
 #define TR_PWR_ON_DELAY                "電源ON遅延"
@@ -591,7 +621,6 @@
 #define TR_SWITCHES                    "スイッチ"
 #define TR_SWITCHES_DELAY              TR("Play delay", "遅延(スイッチ位置)")
 #define TR_SLAVE                       "スレーブ"
-#define TR_MODESRC                     "モード\006% ソース"
 #define TR_MULTIPLIER                  "倍率"
 #define TR_CAL                         "設定"
 #define TR_CALIBRATION                 BUTTON("キャリブレーション")
@@ -633,21 +662,16 @@
 #define TR_CH                          "CH"
 #define TR_MODEL                       "モデル名"
 #define TR_FM                          TR_SFC_AIR("DM", "FM")
-#define TR_EEPROMLOWMEM                "EEPROMメモリ低"
 #define TR_PRESS_ANY_KEY_TO_SKIP       "任意のキーを押してスキップします"
 #define TR_THROTTLE_NOT_IDLE           "Throttleがアイドル値ではありません"
 #define TR_ALARMSDISABLED              "アラーム無効"
 #define TR_PRESSANYKEY                 TR("\010Press any Key", "任意のキーを押してください")
-#define TR_BADEEPROMDATA               "EEPROMデータが不良です"
 #define TR_BAD_RADIO_DATA              "送信機データ不具合、もしくは存在しません"
 #define TR_RADIO_DATA_RECOVERED        TR3("バックアップした送信機データを使用","バックアップした送信機設定を使用","バックアップから送信機設定を復元")
 #define TR_RADIO_DATA_UNRECOVERABLE    TR3("送信機設定が無効です","送信機設定が有効ではありません", "有効な送信機設定を読み込めません")
-#define TR_EEPROMFORMATTING            "EEPROMをフォーマットします"
 #define TR_STORAGE_FORMAT              "ストレージをフォーマットします"
-#define TR_EEPROMOVERFLOW              "EEPROMがオーバーフローしています"
 #define TR_RADIO_SETUP                 "送信機セットアップ"
 #define TR_MENUVERSION                 "バージョン"
-#define TR_MENU_RADIO_ANALOGS          TR("ANALOGS", "アナログ入力テスト")
 #define TR_MENU_RADIO_ANALOGS_CALIB    "アナログ キャリブレーション"
 #define TR_MENU_RADIO_ANALOGS_RAWLOWFPS "RAW アナログ (5 Hz)"
 #define TR_MENU_FSWITCH                "カスタマイズ スイッチ"
@@ -656,7 +680,6 @@
 #define TR_CHANNEL2FAILSAFE            "チャンネル=>Failsafe"
 #define TR_MENUMODELSEL                TR("MODELSEL", "モデル選択")
 #define TR_MENU_MODEL_SETUP            TR("SETUP", "モデル設定")
-#define TR_MENUCURVE                   "カーブ"
 #define TR_MENULOGICALSWITCH           "論理スイッチ"
 #define TR_MENUSTAT                    "統計"
 #define TR_MENUDEBUG                   "デバッグ"
@@ -702,36 +725,30 @@
 #define TR_MULTI_SERVOFREQ             TR("Servo rate", "サーボ レート")
 #define TR_MULTI_MAX_THROW             TR("Max. Throw", "Max. throw有効")
 #define TR_MULTI_RFCHAN                TR("RF Channel", "送信チャンネル選択")
-#define TR_AFHDS3_RX_FREQ              TR("RX freq.", "受信周波数")
 #define TR_AFHDS3_ONE_TO_ONE_TELEMETRY TR("Unicast/Tel.", "ユニキャスト/テレメトリー")
 #define TR_AFHDS3_ONE_TO_MANY          "マルチキャスト"
 #define TR_AFHDS3_ACTUAL_POWER         TR("Act. pow", "実電力")
-#define TR_AFHDS3_POWER_SOURCE         TR("Power src.", "出力ソース")
-#define TR_FLYSKY_TELEMETRY            TR("FlySky RSSI #", "再コールせずFlySky RSSI値を使用")
+#define TR_IBUS2_SENSORS_MODE_ONLY     "Only in the iBUS2 mode can the sensors be set."
 #define TR_GPS_COORDS_FORMAT           TR("GPS Coords", "GPS座標形式")
 #define TR_VARIO                       TR("Vario", "バリオメーター")
 #define TR_PITCH_AT_ZERO               "ゼロ ピッチ"
 #define TR_PITCH_AT_MAX                "最大 ピッチ"
 #define TR_REPEAT_AT_ZERO              "ゼロ リピート"
 #define TR_BATT_CALIB                  TR("Batt. calib", "バッテリー\nキャリブレーション")
-#define TR_CURRENT_CALIB               "現在のキャリブレーション"
 #define TR_VOLTAGE                     TR("Voltage", "電圧ソース")
+#define TR_MODULE_SENSOR_VOLTAGE       "電圧"
+#define TR_MODULE_SENSOR_CURRENT       "電流"
 #define TR_SELECT_MODEL                "モデル選択"
-#define TR_MODELS                      "モデル"
 #define TR_SELECT_MODE                 "モード選択"
 #define TR_CREATE_MODEL                "モデル作成"
 #define TR_FAVORITE_LABEL              "お気に入り"
 #define TR_MODELS_MOVED                "未使用モデルを移動"
 #define TR_NEW_MODEL                   "新規モデル"
-#define TR_INVALID_MODEL               "無効なモデル"
-#define TR_EDIT_LABELS                 "ラベル編集"
 #define TR_LABEL_MODEL                 "モデルラベル"
 #define TR_MOVE_UP                     "上へ移動"
 #define TR_MOVE_DOWN                   "下へ移動"
 #define TR_ENTER_LABEL                 "ラベル適用"
-#define TR_LABEL                       "ラベル"
 #define TR_LABELS                      "ラベル"
-#define TR_CURRENT_MODEL               "現在のモデル"
 #define TR_ACTIVE                      "有効"
 #define TR_NEW                         "新規"
 #define TR_NEW_LABEL                   "新規ラベル"
@@ -743,7 +760,6 @@
 #define TR_BACKUP_MODEL                "モデルバックアップ"
 #define TR_DELETE_MODEL                "モデル削除"
 #define TR_RESTORE_MODEL               "モデル復元"
-#define TR_DELETE_ERROR                "削除エラー"
 #define TR_DELETE_INPUT_LINE           "Delete input line"
 #define TR_DELETE_MIX_LINE             "Delete mix line"
 #define TR_SDCARD_ERROR                TR("SD error", "SDカードエラー")
@@ -751,7 +767,6 @@
 #define TR_NO_FILES_ON_SD              "SDにファイルがありません!!"
 #define TR_NO_SDCARD                   "SDカードがありません"
 #define TR_WAITING_FOR_RX              "受信機から応答を待っています..."
-#define TR_WAITING_FOR_TX              "送信機から応答を待っています..."
 #define TR_WAITING_FOR_MODULE          TR("Waiting module", "モジュールから応答を待っています...")
 #define TR_NO_TOOLS                    "ツールはありません"
 #define TR_NORMAL                      "標準"
@@ -762,29 +777,21 @@
 #define TR_FLEX_868                    "FLEX 868MHz"
 #define TR_16CH_WITHOUT_TELEMETRY      TR("16CH without telem.", "16CH テレメトリーなし")
 #define TR_16CH_WITH_TELEMETRY         TR("16CH with telem.", "16CH テレメトリーあり")
-#define TR_8CH_WITH_TELEMETRY          TR("8CH with telem.", "8CH テレメトリーあり")
-#define TR_EXT_ANTENNA                 "外部アンテナ"
-#define TR_PIN                         "ピン"
-#define TR_UPDATE_RX_OPTIONS           "受信オプションをアップデートしますか ?"
-#define TR_UPDATE_TX_OPTIONS           "送信オプションをアップデートしますか ?"
 #define TR_MODULES_RX_VERSION          BUTTON("モジュール / 受信機バージョン")
 #define TR_SHOW_MIXER_MONITORS         "チャンネルミキサーの表示"
 #define TR_MENU_MODULES_RX_VERSION     "モジュール / 受信機バージョン"
 #define TR_MENU_FIRM_OPTIONS           "ファームウェアオプション"
 #define TR_IMU                         "IMU"
 #define TR_STICKS_POTS_SLIDERS         "スティック/ダイヤル/スライダー"
-#define TR_PWM_STICKS_POTS_SLIDERS     "PWM スティック/ダイヤル/スライダー"
 #define TR_RF_PROTOCOL                 "RFプロトコル"
 #define TR_MODULE_OPTIONS              "モジュールオプション"
-#define TR_POWER                       "出力"
-#define TR_NO_TX_OPTIONS               "送信オプションなし"
 #define TR_RTC_BATT                    "内蔵電池"
-#define TR_POWER_METER_EXT             "出力メーター\n(外部)"
-#define TR_POWER_METER_INT             "出力メーター\n(内部)"
 #define TR_SPECTRUM_ANALYSER_EXT       "スペクトラム\n(外部)"
 #define TR_SPECTRUM_ANALYSER_INT       "スペクトラム\n(内部)"
 #define TR_GHOST_MODULE_CONFIG         "Ghost module config"
 #define TR_GPS_MODEL_LOCATOR           "GPS model locator"
+#define TR_GPS_URI_STANDARD            "Standard"
+#define TR_GPS_URI_APPLE_MAPS          "Apple Maps"
 #define TR_REFRESH                     "Refresh"
 #define TR_SDCARD_FULL                 "SDカード空き容量なし"
 #define   TR_SDCARD_FULL_EXT            TR_BW_COL(TR_SDCARD_FULL "\036Logs & Screenshots" LCDW_128_LINEBREAK "disabled", TR_SDCARD_FULL "\nログとスクリーンショット保存が無効")
@@ -800,7 +807,6 @@
 #define TR_FAILSAFEWARN                "FAILSAFE"
 #define TR_TEST_WARNING                TR("テスト中", "テストビルド")
 #define TR_TEST_NOTSAFE                "テストのみで使用"
-#define TR_WRONG_SDCARDVERSION         TR("Expected ver: ", "想定バージョン: ")
 #define TR_WARN_RTC_BATTERY_LOW        "内蔵電池の低下"
 #define TR_WARN_MULTI_LOWPOWER         "低出力モード"
 #define TR_BATTERY                     "バッテリー"
@@ -809,13 +815,9 @@
 #define TR_NO_FAILSAFE                 "Failsafeが設定されていません"
 #define TR_KEYSTUCK                    "キー不良"
 #define TR_VOLUME                      "音量"
-#define TR_LCD                         "LCD"
 #define TR_BRIGHTNESS                  "輝度"
 #define TR_CONTROL                     "Control"
 #define TR_SF_OVERRIDDEN               "Overridden by SF/GF"
-#define TR_CPU_TEMP                    "CPU温度"
-#define TR_COPROC                      "CoProc."
-#define TR_COPROC_TEMP                 "MB温度"
 #define TR_TTL_WARNING                 "警告: TX/RXピンは3.3Vを超えてはいけません！"
 #define TR_FUNC                        "ファンクション"
 #define TR_V1                          "V1"
@@ -828,22 +830,17 @@
 #define TR_NO_SCRIPTS_ON_SD            "SDカード内にスクリプトがありません"
 #define TR_SCRIPT_SYNTAX_ERROR         TR("Syntax error", "スクリプト構文エラー")
 #define TR_SCRIPT_PANIC                "スクリプトパニック"
-#define TR_SCRIPT_KILLED               "スクリプトKillしました"
 #define TR_SCRIPT_ERROR                "不明のエラー"
 #define TR_PLAY_FILE                   "プレイ"
 #define TR_DELETE_FILE                 "削除"
 #define TR_COPY_FILE                   "コピー"
 #define TR_RENAME_FILE                 "名称変更"
 #define TR_ASSIGN_BITMAP               "画像割り当て"
-#define TR_ASSIGN_SPLASH               "起動イメージ"
 #define TR_EXECUTE_FILE                "実行"
 #define TR_REMOVED                     "移動"
 #define TR_SD_INFO                     "インフォメーション"
 #define TR_NA                          "該当なし"
-#define TR_FORMATTING                  "フォーマット中..."
-#define TR_TEMP_CALIB                  "Temp.キャリブ"
 #define TR_TIME                        "時間"
-#define TR_MAXBAUDRATE                 "最大ボーレート"
 #define TR_BAUDRATE                    "ボーレート"
 #define TR_CRSF_ARMING_MODE            "アーム ロック解除"
 #define TR_CRSF_ARMING_MODES           TR_CH"5", TR_SWITCH
@@ -868,8 +865,6 @@
 #define TR_FAV_MATCH_MODE_1          "必ずマッチング"
 #define TR_FAV_MATCH_MODE_2          "任意にマッチング"
 
-#define TR_SELECT_TEMPLATE_FOLDER      "テンプレートフォルダを選択:"
-#define TR_SELECT_TEMPLATE             "モデルテンプレートを選択:"
 #define TR_NO_TEMPLATES                "このフォルダにモデルテンプレートは見つかりませんでした"
 #define TR_SAVE_TEMPLATE               "テンプレートを保存"
 #define TR_BLANK_MODEL                 "空モデル"
@@ -878,21 +873,18 @@
 #define TR_ASK_OVERWRITE               "上書きしても良いですか？"
 
 #define TR_BLUETOOTH                   "Bluetooth"
-#define TR_BLUETOOTH_DISC              "検索"
 #define TR_BLUETOOTH_INIT              "初期化"
 #define TR_BLUETOOTH_DIST_ADDR         "通信先アドレス"
 #define TR_BLUETOOTH_LOCAL_ADDR        "通信元アドレス"
 #define TR_BLUETOOTH_PIN_CODE          "PINコード"
 #define TR_BLUETOOTH_NODEVICES         "デバイスが見つかりません"
 #define TR_BLUETOOTH_SCANNING          "検索中..."
-#define TR_BLUETOOTH_BAUDRATE          "BT ボーレート"
 #define TR_BLUETOOTH_MODES_1           "---"
 #define TR_BLUETOOTH_MODES_2           "テレメトリー"
 #define TR_BLUETOOTH_MODES_3           "トレーナー"
 #define TR_BLUETOOTH_MODES_4           "有効"
 
 #define TR_SD_INFO_TITLE               "SDカード詳細"
-#define TR_SD_SPEED                    "速度:"
 #define TR_SD_SECTORS                  "セクタ:"
 #define TR_SD_SIZE                     "サイズ:"
 #define TR_TYPE                        "タイプ"
@@ -921,13 +913,11 @@
 #define TR_FLASH_BOOTLOADER            "Bootloader書き込み"
 #define TR_FLASH_DEVICE                TR("Flash device","デバイスに書き込み")
 #define TR_FLASH_EXTERNAL_DEVICE       TR("Flash S.Port", "S.Portデバイスに書き込み")
-#define TR_FLASH_RECEIVER_OTA          "OTAにて受信機に書き込み"
 #define TR_FLASH_RECEIVER_BY_EXTERNAL_MODULE_OTA "OTAにて外部受信機に書き込み"
 #define TR_FLASH_RECEIVER_BY_INTERNAL_MODULE_OTA "OTAにて内部受信機に書き込み"
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_EXTERNAL_MODULE_OTA "OTAにて外部FCに書き込み"
 #define TR_FLASH_FLIGHT_CONTROLLER_BY_INTERNAL_MODULE_OTA "OTAにて内部FCに書き込み"
 #define TR_FLASH_BLUETOOTH_MODULE      TR("Flash BT module", "Bluetoothモジュールに書き込み")
-#define TR_FLASH_POWER_MANAGEMENT_UNIT "電源ユニットに書き込み"
 #define TR_DEVICE_NO_RESPONSE          TR("Device not responding", "デバイスが応答しません")
 #define TR_DEVICE_FILE_ERROR           TR("Device file prob.", "デバイスファイルに問題があります")
 #define TR_DEVICE_DATA_REFUSED         TR("Device data refused", "デバイスデータが拒否しました")
@@ -943,14 +933,9 @@
 #define TR_FIRMWARE_UPDATE_ERROR       TR("FW update error", "ファームウェアアップデートエラー")
 #define TR_FIRMWARE_UPDATE_SUCCESS     "書き込みが成功しました"
 #define TR_WRITING                     "書き込み中..."
-#define TR_CONFIRM_FORMAT              "フォーマットしますか？"
 #define TR_INTERNALRF                  "内部RFモジュール"
 #define TR_INTERNAL_MODULE             TR("Int. module", "内部モジュール")
 #define TR_EXTERNAL_MODULE             TR("Ext. module", "外部モジュール")
-#define TR_EDGETX_UPGRADE_REQUIRED     "EdgeTXアップグレードが必要です"
-#define TR_TELEMETRY_DISABLED          "テレメトリー無効"
-#define TR_MORE_OPTIONS_AVAILABLE      "その他のオプション"
-#define TR_NO_MODULE_INFORMATION       "モジュール情報なし"
 #define TR_EXTERNALRF                  "外部RFモジュール"
 #define TR_FAILSAFE                    TR("Failsafe", "Failsafeモード")
 #define TR_FAILSAFESET                 "FAILSAFE設定"
@@ -961,9 +946,6 @@
 #define TR_NONE                        "なし"
 #define TR_NONE_UPPERCASE              "なし"
 #define TR_MENUSENSOR                  "センサー"
-#define TR_POWERMETER_PEAK             "ピーク"
-#define TR_POWERMETER_POWER            "出力"
-#define TR_POWERMETER_ATTN             "Attn"
 #define TR_POWERMETER_FREQ             "周波数"
 #define TR_MENUTOOLS                   "ツール"
 #define TR_MIC_RECORDER                "Mic recorder"
@@ -975,14 +957,17 @@
 #define TR_GET_READY                   "Get ready..."
 #define TR_SAVED                       "Saved:"
 #define TR_SAVE_AS                     "Save as"
+#define TR_AUTO_TRIM                   "Auto-trim"
+#define TR_TRIM_START                  "Trim start"
+#define TR_TRIM_END                    "Trim end"
 #define TR_OPEN_ERROR                  "Open error"
 #define TR_TURN_OFF_RECEIVER           "受信機 電源OFF"
 #define TR_STOPPING                    "停止中..."
 #define TR_MENU_SPECTRUM_ANALYSER      "スペクトラムアナライザー"
-#define TR_MENU_POWER_METER            "出力メーター"
 #define TR_SENSOR                      "センサー"
 #define TR_COUNTRY_CODE                "カントリーコード"
 #define TR_USBMODE                     "USBモード"
+#define TR_USB_CHARGE                  "電源オン時に充電"
 #define TR_JACK_MODE                   "Jackモード"
 #define TR_VOICE_LANGUAGE              "音声言語"
 #define TR_TEXT_LANGUAGE               "Text language"
@@ -1008,8 +993,6 @@
 #define TR_USB_JOYSTICK                "USB Joystick (HID)"
 #define TR_USB_MASS_STORAGE            "USB ストレージ (SD)"
 #define TR_USB_SERIAL                  "USB シリアル (VCP)"
-#define TR_SETUP_SCREENS               "画面設定"
-#define TR_MONITOR_SCREENS             "モニター"
 #define TR_AND_SWITCH                  "＆スイッチ"
 #define TR_SF                          "SF"
 #define TR_GF                          "GF"
@@ -1021,7 +1004,6 @@
 #define TR_BYTES                       "バイト"
 #define TR_MODULE_BIND                 BUTTON(TR("Bnd", "Bind"))
 #define TR_MODULE_UNBIND               BUTTON("バインド解除")
-#define TR_POWERMETER_ATTN_NEEDED     "減衰器が必要です"
 #define TR_PXX2_SELECT_RX              "受信機選択"
 #define TR_PXX2_DEFAULT                "<default>"
 #define TR_BT_SELECT_DEVICE            "デバイス選択"
@@ -1037,13 +1019,10 @@
 #define TR_REGISTER                    BUTTON(TR("Reg", "登録"))
 #define TR_MODULE_RANGE                BUTTON(TR("Rng", "受信強度"))
 #define TR_RANGE_TEST                  "受信強度テスト"
-#define TR_RECEIVER_OPTIONS            TR("REC. OPTIONS", "受信機オプション")
 #define TR_RESET_BTN                   BUTTON("リセット")
 #define TR_KEYS_BTN                    BUTTON("キー")
 #define TR_ANALOGS_BTN                 BUTTON(TR("Anas", "アナログ"))
 #define TR_FS_BTN                      BUTTON(TR("Custom sw", "カスタマイズ スイッチ"))
-#define TR_TOUCH_NOTFOUND              "タッチパネルは見つかりませんでした"
-#define TR_TOUCH_EXIT                  "画面をタップして終了します"
 #define TR_SET                         BUTTON("設定")
 #define TR_TRAINER                     "トレーナー"
 #define TR_CHANS                       "チャンネル"
@@ -1109,12 +1088,10 @@
 #define TR_CHECKLIST                   TR("Checklist", "チェックリストの表示")
 #define TR_CHECKLIST_INTERACTIVE       TR3("C-Interact", "Interact. checklist", "インタラクティブ チェック")
 #define TR_AUX_SERIAL_MODE             "シリアルポート"
-#define TR_AUX2_SERIAL_MODE            "シリアルポート 2"
 #define TR_AUX_SERIAL_PORT_POWER       "ポート出力"
 #define TR_SCRIPT                      "スクリプト"
 #define TR_INPUTS                      "入力"
 #define TR_OUTPUTS                     "出力"
-#define TR_CONFIRMRESET                TR("Erase ALL", "全モデルと全設定を消去しますか？")
 #define TR_TOO_MANY_LUA_SCRIPTS        "LUAスクリプトが多すぎます!!"
 #define TR_SPORT_UPDATE_POWER_MODE     "SP 電源"
 #define TR_SPORT_UPDATE_POWER_MODES_1  "自動"
@@ -1151,10 +1128,8 @@
 #define TR_LAST_CHANNEL              "Last channel"
 #define TR_FILL_BACKGROUND           "背景を塗り潰しますか？"
 #define TR_BG_COLOR                  "背景カラー"
-#define TR_SLIDERS_TRIMS             "スライダー＋トリム"
 #define TR_SLIDERS                   "スライダー"
 #define TR_FLIGHT_MODE               "飛行モード"
-#define TR_INVALID_FILE              "無効なファイル"
 #define TR_TIMER_SOURCE              "タイマーソース"
 #define TR_SIZE                      "サイズ"
 #define TR_SHADOW                    "影"
@@ -1180,8 +1155,7 @@
 // About screen
 #define TR_ABOUTUS                     TR(" 概要 ", "概要")
 
-#define TR_CHR_HOUR                    'h'
-#define TR_CHR_INPUT                   'I'   // Values between A-I will work
+#define TR_CHR_INPUT                   "I"   // Values between A-I will work
 
 #define TR_BEEP_VOLUME                 "ビープ音の音量"
 #define TR_WAV_VOLUME                  "WAV音量"
@@ -1192,15 +1166,12 @@
 #define TR_FLASH_WRITE                 "フラッシュ書き込み..."
 #define TR_OTA_UPDATE                  "OTAアップデート..."
 #define TR_MODULE_RESET                "モジュールリセット..."
-#define TR_UNKNOWN_RX                  "不明な受信機"
 #define TR_UNSUPPORTED_RX              "未サポート受信機"
-#define TR_OTA_UPDATE_ERROR            "OTAアップデートエラー"
 #define TR_DEVICE_RESET                "デバイスリセット..."
 #define TR_ALTITUDE                    "高度"
 #define TR_SCALE                       "スケール"
 #define TR_VIEW_CHANNELS               "チャンネル表示"
 #define TR_VIEW_NOTES                  "備考表示"
-#define TR_MODEL_SELECT                "モデル選択"
 #define TR_ID                          "ID"
 #define TR_PRECISION                   "精度"
 #define TR_RATIO                       "比率"
@@ -1232,7 +1203,6 @@
 #define TR_REMOVE_SCREEN               "ビュー画面削除"
 #define TR_SETUP_WIDGETS               "ウィジェット設定"
 #define TR_THEME                       "テーマ"
-#define TR_SETUP                       "設定"
 #define TR_LAYOUT                      "レイアウト"
 #define TR_TEXT_COLOR                  "テキスト色"
 #define TR_MENU_INPUTS                 CHAR_INPUT "入力"
@@ -1253,6 +1223,7 @@
 #define TR_MENU_OTHER                  "その他"
 #define TR_MENU_INVERT                 "リバース"
 #define TR_AUDIO_MUTE                  TR("Audio mute","音源ミュート")
+#define TR_PWM_OUTPUT                  "PWM output"
 #define TR_JITTER_FILTER               "ADCフィルター"
 #define TR_DEAD_ZONE                   "デッドゾーン"
 #define TR_RTC_CHECK                   TR("Check RTC", "内蔵電池チェック")
@@ -1264,13 +1235,9 @@
 #define TR_ADD_ALL_TRIMS_TO_SUBTRIMS    "サブトリムにすべてのトリムを追加"
 #define TR_DUPLICATE                    "複製"
 #define TR_ACTIVATE                     "設定の有効"
-#define TR_RED                          "赤"
-#define TR_BLUE                         "青"
-#define TR_GREEN                        "緑"
 #define TR_COLOR_PICKER                 "ピックアップ色"
 #define TR_FIXED                        "Fixed"
 #define TR_EDIT_THEME_DETAILS           "テーマ詳細の編集"
-#define TR_THEME_COLOR_DEFAULT          "デフォルト"
 #define TR_THEME_COLOR_PRIMARY1         "プライマリ 1"
 #define TR_THEME_COLOR_PRIMARY2         "プライマリ 2"
 #define TR_THEME_COLOR_PRIMARY3         "プライマリ 3"
@@ -1318,6 +1285,7 @@
 #define TR_VOICE_SWEDISH                "スウェーデン-SV"
 #define TR_VOICE_TAIWANESE              "中文-TW"
 #define TR_VOICE_JAPANESE               "日本-JP"
+#define TR_VOICE_ARABIC                 "アラビア-AR"
 #define TR_VOICE_HEBREW                 "ヘブライ-HE"
 #define TR_VOICE_UKRAINIAN              "ウクライナ-UK"
 #define TR_VOICE_KOREAN                 "韓国語"

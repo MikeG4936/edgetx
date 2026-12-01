@@ -215,6 +215,8 @@ void GeneralSettings::init()
     strcpy(bluetoothName, "st16");
   else if (IS_RADIOMASTER_TX15(board))
     strcpy(bluetoothName, "tx15");
+  else if (IS_RADIOMASTER_GX15(board))
+    strcpy(bluetoothName, "gx15");
   else if (IS_RADIOMASTER_TX16SMK3(board))
     strcpy(bluetoothName, "tx16smk3");
   else if (IS_FAMILY_HORUS_OR_T16(board))
@@ -238,7 +240,7 @@ void GeneralSettings::init()
   stickMode = g.profile[g.sessionId()].defaultMode();
   templateSetup = g.profile[g.sessionId()].channelOrder();
 
-  QString lang = getCurrentFirmware()->getLanguage();
+  QString lang = g.profile[g.sessionId()].fwLanguage();
   if (lang.size() > 1) {
     memcpy(ttsLanguage, lang.toLatin1().data(), 2);
   } else {

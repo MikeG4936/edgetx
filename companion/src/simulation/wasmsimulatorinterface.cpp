@@ -15,9 +15,12 @@
 
 #include "wasmsimulatorinterface.h"
 
+#include <QDateTime>
 #include <QDebug>
 #include <QFile>
 #include <QElapsedTimer>
+#include <QTimer>
+#include <QDir>
 
 // WAMR native callback: called by WASM module to get analog values in
 // ADC range (0..4096, center=2048).  The WASM ADC driver does a direct
@@ -131,7 +134,8 @@ WasmSimulatorInterface::WasmSimulatorInterface(const QString & wasmPath,
     : SimulatorInterface(),
       m_wasmPath(wasmPath),
       m_boardName(boardName),
-      m_boardType(boardType)
+      m_boardType(boardType),
+      m_lastHaptic(0)
 {
 }
 
@@ -229,6 +233,15 @@ bool WasmSimulatorInterface::loadModule()
   // NOTE: wasm_runtime_set_wasi_args() only stores pointers; the actual WASI
   // init happens inside wasm_runtime_instantiate(), so all buffers must remain
   // alive until after instantiation completes.
+
+  // DO NOT trust the sd path as it could be invalid
+  // sdPath MUST point to an existing directory or the simulator will crash
+  // an empty directory value is safe
+  if (!QDir(m_sdPath).exists()) {
+    qWarning() << "SD path" << m_sdPath << "does not exist and has been ignored";
+    m_sdPath.clear();
+  }
+
   QByteArray sdPathUtf8 = m_sdPath.toUtf8();
   QByteArray settingsPathUtf8 = m_settingsPath.toUtf8();
   const char * dirList[2] = {};
@@ -318,6 +331,8 @@ bool WasmSimulatorInterface::resolveExports()
   m_fnSetKey = wasm_runtime_lookup_function(m_moduleInst, "simuSetKey");
   m_fnSetTrim = wasm_runtime_lookup_function(m_moduleInst, "simuSetTrim");
   m_fnSetSwitch = wasm_runtime_lookup_function(m_moduleInst, "simuSetSwitch");
+  m_fnSetTxVoltage =
+      wasm_runtime_lookup_function(m_moduleInst, "simuSetTxVoltage");
   m_fnLcdChanged =
       wasm_runtime_lookup_function(m_moduleInst, "simuLcdChanged");
   m_fnLcdCopy = wasm_runtime_lookup_function(m_moduleInst, "simuLcdCopy");
@@ -392,6 +407,9 @@ bool WasmSimulatorInterface::resolveExports()
   m_fnAuxSerialReceive =
       wasm_runtime_lookup_function(m_moduleInst, "simuAuxSerialReceive");
 
+  // Haptic feedback polling
+  m_fnGetHaptic = wasm_runtime_lookup_function(m_moduleInst, "simuGetHaptic");
+
   m_fnMalloc = wasm_runtime_lookup_function(m_moduleInst, "malloc");
   m_fnFree = wasm_runtime_lookup_function(m_moduleInst, "free");
 
@@ -425,7 +443,9 @@ void WasmSimulatorInterface::init()
   }
 
   m_stopRequested = false;
-  memset(m_analogValues, 0, sizeof(m_analogValues));
+
+  for (auto & value : m_analogValues)
+    value.store(0, std::memory_order_relaxed);
 
   // Call simuInit
   QMutexLocker lckr(&m_mutex);
@@ -481,6 +501,7 @@ void WasmSimulatorInterface::init()
 
   m_lastOutputs.clear();
   m_resetOutputsData = true;
+  m_lastHaptic = 0;
 
   qDebug() << "WASM simulator" << m_boardName << "initialized: LCD"
            << m_lcdWidth << "x" << m_lcdHeight << "depth" << m_lcdDepth;
@@ -543,8 +564,11 @@ void WasmSimulatorInterface::start(const char * filename, bool tests)
     }
   }
 
-  uint32_t argv[1] = {(uint32_t)tests};
-  if (!wasm_runtime_call_wasm(m_execEnv, m_fnStart, 1, argv)) {
+  // WASI has no timezone support, so the module needs our UTC offset.
+  uint32_t argv[2] = {
+      (uint32_t)tests,
+      (uint32_t)(int32_t)QDateTime::currentDateTime().offsetFromUtc()};
+  if (!wasm_runtime_call_wasm(m_execEnv, m_fnStart, 2, argv)) {
     qWarning() << "WASM simuStart failed:"
                << wasm_runtime_get_exception(m_moduleInst);
     return;
@@ -562,12 +586,15 @@ void WasmSimulatorInterface::stop()
     return;
 
   m_stopRequested = true;
-  deinitAudio();
 
   {
     QMutexLocker lckr(&m_mutex);
     wasm_runtime_call_wasm(m_execEnv, m_fnStop, 0, nullptr);
   }
+
+  // Close audio only once simuStop() has joined the firmware threads, so the
+  // audio task cannot be inside SDL_QueueAudio() while the device closes.
+  deinitAudio();
 
   // Fully destroy the WASM module so the next init()/start() gets a clean
   // instance.  WASI threads created by the firmware's RTOS layer cannot be
@@ -593,13 +620,14 @@ void WasmSimulatorInterface::setVolumeGain(const int value)
 void WasmSimulatorInterface::setAnalogValue(uint8_t index, int16_t value)
 {
   if (index < MAX_ANALOGS)
-    m_analogValues[index] = value;
+    m_analogValues[index].store(value, std::memory_order_relaxed);
 }
 
+// Called from firmware threads; must not take m_mutex (see header).
 int16_t WasmSimulatorInterface::getAnalogValue(uint8_t index)
 {
   if (index < MAX_ANALOGS)
-    return m_analogValues[index];
+    return m_analogValues[index].load(std::memory_order_relaxed);
   return 0;
 }
 
@@ -619,6 +647,15 @@ void WasmSimulatorInterface::setSwitch(uint8_t swtch, int8_t state)
   QMutexLocker lckr(&m_mutex);
   uint32_t argv[2] = {swtch, (uint32_t)(int32_t)state};
   wasm_runtime_call_wasm(m_execEnv, m_fnSetSwitch, 2, argv);
+}
+
+void WasmSimulatorInterface::setTxVoltage(int32_t decivolts)
+{
+  if (!m_fnSetTxVoltage || !m_execEnv)
+    return;
+  QMutexLocker lckr(&m_mutex);
+  uint32_t argv[1] = {(uint32_t)decivolts};
+  wasm_runtime_call_wasm(m_execEnv, m_fnSetTxVoltage, 1, argv);
 }
 
 void WasmSimulatorInterface::setTrim(unsigned int idx, int value)
@@ -659,7 +696,9 @@ void WasmSimulatorInterface::setInputValue(int type, uint8_t index,
       setAnalogValue(index, value);
       break;
     case INPUT_SRC_TXVIN:
-      setAnalogValue(index, value);
+      // Routed via a dedicated WASM export, not setAnalogValue(): index here
+      // is always 0, which would collide with STICK_AXIS_LH.
+      setTxVoltage(value);
       emit txBatteryVoltageChanged((unsigned int)value);
       break;
     case INPUT_SRC_SWITCH:
@@ -1010,6 +1049,23 @@ void WasmSimulatorInterface::run()
   if (!(loops % 5)) {
     QMutexLocker lckr(&m_mutex);
     checkOutputsChanged();
+
+    // 1. Read the global variable from the WASM module
+    // "simuHapticValue" must match exactly what you wrote in simulib.cpp
+    // Poll haptic state from WASM every 50ms.
+    // When haptic fires, emit hapticChanged() to trigger
+    // visual (window jitter) and audible (beep) feedback in the simulatormainwindow.cpp
+    // as a substitute for physical vibration hardware.
+    if (m_fnGetHaptic) {
+      uint32_t argv[1] = {0};
+      if (wasm_runtime_call_wasm(m_execEnv, m_fnGetHaptic, 0, argv)) {
+        uint32_t currentHapticValue = argv[0];
+        if (currentHapticValue != m_lastHaptic) {
+          m_lastHaptic = currentHapticValue;
+          emit hapticChanged((int)currentHapticValue);
+        }
+      }
+    }
   }
 }
 

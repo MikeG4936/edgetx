@@ -189,13 +189,14 @@ if(PPM)
   set(SRC ${SRC} telemetry/mlink.cpp)
 endif()
 
-if(DSM2)
-  add_definitions(-DDSM2)
+if(DSMP)
+  # DSMP reuses the DSM2 driver
+  set(DSM2 ON)
+  add_definitions(-DDSMP)
 endif()
 
-if(DSMP)
+if(DSM2)
   add_definitions(-DDSM2)
-  add_definitions(-DDSMP)
 endif()
 
 
@@ -223,11 +224,12 @@ endif()
 
 if(MULTIMODULE)
   add_definitions(-DMULTIMODULE)
-  set(SRC ${SRC} pulses/multi.cpp telemetry/hitec.cpp telemetry/hott.cpp telemetry/mlink.cpp telemetry/multi.cpp io/multi_firmware_update.cpp)
+  set(SRC ${SRC} pulses/multi.cpp telemetry/hitec.cpp telemetry/hott.cpp telemetry/mlink.cpp telemetry/futaba.cpp telemetry/multi.cpp io/multi_firmware_update.cpp)
 endif()
 
 if(MULTIMODULE OR AFHDS3)
   set(SRC ${SRC} telemetry/flysky_ibus.cpp)
+  set(SRC ${SRC} telemetry/flysky_ibus2.cpp)
 endif()
 
 if(AFHDS2 AND INTERNAL_MODULE_AFHDS2A)
@@ -259,6 +261,7 @@ endif()
 
 if(MULTIMODULE OR AFHDS3)
  set(SRC ${SRC} telemetry/flysky_ibus.cpp )
+ set(SRC ${SRC} telemetry/flysky_ibus2.cpp)
 endif()
 
 if(GHOST)
@@ -273,7 +276,10 @@ if(GHOST)
     )
 endif()
 
-add_definitions(-g)
+# The WASM modules are stripped at link time, so this would be wasted work
+if(NOT WASI)
+  add_definitions(-g)
+endif()
 
 add_definitions(-DCPUARM)
 add_definitions(-DGPS)

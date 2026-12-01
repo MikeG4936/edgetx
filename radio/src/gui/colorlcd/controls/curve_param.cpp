@@ -24,7 +24,6 @@
 #include "curve.h"
 #include "edgetx.h"
 #include "getset_helpers.h"
-#include "gvar_numberedit.h"
 #include "model_curves.h"
 #include "source_numberedit.h"
 
@@ -47,6 +46,12 @@ bool CurveChoice::onLongPress()
     }
   }
   return true;
+}
+
+void CurveChoice::checkEvents()
+{
+  Choice::checkEvents();
+  warning(_getValue() && !isCurveUsed(abs(_getValue()) - 1));
 }
 
 CurveParam::CurveParam(Window* parent, const rect_t& rect, CurveRef* ref,

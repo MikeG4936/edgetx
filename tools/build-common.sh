@@ -1,3 +1,18 @@
+# Repository root, so scratch build dirs don't depend on the caller's cwd
+EDGETX_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# Recreate <repo>/build/<name> and print its path. Only ever touches that
+# subdirectory, so preset build trees elsewhere under build/ are left alone.
+reset_scratch_build_dir() {
+    local name="$1"
+    if [[ -z "$name" || "$name" == *..* || "$name" == /* ]]; then
+        echo "reset_scratch_build_dir: invalid name '$name'" >&2
+        return 1
+    fi
+    local dir="${EDGETX_REPO_ROOT}/build/${name}"
+    cmake -E rm -rf "$dir" && cmake -E make_directory "$dir" && echo "$dir"
+}
+
 get_target_build_options() {
     local target_name=$1
 
@@ -17,11 +32,17 @@ get_target_build_options() {
         t12)
             BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=T12 -DINTERNAL_MODULE_MULTI=ON"
             ;;
+        n14)
+            BUILD_OPTIONS+="-DPCB=N14"
+            ;;
         tx12)
             BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=TX12"
             ;;
         tx12mk2)
             BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=TX12MK2"
+            ;;
+        gx10)
+            BUILD_OPTIONS+="-DPCB=GX10"
             ;;
         gx12)
             BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=GX12"
@@ -87,13 +108,10 @@ get_target_build_options() {
             BUILD_OPTIONS+="-DPCB=X9D+"
             ;;
         x9dp2019)
-            BUILD_OPTIONS+="-DPCB=X9D+ -DPCBREV=2019 -DUSE_FW_LTO=y"
+            BUILD_OPTIONS+="-DPCB=X9D+ -DPCBREV=2019"
             ;;
         x9e)
             BUILD_OPTIONS+="-DPCB=X9E"
-            ;;
-        x9e-hall)
-            BUILD_OPTIONS+="-DPCB=X9E -DSTICKS=HORUS"
             ;;
         x10)
             BUILD_OPTIONS+="-DPCB=X10"
@@ -116,11 +134,20 @@ get_target_build_options() {
         t15pro)
             BUILD_OPTIONS+="-DPCB=T15PRO"
             ;;
+        t15h7)
+            BUILD_OPTIONS+="-DPCB=T15H7"
+            ;;
+        t18h7)
+            BUILD_OPTIONS+="-DPCB=T18H7"
+            ;;
         t22)
             BUILD_OPTIONS+="-DPCB=T22"
             ;;
         tx15)
             BUILD_OPTIONS+="-DPCB=TX15"
+            ;;
+        gx15)
+            BUILD_OPTIONS+="-DPCB=GX15"
             ;;
         tx16s)
             BUILD_OPTIONS+="-DPCB=X10 -DPCBREV=TX16S"
@@ -132,10 +159,16 @@ get_target_build_options() {
             BUILD_OPTIONS+="-DPCB=X10 -DPCBREV=F16"
             ;;
         v12)
-            BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=V12"
+            BUILD_OPTIONS+="-DPCB=V12"
             ;;
         v14)
             BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=V14"
+            ;;
+        v14lcd)
+            BUILD_OPTIONS+="-DPCB=X7 -DPCBREV=V14LCD"
+            ;;
+        v15)
+            BUILD_OPTIONS+="-DPCB=V15"
             ;;
         v16)
             BUILD_OPTIONS+="-DPCB=X10 -DPCBREV=V16"
@@ -161,8 +194,14 @@ get_target_build_options() {
         st16)
             BUILD_OPTIONS+="-DPCB=ST16"
             ;;
+        c14)
+            BUILD_OPTIONS+="-DPCB=C14"
+            ;;
         pa01)
             BUILD_OPTIONS+="-DPCB=PA01"
+            ;;
+        h17)
+            BUILD_OPTIONS+="-DPCB=H17"
             ;;
         *)
             echo "Unknown target: $target_name"
@@ -173,7 +212,9 @@ get_target_build_options() {
 
 # Determine parallel job limit based on environment
 determine_max_jobs() {
-  if [[ -n ${CMAKE_BUILD_PARALLEL_LEVEL} ]]; then
+  if [[ -n ${MAX_JOBS} ]]; then
+    : # explicit caller override, keep as-is
+  elif [[ -n ${CMAKE_BUILD_PARALLEL_LEVEL} ]]; then
     MAX_JOBS=${CMAKE_BUILD_PARALLEL_LEVEL}
   elif [ -n "$GITHUB_ACTIONS" ]; then
     # Limit jobs in GitHub Actions to n-1 to avoid resource contention
@@ -211,3 +252,16 @@ cmake_build_parallel() {
     cmake --build "${args[@]}" --parallel ${native_flags}
   fi
 }
+
+# Flag that silences CMake author (formerly "dev") warnings. CMake 4.4 deprecated
+# -Wno-dev in favour of -Wno-author, which older versions accept but ignore.
+cmake_no_author_warnings_flag() {
+  local major minor
+  IFS=. read -r major minor _ < <(cmake --version 2>/dev/null | sed -n '1s/^[^0-9]*//p')
+  if (( ${major:-0} > 4 || (${major:-0} == 4 && ${minor:-0} >= 4) )); then
+    echo "-Wno-author"
+  else
+    echo "-Wno-dev"
+  fi
+}
+CMAKE_NO_AUTHOR_WARNINGS=$(cmake_no_author_warnings_flag)
