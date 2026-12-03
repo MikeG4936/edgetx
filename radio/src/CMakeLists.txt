@@ -674,7 +674,11 @@ if(DEBUG)
   target_compile_definitions(stm32_drivers_w_dbg_fw PRIVATE -DDEBUG)
 endif()
 
-set(LINKER_SCRIPT firmware.ld)
+if(TX16S_USB_BANK1)
+  set(LINKER_SCRIPT ${TARGET_LINKER_DIR}/firmware.ld)
+else()
+  set(LINKER_SCRIPT firmware.ld)
+endif()
 
 if(USE_FW_LTO)
   message("-- Use LTO to compile firmware")

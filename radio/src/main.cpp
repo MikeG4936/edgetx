@@ -34,6 +34,7 @@
 #include "startup_shutdown.h"
 #include "theme_manager.h"
 #include "etx_lv_theme.h"
+#include "static.h"
 #endif
 
 #if defined(CLI)
@@ -143,20 +144,26 @@ void closeUsbMenu()
 static UsbSDConnected* usbConnectedWindow = nullptr;
 #endif
 
+#if defined(STM32) && !defined(SIMU)
+static void usbSessionCleanup();
+#endif
+
 void handleUsbConnection()
 {
 #if defined(STM32) && !defined(SIMU)
 
   static bool _pluggedUsb = false;
+  const bool plugged = usbPlugged();
 
-  if (_pluggedUsb && !usbPlugged()) {
+  if (_pluggedUsb && !plugged) {
     TRACE("USB unplugged");
+    if (usbStarted()) usbSessionCleanup();
     closeUsbMenu();
     _pluggedUsb = false;
 #if defined(USB_CHARGE_CONTROL)
     usbChargerEnableCharge(true);
 #endif
-  } else if (!_pluggedUsb && usbPlugged()) {
+  } else if (!_pluggedUsb && plugged) {
     TRACE("USB plugged");
     _pluggedUsb = true;
     _usbDisabled = false;
@@ -167,7 +174,7 @@ void handleUsbConnection()
 #endif
   }
 
-  if (!_usbDisabled && !usbStarted() && usbPlugged()) {
+  if (!_usbDisabled && !usbStarted() && plugged) {
     if (getSelectedUsbMode() == USB_UNSELECTED_MODE) {
       if (g_eeGeneral.USBMode == USB_UNSELECTED_MODE) {
         openUsbMenu();
@@ -181,9 +188,6 @@ void handleUsbConnection()
     if (getSelectedUsbMode() != USB_UNSELECTED_MODE) {
       if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
         edgeTxClose(false);
-#if defined(COLORLCD)
-        usbConnectedWindow = new UsbSDConnected();
-#endif
       }
 #if defined(USB_SERIAL)
       else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
@@ -191,30 +195,75 @@ void handleUsbConnection()
       }
 #endif
 
+#if defined(TX16S_USB_BANK1)
+      // Static USB screen for every mode, rendered now: the UI
+      // freezes as soon as the USB session starts (PA12/bank 2
+      // errata, EdgeTX#5899) and will not draw anything anymore
+      usbConnectedWindow = new UsbSDConnected();
+      const char* mode = STR_USB_MASS_STORAGE;
+      if (getSelectedUsbMode() == USB_JOYSTICK_MODE)
+        mode = STR_USB_JOYSTICK;
+#if defined(USB_SERIAL)
+      else if (getSelectedUsbMode() == USB_SERIAL_MODE)
+        mode = STR_USB_SERIAL;
+#endif
+      new StaticText(usbConnectedWindow, {0, LCD_H - 60, LCD_W, LV_SIZE_CONTENT},
+                     mode, COLOR_THEME_PRIMARY2_INDEX, FONT(L) | CENTERED);
+      lv_refr_now(nullptr);
+#elif defined(COLORLCD)
+      if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE)
+        usbConnectedWindow = new UsbSDConnected();
+#endif
+
       usbStart();
-      TRACE("USB started");
+      if (!usbStarted()) {
+        // Undo the mode setup even if the driver failed to start.
+        usbSessionCleanup();
+        _usbDisabled = true;
+      } else {
+        TRACE("USB started");
+      }
     }
   }
 
-  if (usbStarted() && !usbPlugged()) {
-    usbStop();
-    TRACE("USB stopped");
-    if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
-      edgeTxResume();
-#if defined(COLORLCD)
-      usbConnectedWindow->deleteLater();
-      usbConnectedWindow = nullptr;
-#else
-      pushEvent(EVT_ENTRY);
-#endif
-    } else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
-      serialStop(SP_VCP);
-    }
-    TRACE("reset selected USB mode");
-    setSelectedUsbMode(USB_UNSELECTED_MODE);
-  }
 #endif  // defined(STM32) && !defined(SIMU)
 }
+
+#if defined(STM32) && !defined(SIMU)
+// Both unplug and power-off must stop USB before touching the status window.
+static void usbSessionCleanup()
+{
+  usbStop();
+  TRACE("USB stopped");
+#if defined(COLORLCD)
+  if (usbConnectedWindow) {
+    usbConnectedWindow->deleteLater();
+    usbConnectedWindow = nullptr;
+  }
+#endif
+  if (getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
+    edgeTxResume();
+#if !defined(COLORLCD)
+    pushEvent(EVT_ENTRY);
+#endif
+  } else if (getSelectedUsbMode() == USB_SERIAL_MODE) {
+    serialStop(SP_VCP);
+  }
+  TRACE("reset selected USB mode");
+  setSelectedUsbMode(USB_UNSELECTED_MODE);
+}
+
+#if defined(TX16S_USB_BANK1)
+// Shutdown path (PA12 errata, EdgeTX#5899): the shutdown UI lives in
+// flash bank 2 and may only run once USB traffic has stopped.
+void usbSessionForceStop()
+{
+  if (usbStarted() && getSelectedUsbMode() != USB_UNSELECTED_MODE) {
+    usbSessionCleanup();
+  }
+}
+#endif
+#endif  // defined(STM32) && !defined(SIMU)
 
 void checkSpeakerVolume()
 {
@@ -539,7 +588,12 @@ void perMain()
 
   checkSpeakerVolume();
 
-  if (!usbPlugged() || (getSelectedUsbMode() == USB_UNSELECTED_MODE)) {
+#if defined(TX16S_USB_BANK1)
+  // On unplug, the driver can still own the SD card until cleanup below.
+  if (!usbStarted() && getSelectedUsbMode() == USB_UNSELECTED_MODE) {
+#else
+  if (!usbPlugged() || getSelectedUsbMode() == USB_UNSELECTED_MODE) {
+#endif
     checkStorageUpdate();
     initLoggingTimer();  // initialize software timer for logging
   }
@@ -553,6 +607,17 @@ void perMain()
   checkTrainerSettings();
   periodicTick();
   DEBUG_TIMER_STOP(debugTimerPerMain1);
+
+#if defined(TX16S_USB_BANK1)
+  // Freeze the whole UI while a USB session is active: on TX16S all
+  // UI code/rodata lives in flash bank 2, which must not be accessed
+  // during USB traffic (PA12 errata, EdgeTX#5899). The static USB
+  // screen was rendered before usbStart().
+  if (usbStarted()) {
+    checkBacklight();
+    return;
+  }
+#endif
 
   if (mainRequestFlags & (1u << REQUEST_FLIGHT_RESET)) {
     TRACE("Executing requested Flight Reset");
@@ -597,6 +662,7 @@ void perMain()
 #endif
   }
 
+#if !defined(TX16S_USB_BANK1)
   if (usbPlugged() && getSelectedUsbMode() == USB_MASS_STORAGE_MODE) {
 #if defined(COLORLCD)
     LvglWrapper::instance()->run();
@@ -609,6 +675,7 @@ void perMain()
 #endif
     return;
   }
+#endif
 
 #if defined(MULTIMODULE)
   checkFailsafeMulti();

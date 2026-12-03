@@ -20,6 +20,7 @@
  */
 
 #include "hal/abnormal_reboot.h"
+#include "hal/usb_driver.h"
 #include "inactivity_timer.h"
 #include "edgetx.h"
 #include "startup_shutdown.h"
@@ -178,6 +179,10 @@ void drawSleepBitmap()
 
 void cancelShutdownAnimation()
 {
+#if defined(TX16S_USB_BANK1)
+  // Unplug can be detected before usbStop() releases the bank 2 fence.
+  if (usbStarted()) return;
+#endif
   if (shutdownWindow) {
     // Detach before the parent deletes the canvas
     if (shutdownSplashImg) shutdownSplashImg->removeCanvas();

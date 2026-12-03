@@ -71,6 +71,16 @@ NAKED BOOTSTRAP void Reset_Handler()
     "bl naked_copy      \n"
   );
 
+#if defined(TX16S_USB_BANK1) && !defined(BOOT)
+  // Install the TX16S USB and SD interrupt paths before starting the radio.
+  asm inline (
+    "ldr r0, =_sfastcode \n"
+    "ldr r1, =_efastcode \n"
+    "ldr r2, =_fastcode_load \n"
+    "bl naked_copy      \n"
+  );
+#endif
+
 #if defined(BOOT) && defined(REQUIRE_MPU_CONFIG)
   asm inline (
     "bl MPU_Config \n"

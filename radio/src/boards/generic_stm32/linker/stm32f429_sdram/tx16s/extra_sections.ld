@@ -1,0 +1,1 @@
+INCLUDE stm32f429_sdram/extra_sections.ld

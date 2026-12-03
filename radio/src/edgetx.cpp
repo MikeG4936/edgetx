@@ -39,6 +39,14 @@
 #include "hal/audio_driver.h"
 #include "hal/rgbleds.h"
 
+#if defined(DIAG_BANK2_FENCE)
+extern "C" void bank2FenceDumpPostMortem(void);
+#endif
+
+#if defined(TX16S_USB_BANK1)
+void usbSessionForceStop();
+#endif
+
 #include "timers_driver.h"
 
 #include "switches.h"
@@ -1498,6 +1506,11 @@ void edgeTxInit()
     if (!sdMounted())
       sdInit();
 
+#if defined(DIAG_BANK2_FENCE)
+    // report a bank 2 fence trap from the previous session, if any
+    bank2FenceDumpPostMortem();
+#endif
+
 #if !defined(COLORLCD)
     if (!sdMounted()) {
       g_eeGeneral.pwrOffSpeed = 2;
@@ -1836,6 +1849,12 @@ uint32_t pwrCheck()
         BACKLIGHT_ENABLE();
       }
       if (get_tmr10ms() - pwr_press_time > PWR_PRESS_SHUTDOWN_DELAY()) {
+#if defined(TX16S_USB_BANK1)
+        // End the USB session before any shutdown UI runs: the UI
+        // lives in flash bank 2, unreadable during USB traffic
+        // (PA12 errata, EdgeTX#5899). Same cleanup as an unplug.
+        usbSessionForceStop();
+#endif
 #if defined(COLORLCD)
         bool usbConfirmed = !usbPlugged() || getSelectedUsbMode() == USB_UNSELECTED_MODE;
         bool modelConnectedConfirmed = !TELEMETRY_STREAMING() || g_eeGeneral.disableRssiPoweroffAlarm;
@@ -1946,7 +1965,11 @@ uint32_t pwrCheck()
         return e_power_off;
       }
       else {
-        drawShutdownAnimation(pwrPressedDuration(), PWR_PRESS_SHUTDOWN_DELAY(), message);
+#if defined(TX16S_USB_BANK1)
+        // no drawing while the USB session is active (UI in bank 2)
+        if (!usbStarted())
+#endif
+          drawShutdownAnimation(pwrPressedDuration(), PWR_PRESS_SHUTDOWN_DELAY(), message);
         return e_power_press;
       }
     }
